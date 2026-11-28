@@ -12,6 +12,7 @@
       "ru": "Урон +{value} %",
       "tl": "Pinsala +{value} %",
       "uk": "Шкода +{value} %",
+      "vi": "Sát thương +{value} %",
       "zh-CN": "伤害 +{value} %",
       "zh-TW": "傷害 +{value} %"
     },
@@ -26,6 +27,7 @@
       "ru": "Скорость атаки +{value}",
       "tl": "Bilis ng pag-atake +{value}",
       "uk": "Швидкість атаки +{value}",
+      "vi": "Tốc độ tấn công +{value}",
       "zh-CN": "攻击速度 +{value}",
       "zh-TW": "攻擊速度 +{value}"
     },
@@ -40,6 +42,7 @@
       "ru": "основа: {value}",
       "tl": "batayan: {value}",
       "uk": "основа: {value}",
+      "vi": "gốc: {value}",
       "zh-CN": "基础值: {value}",
       "zh-TW": "基礎值: {value}"
     },
@@ -54,6 +57,7 @@
       "ru": "Сила атаки +{value}",
       "tl": "Lakas ng pag-atake +{value}",
       "uk": "Сила атаки +{value}",
+      "vi": "Sức tấn công +{value}",
       "zh-CN": "攻击力 +{value}",
       "zh-TW": "攻擊力 +{value}"
     },
@@ -68,6 +72,7 @@
       "ru": "Урон проклятий +{value} %",
       "tl": "Pinsala ng sumpa +{value} %",
       "uk": "Шкода прокльонів +{value} %",
+      "vi": "Sát thương lời nguyền +{value} %",
       "zh-CN": "诅咒力 +{value} %",
       "zh-TW": "詛咒力 +{value} %"
     },
@@ -82,6 +87,7 @@
       "ru": "Макс. жизнь {value} %",
       "tl": "Max na buhay {value} %",
       "uk": "Макс. життя {value} %",
+      "vi": "Sinh lực tối đa {value} %",
       "zh-CN": "最大生命值 {value} %",
       "zh-TW": "最大生命 {value} %"
     },
@@ -96,6 +102,7 @@
       "ru": "Макс. мана +{value} %",
       "tl": "Max na mana +{value} %",
       "uk": "Макс. мана +{value} %",
+      "vi": "Mana tối đa +{value} %",
       "zh-CN": "最大魔法值 +{value} %",
       "zh-TW": "最大法力 +{value} %"
     },
@@ -110,6 +117,7 @@
       "ru": "Макс. урон +{value}",
       "tl": "Max na pinsala +{value}",
       "uk": "Макс. шкода +{value}",
+      "vi": "Sát thương tối đa +{value}",
       "zh-CN": "最大攻击力 +{value}",
       "zh-TW": "最大攻擊力 +{value}"
     },
@@ -124,6 +132,7 @@
       "ru": "Мин. урон +{value}",
       "tl": "Min na pinsala +{value}",
       "uk": "Мін. шкода +{value}",
+      "vi": "Sát thương tối thiểu +{value}",
       "zh-CN": "最小攻击力 +{value}",
       "zh-TW": "最小攻擊力 +{value}"
     },
@@ -138,6 +147,7 @@
       "ru": "Итоговый магический урон и урон проклятий +{value} %",
       "tl": "Huling pinsala ng wizardry at sumpa +{value} %",
       "uk": "Підсумкова магічна шкода і шкода прокльонів +{value} %",
+      "vi": "Sát thương phép và lời nguyền cuối +{value} %",
       "zh-CN": "最终魔力与诅咒力 +{value} %",
       "zh-TW": "最終魔力與詛咒力 +{value} %"
     },
@@ -152,6 +162,7 @@
       "ru": "Магический урон +{value} %",
       "tl": "Pinsala ng wizardry +{value} %",
       "uk": "Магічна шкода +{value} %",
+      "vi": "Sát thương phép +{value} %",
       "zh-CN": "魔力 +{value} %",
       "zh-TW": "魔力 +{value} %"
     },
@@ -166,6 +177,7 @@
       "ru": "Выпадение предметов {value}%",
       "tl": "Item Drop Rate {value}%",
       "uk": "Випадіння предметів {value}%",
+      "vi": "Tỷ lệ rơi vật phẩm {value}%",
       "zh-CN": "物品掉落率 {value}%",
       "zh-TW": "物品掉落率 {value}%"
     },
@@ -180,6 +192,7 @@
       "ru": "Критический урон +{value}",
       "tl": "Kritikal na pinsala +{value}",
       "uk": "Критична шкода +{value}",
+      "vi": "Sát thương chí mạng +{value}",
       "zh-CN": "幸运一击伤害 +{value}",
       "zh-TW": "暴擊傷害 +{value}"
     },
@@ -194,6 +207,7 @@
       "ru": "Шанс критического урона +{value} %",
       "tl": "Rate ng kritikal na pinsala +{value} %",
       "uk": "Шанс критичної шкоди +{value} %",
+      "vi": "Tỷ lệ sát thương chí mạng +{value} %",
       "zh-CN": "幸运一击伤害几率 +{value} %",
       "zh-TW": "暴擊傷害率 +{value} %"
     },
@@ -208,6 +222,7 @@
       "ru": "Отражённый урон {value} %",
       "tl": "Ibinabalik na pinsala {value} %",
       "uk": "Відбита шкода {value} %",
+      "vi": "Phản sát thương {value} %",
       "zh-CN": "伤害反射 {value} %",
       "zh-TW": "傷害反射 {value} %"
     },
@@ -222,6 +237,7 @@
       "ru": "Защита +{value}",
       "tl": "Depensa +{value}",
       "uk": "Захист +{value}",
+      "vi": "Phòng thủ +{value}",
       "zh-CN": "防御力 +{value}",
       "zh-TW": "防禦力 +{value}"
     },
@@ -236,6 +252,7 @@
       "ru": "Защита +{value}",
       "tl": "Depensa +{value}",
       "uk": "Захист +{value}",
+      "vi": "Phòng thủ +{value}",
       "zh-CN": "防御力 +{value}",
       "zh-TW": "防禦力 +{value}"
     },
@@ -250,6 +267,7 @@
       "ru": "Шанс игнорировать защиту {value} %",
       "tl": "Tsansang balewalain ang depensa {value} %",
       "uk": "Шанс ігнорувати захист {value} %",
+      "vi": "Cơ hội bỏ qua phòng thủ {value} %",
       "zh-CN": "无视防御几率 {value} %",
       "zh-TW": "無視防禦機率 {value} %"
     },
@@ -264,6 +282,7 @@
       "ru": "Рейтинг защиты +{value} %",
       "tl": "Rate ng depensa +{value} %",
       "uk": "Рейтинг захисту +{value} %",
+      "vi": "Tỷ lệ phòng thủ +{value} %",
       "zh-CN": "防御率 +{value} %",
       "zh-TW": "防禦率 +{value} %"
     },
@@ -278,6 +297,7 @@
       "ru": "Значение зависит от заклинателя",
       "tl": "Nakadepende ang halaga sa gumamit nito",
       "uk": "Значення залежить від заклинателя",
+      "vi": "Giá trị phụ thuộc vào người thi triển",
       "zh-CN": "数值取决于施放者",
       "zh-TW": "數值取決於施放者"
     },
@@ -292,6 +312,7 @@
       "ru": "Длительность: {value} с",
       "tl": "Tagal: {value} segundo",
       "uk": "Тривалість: {value} с",
+      "vi": "Thời gian: {value} giây",
       "zh-CN": "持续时间: {value}秒",
       "zh-TW": "持續時間: {value}秒"
     },
@@ -306,6 +327,7 @@
       "ru": "Шанс отличного урона +{value}%",
       "tl": "Rate ng excellent na pinsala +{value}%",
       "uk": "Шанс відмінної шкоди +{value}%",
+      "vi": "Tỷ lệ sát thương hoàn hảo +{value}%",
       "zh-CN": "卓越一击伤害几率 +{value}%",
       "zh-TW": "卓越傷害率 +{value}%"
     },
@@ -320,6 +342,7 @@
       "ru": "Прирост опыта {value}%",
       "tl": "Nakukuhang EXP {value}%",
       "uk": "Збільшення досвіду {value}%",
+      "vi": "Kinh nghiệm nhận được {value}%",
       "zh-CN": "经验值获得 {value}%",
       "zh-TW": "經驗值獲得 {value}%"
     },
@@ -334,6 +357,7 @@
       "ru": "Урон +{value}",
       "tl": "Pinsala +{value}",
       "uk": "Шкода +{value}",
+      "vi": "Sát thương +{value}",
       "zh-CN": "攻击力 +{value}",
       "zh-TW": "攻擊力 +{value}"
     },
@@ -348,6 +372,7 @@
       "ru": "Защита +{value}",
       "tl": "Depensa +{value}",
       "uk": "Захист +{value}",
+      "vi": "Phòng thủ +{value}",
       "zh-CN": "防御力 +{value}",
       "zh-TW": "防禦力 +{value}"
     },
@@ -362,6 +387,7 @@
       "ru": "Автовосстановление {value}% жизни",
       "tl": "Awtomatikong bumabawi ng {value}% na buhay",
       "uk": "Автовідновлення {value}% життя",
+      "vi": "Tự động hồi {value}% sinh lực",
       "zh-CN": "自动恢复 {value}% 生命值",
       "zh-TW": "自動恢復 {value}% 生命"
     },
@@ -376,6 +402,7 @@
       "ru": "Рейтинг защиты +{value}",
       "tl": "Rate ng depensa +{value}",
       "uk": "Рейтинг захисту +{value}",
+      "vi": "Tỷ lệ phòng thủ +{value}",
       "zh-CN": "防御率 +{value}",
       "zh-TW": "防禦率 +{value}"
     },
@@ -390,6 +417,7 @@
       "ru": "Автовосстановление {value}% маны",
       "tl": "Awtomatikong bumabawi ng {value}% na mana",
       "uk": "Автовідновлення {value}% мани",
+      "vi": "Tự động hồi {value}% mana",
       "zh-CN": "自动恢复 {value}% 魔法值",
       "zh-TW": "自動恢復 {value}% 法力"
     },
@@ -404,6 +432,7 @@
       "ru": "макс. {value}",
       "tl": "hanggang {value}",
       "uk": "макс. {value}",
+      "vi": "tối đa {value}",
       "zh-CN": "最多 {value}",
       "zh-TW": "最多 {value}"
     },
@@ -418,6 +447,7 @@
       "ru": "Макс. жизнь +{value}",
       "tl": "Max na buhay +{value}",
       "uk": "Макс. життя +{value}",
+      "vi": "Sinh lực tối đa +{value}",
       "zh-CN": "最大生命值 +{value}",
       "zh-TW": "最大生命 +{value}"
     },
@@ -432,6 +462,7 @@
       "ru": "Макс. мана +{value}",
       "tl": "Max na mana +{value}",
       "uk": "Макс. мана +{value}",
+      "vi": "Mana tối đa +{value}",
       "zh-CN": "最大魔法值 +{value}",
       "zh-TW": "最大法力 +{value}"
     },
@@ -446,6 +477,7 @@
       "ru": "Макс. магический урон +{value} %",
       "tl": "Max na pinsala ng wizardry +{value} %",
       "uk": "Макс. магічна шкода +{value} %",
+      "vi": "Sát thương phép tối đa +{value} %",
       "zh-CN": "最大魔力 +{value} %",
       "zh-TW": "最大魔力 +{value} %"
     },
@@ -460,6 +492,7 @@
       "ru": "Мин. магический урон +{value}",
       "tl": "Min na pinsala ng wizardry +{value}",
       "uk": "Мін. магічна шкода +{value}",
+      "vi": "Sát thương phép tối thiểu +{value}",
       "zh-CN": "最小魔力 +{value}",
       "zh-TW": "最小魔力 +{value}"
     },
@@ -474,6 +507,7 @@
       "ru": "Сила атаки +{value}",
       "tl": "Lakas ng pag-atake +{value}",
       "uk": "Сила атаки +{value}",
+      "vi": "Sức tấn công +{value}",
       "zh-CN": "攻击力 +{value}",
       "zh-TW": "攻擊力 +{value}"
     },
@@ -488,6 +522,7 @@
       "ru": "1 за {divisor}",
       "tl": "1 bawat {divisor}",
       "uk": "1 за {divisor}",
+      "vi": "1 mỗi {divisor}",
       "zh-CN": "每{divisor}点+1",
       "zh-TW": "每{divisor}點+1"
     },
@@ -516,6 +551,7 @@
       "ru": "{value} с",
       "tl": "{value} seg",
       "uk": "{value} с",
+      "vi": "{value} giây",
       "zh-CN": "{value}秒",
       "zh-TW": "{value}秒"
     },
@@ -530,6 +566,7 @@
       "ru": "Мана за поглощённый удар {value}",
       "tl": "Mana bawat nasipsip na tama {value}",
       "uk": "Мана за поглинений удар {value}",
+      "vi": "Mana mỗi đòn hấp thụ {value}",
       "zh-CN": "每次吸收消耗魔法值 {value}",
       "zh-TW": "每次吸收消耗法力 {value}"
     },
@@ -544,6 +581,7 @@
       "ru": "Поглощённый урон {value} %",
       "tl": "Nasipsip na pinsala {value} %",
       "uk": "Поглинена шкода {value} %",
+      "vi": "Sát thương hấp thụ {value} %",
       "zh-CN": "伤害吸收 {value} %",
       "zh-TW": "傷害吸收 {value} %"
     },
@@ -558,6 +596,7 @@
       "ru": "Макс. жизнь +{value} %",
       "tl": "Max na buhay +{value} %",
       "uk": "Макс. життя +{value} %",
+      "vi": "Sinh lực tối đa +{value} %",
       "zh-CN": "最大生命值 +{value} %",
       "zh-TW": "最大生命 +{value} %"
     },
@@ -572,6 +611,7 @@
       "ru": "Макс. мана +{value} %",
       "tl": "Max na mana +{value} %",
       "uk": "Макс. мана +{value} %",
+      "vi": "Mana tối đa +{value} %",
       "zh-CN": "最大魔法值 +{value} %",
       "zh-TW": "最大法力 +{value} %"
     },
@@ -586,6 +626,7 @@
       "ru": "уровень {value}",
       "tl": "level {value}",
       "uk": "рівень {value}",
+      "vi": "cấp {value}",
       "zh-CN": "等级 {value}",
       "zh-TW": "等級 {value}"
     },
@@ -600,6 +641,7 @@
       "ru": "мастер-уровень {value}",
       "tl": "master level {value}",
       "uk": "майстер-рівень {value}",
+      "vi": "cấp master {value}",
       "zh-CN": "大师等级 {value}",
       "zh-TW": "大師等級 {value}"
     },
@@ -614,6 +656,7 @@
       "ru": "макс. мана {value}",
       "tl": "max na mana {value}",
       "uk": "макс. мана {value}",
+      "vi": "mana tối đa {value}",
       "zh-CN": "最大魔法值 {value}",
       "zh-TW": "最大法力 {value}"
     },
@@ -628,6 +671,7 @@
       "ru": "члены группы рядом {value}",
       "tl": "kasama sa party na malapit {value}",
       "uk": "члени групи поруч {value}",
+      "vi": "thành viên tổ đội gần bạn {value}",
       "zh-CN": "附近队员 {value}",
       "zh-TW": "附近隊員 {value}"
     },
@@ -642,6 +686,7 @@
       "ru": "ловкость {value}",
       "tl": "liksi {value}",
       "uk": "спритність {value}",
+      "vi": "nhanh nhẹn {value}",
       "zh-CN": "敏捷 {value}",
       "zh-TW": "敏捷 {value}"
     },
@@ -656,6 +701,7 @@
       "ru": "энергия {value}",
       "tl": "enerhiya {value}",
       "uk": "енергія {value}",
+      "vi": "năng lượng {value}",
       "zh-CN": "智力 {value}",
       "zh-TW": "能量 {value}"
     },
@@ -670,6 +716,7 @@
       "ru": "командование {value}",
       "tl": "utos {value}",
       "uk": "командування {value}",
+      "vi": "mệnh lệnh {value}",
       "zh-CN": "统率 {value}",
       "zh-TW": "統率 {value}"
     },
@@ -684,6 +731,7 @@
       "ru": "общий уровень {value}",
       "tl": "kabuuang level {value}",
       "uk": "загальний рівень {value}",
+      "vi": "tổng cấp {value}",
       "zh-CN": "总等级 {value}",
       "zh-TW": "總等級 {value}"
     },
@@ -698,6 +746,7 @@
       "ru": "сила {value}",
       "tl": "lakas {value}",
       "uk": "сила {value}",
+      "vi": "sức mạnh {value}",
       "zh-CN": "力量 {value}",
       "zh-TW": "力量 {value}"
     },
@@ -712,6 +761,7 @@
       "ru": "сила и ловкость {value}",
       "tl": "lakas at liksi {value}",
       "uk": "сила і спритність {value}",
+      "vi": "sức mạnh và nhanh nhẹn {value}",
       "zh-CN": "力量与敏捷 {value}",
       "zh-TW": "力量與敏捷 {value}"
     },
@@ -726,6 +776,7 @@
       "ru": "жизненная сила {value}",
       "tl": "kasiglahan {value}",
       "uk": "життєздатність {value}",
+      "vi": "thể lực {value}",
       "zh-CN": "体力 {value}",
       "zh-TW": "活力 {value}"
     },
@@ -740,6 +791,7 @@
       "ru": "Ловкость +{value}",
       "tl": "Liksi +{value}",
       "uk": "Спритність +{value}",
+      "vi": "Nhanh nhẹn +{value}",
       "zh-CN": "敏捷 +{value}",
       "zh-TW": "敏捷 +{value}"
     },
@@ -754,6 +806,7 @@
       "ru": "Энергия +{value}",
       "tl": "Enerhiya +{value}",
       "uk": "Енергія +{value}",
+      "vi": "Năng lượng +{value}",
       "zh-CN": "智力 +{value}",
       "zh-TW": "能量 +{value}"
     },
@@ -768,6 +821,7 @@
       "ru": "Командование +{value}",
       "tl": "Utos +{value}",
       "uk": "Командування +{value}",
+      "vi": "Mệnh lệnh +{value}",
       "zh-CN": "统率 +{value}",
       "zh-TW": "統率 +{value}"
     },
@@ -782,6 +836,7 @@
       "ru": "Сила +{value}",
       "tl": "Lakas +{value}",
       "uk": "Сила +{value}",
+      "vi": "Sức mạnh +{value}",
       "zh-CN": "力量 +{value}",
       "zh-TW": "力量 +{value}"
     },
@@ -796,6 +851,7 @@
       "ru": "Жизненная сила +{value}",
       "tl": "Kasiglahan +{value}",
       "uk": "Життєздатність +{value}",
+      "vi": "Thể lực +{value}",
       "zh-CN": "体力 +{value}",
       "zh-TW": "活力 +{value}"
     },
@@ -810,6 +866,7 @@
       "ru": "Волшебство +{value}",
       "tl": "Wizardry +{value}",
       "uk": "Магія +{value}",
+      "vi": "Phép thuật +{value}",
       "zh-CN": "魔力 +{value}",
       "zh-TW": "魔力 +{value}"
     }

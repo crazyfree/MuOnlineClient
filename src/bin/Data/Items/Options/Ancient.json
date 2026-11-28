@@ -15,6 +15,7 @@
         "ru": "Древний бонус: сила",
         "tl": "Sinaunang bonus: lakas",
         "uk": "Стародавній бонус: сила",
+        "vi": "Thưởng Ancient: sức mạnh",
         "zh-TW": "遠古加成：力量"
       },
       "openMu": {"id": "00000083-0030-09a3-0000-000000000000", "name": "Ancient Bonus of Total Strength"},
@@ -36,6 +37,7 @@
         "ru": "Древний бонус: ловкость",
         "tl": "Sinaunang bonus: liksi",
         "uk": "Стародавній бонус: спритність",
+        "vi": "Thưởng Ancient: nhanh nhẹn",
         "zh-TW": "遠古加成：敏捷"
       },
       "openMu": {"id": "00000083-0030-1207-0000-000000000000", "name": "Ancient Bonus of Total Agility"},
@@ -57,6 +59,7 @@
         "ru": "Древний бонус: энергия",
         "tl": "Sinaunang bonus: enerhiya",
         "uk": "Стародавній бонус: енергія",
+        "vi": "Thưởng Ancient: năng lượng",
         "zh-TW": "遠古加成：能量"
       },
       "openMu": {"id": "00000083-0030-6b45-0000-000000000000", "name": "Ancient Bonus of Total Energy"},
@@ -78,6 +81,7 @@
         "ru": "Древний бонус: выносливость",
         "tl": "Sinaunang bonus: tibay",
         "uk": "Стародавній бонус: витривалість",
+        "vi": "Thưởng Ancient: thể lực",
         "zh-TW": "遠古加成：體力"
       },
       "openMu": {"id": "00000083-0030-76e4-0000-000000000000", "name": "Ancient Bonus of Total Vitality"},

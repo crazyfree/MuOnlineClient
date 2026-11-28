@@ -185,6 +185,7 @@
             "ru": "Урон +20% увеличение эффекта",
             "tl": "Pinsala +20% pagtaas na epekto",
             "uk": "Пошкодження +20% посилення ефекту",
+            "vi": "Hiệu ứng tăng sát thương +20%",
             "zh-TW": "傷害+20% 效果增加"
           },
           "color": "darkRed",
@@ -202,6 +203,7 @@
             "ru": "Продолжительность 60 секунд",
             "tl": "Tagal 60 segundo",
             "uk": "Тривалість 60 секунд",
+            "vi": "Thời gian 60 giây",
             "zh-TW": "持續時間 60 秒"
           },
           "color": "darkRed",
@@ -219,6 +221,7 @@
             "ru": "Применимо только для ворот замка и статуи.",
             "tl": "Naaangkop lamang para sa gate ng kastilyo at rebulto",
             "uk": "Застосовується лише для воріт і статуї замку",
+            "vi": "Chỉ áp dụng cho cổng thành và tượng",
             "zh-TW": "僅適用於城堡大門和雕像"
           },
           "color": "darkRed",
@@ -236,6 +239,7 @@
             "ru": "Увеличение скорости восстановления AG на +8.",
             "tl": "Taasan ang +8 AG na bilis ng pagbawi",
             "uk": "Збільшити швидкість відновлення AG на +8",
+            "vi": "Tăng tốc độ hồi AG +8",
             "zh-TW": "增加+8 AG恢復速度"
           },
           "color": "darkRed",
@@ -253,6 +257,7 @@
             "ru": "Увеличение сопротивления молнии и льду.",
             "tl": "Dagdagan ang resistensya ng Kidlat at Yelo",
             "uk": "Збільшити опір блискавки та льоду",
+            "vi": "Tăng kháng sét và băng",
             "zh-TW": "增加閃電和冰的抗性"
           },
           "color": "darkRed",
@@ -270,6 +275,7 @@
             "ru": "Скорость атаки увеличится +20.",
             "tl": "Ang bilis ng pag-atake ay tataas ang +20",
             "uk": "Швидкість атаки збільшиться на +20",
+            "vi": "Tốc độ tấn công sẽ tăng +20",
             "zh-TW": "攻擊速度增加+20"
           },
           "color": "darkRed",
@@ -387,6 +393,7 @@
             "ru": "Переместитесь в соответствующую область через 3 секунд.",
             "tl": "Warp sa kaukulang lugar pagkatapos ng 3 segundo",
             "uk": "Деформація до відповідної області через 3 секунд",
+            "vi": "Dịch chuyển đến khu vực tương ứng sau 3 giây",
             "zh-TW": "3秒後扭曲到對應區域"
           },
           "levels": [1, 8]
@@ -420,6 +427,7 @@
             "ru": "Когда ты уронишь его на землю,",
             "tl": "Kapag ibinagsak mo ito sa lupa,",
             "uk": "Коли ти впустиш його на землю,",
+            "vi": "Khi thả xuống đất,",
             "zh-TW": "當你把它丟到地上時，"
           },
           "levels": [7, 7]
@@ -436,6 +444,7 @@
             "ru": "[Рена/Дзен/Драгоценный камень/Предмет]",
             "tl": "[Rena/Zen/Jewel/Item]",
             "uk": "[Rena/Zen/Jewel/Item]",
+            "vi": "[Rena/Zen/Ngọc/Vật phẩm]",
             "zh-TW": "[蕾娜/禪/寶石/物品]"
           },
           "levels": [7, 7]
@@ -452,6 +461,7 @@
             "ru": "вы получите один из вышеперечисленных предметов.",
             "tl": "makakakuha ka ng isa sa mga item sa itaas.",
             "uk": "ви отримаєте один із зазначених вище предметів.",
+            "vi": "bạn sẽ nhận được một trong các vật phẩm trên.",
             "zh-TW": "您將獲得上述物品之一。"
           },
           "levels": [7, 7]
@@ -468,6 +478,7 @@
             "ru": "Бесплатный вход в Калиму.",
             "tl": "Libreng pasukan sa Kalima",
             "uk": "Безкоштовний вхід в Каліму",
+            "vi": "Vào Kalima miễn phí",
             "zh-TW": "免費進入卡利馬"
           },
           "levels": [14, 14]
@@ -484,6 +495,7 @@
             "ru": "Увеличение выносливости",
             "tl": "Dagdagan ang tibay",
             "uk": "Підвищити витривалість",
+            "vi": "Tăng thể lực",
             "zh-TW": "增加耐力"
           },
           "levels": [14, 14]
@@ -766,6 +778,7 @@
             "ru": "Зарегистрироваться можно отдав его NPC.",
             "tl": "Maaari kang magparehistro sa pamamagitan ng pagbibigay nito sa NPC",
             "uk": "Ви можете зареєструватися, передавши його NPC",
+            "vi": "Bạn có thể đăng ký bằng cách đưa nó cho NPC",
             "zh-TW": "交給NPC即可註冊"
           },
           "levels": [0, 1]
@@ -1074,6 +1087,7 @@
             "ru": "Используется в онлайн-мероприятии",
             "tl": "Ginamit sa online na kaganapan",
             "uk": "Використовується в онлайн-події",
+            "vi": "Dùng trong sự kiện trực tuyến",
             "zh-TW": "用於線上活動"
           },
           "levels": [1, 1]
@@ -1090,6 +1104,7 @@
             "ru": "Используется в событии «Мой друг».",
             "tl": "Ginamit sa kaganapang Aking Kaibigan.",
             "uk": "Використовується в події My Friend.",
+            "vi": "Dùng trong sự kiện Bạn bè.",
             "zh-TW": "在「我的朋友」活動中使用。"
           },
           "levels": [2, 2]
@@ -1106,6 +1121,7 @@
             "ru": "Использование при регистрации осады",
             "tl": "Gamitin sa pagpaparehistro ng pagkubkob",
             "uk": "Використання при реєстрації облоги",
+            "vi": "Dùng để đăng ký công thành",
             "zh-TW": "用於攻城登記"
           },
           "levels": [3, 3]
@@ -1997,6 +2013,7 @@
             "ru": "Увеличение скорости атаки +{addOptionValue1}",
             "tl": "Tumaas ang Bilis ng Pag-atake +{addOptionValue1}",
             "uk": "Збільшення швидкості атаки +{addOptionValue1}",
+            "vi": "Tăng tốc độ tấn công +{addOptionValue1}",
             "zh-TW": "攻擊速度增加+{addOptionValue1}"
           },
           "color": "darkYellow"
@@ -2040,6 +2057,7 @@
             "ru": "Увеличение силы атаки +{addOptionValue1}",
             "tl": "Pagtaas ng Attack Power +{addOptionValue1}",
             "uk": "Збільшення сили атаки +{addOptionValue1}",
+            "vi": "Tăng sức tấn công +{addOptionValue1}",
             "zh-TW": "攻擊力增加+{addOptionValue1}"
           },
           "color": "darkYellow"
@@ -2083,6 +2101,7 @@
             "ru": "Увеличение защитной силы +{addOptionValue1}",
             "tl": "Pagtaas ng Defense Power +{addOptionValue1}",
             "uk": "Збільшення сили захисту +{addOptionValue1}",
+            "vi": "Tăng phòng thủ +{addOptionValue1}",
             "zh-TW": "防禦力增加+{addOptionValue1}"
           },
           "color": "darkYellow"
@@ -2126,6 +2145,7 @@
             "ru": "Увеличить макс. жизнь +{addOptionValue1}",
             "tl": "Taasan ang max. buhay +{addOptionValue1}",
             "uk": "Збільшити макс. життя +{addOptionValue1}",
+            "vi": "Tăng sinh lực tối đa +{addOptionValue1}",
             "zh-TW": "增加最大生命+{addOptionValue1}"
           },
           "color": "darkYellow"
@@ -2169,6 +2189,7 @@
             "ru": "Увеличить макс. мана +{addOptionValue1}",
             "tl": "Taasan ang max. mana +{addOptionValue1}",
             "uk": "Збільшити макс. мана +{addOptionValue1}",
+            "vi": "Tăng mana tối đa +{addOptionValue1}",
             "zh-TW": "增加最大法力+{addOptionValue1}"
           },
           "color": "darkYellow"
@@ -2232,6 +2253,7 @@
             "ru": "Компания GM подарила эту специальную коробку.",
             "tl": "Niregalo ni GM ang espesyal na kahon na ito.",
             "uk": "GM подарував цю особливу коробку.",
+            "vi": "GM đã tặng chiếc hộp đặc biệt này.",
             "zh-TW": "通用汽車贈送了這個特殊的盒子。"
           },
           "after": "options"
@@ -2269,6 +2291,7 @@
             "ru": "Увеличивает коэффициент комбинации, но только до максимального коэффициента.",
             "tl": "Pinapataas ang rate ng kumbinasyon, ngunit hanggang sa maximum na rate lamang.",
             "uk": "Збільшує швидкість комбінації, але лише до максимальної швидкості.",
+            "vi": "Tăng tỷ lệ kết hợp, nhưng chỉ đến mức tối đa.",
             "zh-TW": "增加組合速率，但僅達最大速率。"
           },
           "color": "blue"
@@ -2285,6 +2308,7 @@
             "ru": "{durability}% Увеличение шанса успешной комбинации",
             "tl": "{durability}% Pagtaas ng rate ng tagumpay ng kumbinasyon",
             "uk": "{durability}% Збільшення рівня успіху комбінації",
+            "vi": "Tăng {durability}% tỷ lệ kết hợp thành công",
             "zh-TW": "{durability}% 組合成功率提升"
           },
           "when": ["durability"]
@@ -2536,6 +2560,7 @@
             "ru": "Скорость мобильности снижается при достижении.",
             "tl": "Ang bilis ng paggalaw ay bumababa kapag nakamit.",
             "uk": "Швидкість рухливості знижується після досягнення.",
+            "vi": "Tốc độ di chuyển giảm khi đạt được.",
             "zh-TW": "成就後移動速度會降低。"
           },
           "color": "blue"
@@ -2718,6 +2743,7 @@
             "ru": "Мгновенно восстанавливает HP на 100% i.",
             "tl": "Ibinabalik ang HP nang 100% i kaagad.",
             "uk": "Негайно відновлює HP на 100% i.",
+            "vi": "Hồi 100% HP ngay lập tức.",
             "zh-TW": "立即恢復HP 100% i。"
           },
           "color": "blue"
@@ -2760,6 +2786,7 @@
             "ru": "Мгновенно восстанавливает ману на 100% i.",
             "tl": "Ibinabalik ang Mana ng 100% i kaagad.",
             "uk": "Негайно відновлює ману на 100% i.",
+            "vi": "Hồi 100% Mana ngay lập tức.",
             "zh-TW": "立即恢復 100% i 法力。"
           },
           "color": "blue"
@@ -2798,6 +2825,7 @@
             "ru": "Увеличивает скорость атаки на {addOptionValue1}.",
             "tl": "Pinapataas ng {addOptionValue1} ang Bilis ng Pag-atake",
             "uk": "Збільшує швидкість атаки на {addOptionValue1}",
+            "vi": "Tăng tốc độ tấn công {addOptionValue1}",
             "zh-TW": "攻擊速度增加 {addOptionValue1}"
           },
           "color": "blue"
@@ -2840,6 +2868,7 @@
             "ru": "Увеличивает защиту на {addOptionValue1}.",
             "tl": "Pinapataas ang Depensa ng {addOptionValue1}",
             "uk": "Збільшує захист на {addOptionValue1}",
+            "vi": "Tăng phòng thủ {addOptionValue1}",
             "zh-TW": "防禦力增加 {addOptionValue1}"
           },
           "color": "blue"
@@ -2882,6 +2911,7 @@
             "ru": "Увеличивает силу атаки на {addOptionValue1}.",
             "tl": "Pinapataas ng {addOptionValue1} ang Attack Power",
             "uk": "Збільшує силу атаки на {addOptionValue1}",
+            "vi": "Tăng sức tấn công {addOptionValue1}",
             "zh-TW": "攻擊力增加 {addOptionValue1}"
           },
           "color": "blue"
@@ -2924,6 +2954,7 @@
             "ru": "Увеличивает волшебство на {addOptionValue1}",
             "tl": "Pinapataas ang Wizardry ng {addOptionValue1}",
             "uk": "Збільшує Wizardry на {addOptionValue1}",
+            "vi": "Tăng phép thuật {addOptionValue1}",
             "zh-TW": "增加巫術 {addOptionValue1}"
           },
           "color": "blue"
@@ -2966,6 +2997,7 @@
             "ru": "Увеличивает HP на {addOptionValue1}.",
             "tl": "Tumataas ang HP ng {addOptionValue1}",
             "uk": "Збільшує HP на {addOptionValue1}",
+            "vi": "Tăng HP {addOptionValue1}",
             "zh-TW": "HP 增加 {addOptionValue1}"
           },
           "color": "blue"
@@ -3008,6 +3040,7 @@
             "ru": "Увеличивает ману на {addOptionValue1}.",
             "tl": "Pinapataas ang Mana ng {addOptionValue1}",
             "uk": "Збільшує ману на {addOptionValue1}",
+            "vi": "Tăng Mana {addOptionValue1}",
             "zh-TW": "法力增加 {addOptionValue1}"
           },
           "color": "blue"
@@ -3054,6 +3087,7 @@
             "ru": "Прирост силы +{addOptionValue1}",
             "tl": "Pagtaas ng lakas +{addOptionValue1}",
             "uk": "Приріст сили +{addOptionValue1}",
+            "vi": "Tăng sức mạnh +{addOptionValue1}",
             "zh-TW": "強度增量+{addOptionValue1}"
           },
           "color": "blue"
@@ -3113,6 +3147,7 @@
             "ru": "Увеличение быстроты +{addOptionValue1}",
             "tl": "Pagtaas ng bilis +{addOptionValue1}",
             "uk": "Приріст швидкості +{addOptionValue1}",
+            "vi": "Tăng nhanh nhẹn +{addOptionValue1}",
             "zh-TW": "速度增量+{addOptionValue1}"
           },
           "color": "blue"
@@ -3172,6 +3207,7 @@
             "ru": "прирост выносливости +{addOptionValue1}",
             "tl": "pagtaas ng tibay +{addOptionValue1}",
             "uk": "приріст витривалості +{addOptionValue1}",
+            "vi": "Tăng thể lực +{addOptionValue1}",
             "zh-TW": "體力增量+{addOptionValue1}"
           },
           "color": "blue"
@@ -3231,6 +3267,7 @@
             "ru": "Приращение энергии +{addOptionValue1}",
             "tl": "Pagtaas ng enerhiya +{addOptionValue1}",
             "uk": "Приріст енергії +{addOptionValue1}",
+            "vi": "Tăng năng lượng +{addOptionValue1}",
             "zh-TW": "能量增量+{addOptionValue1}"
           },
           "color": "blue"
@@ -3290,6 +3327,7 @@
             "ru": "Приращение управления +{addOptionValue1}",
             "tl": "Kontrolin ang pagtaas +{addOptionValue1}",
             "uk": "Приріст контролю +{addOptionValue1}",
+            "vi": "Tăng mệnh lệnh +{addOptionValue1}",
             "zh-TW": "控制增量+{addOptionValue1}"
           },
           "color": "blue"
@@ -3313,6 +3351,7 @@
             "ru": "Используйте только Темного Лорда.",
             "tl": "Dark Lord gamitin lang.",
             "uk": "Темний Лорд використовувати тільки.",
+            "vi": "Chỉ Dark Lord dùng được.",
             "zh-TW": "僅限黑暗領主使用。"
           },
           "color": "yellow"
@@ -3399,6 +3438,7 @@
             "ru": "700 Максимальное приращение маны",
             "tl": "700 Maximum Mana increment",
             "uk": "700 Максимальний приріст мани",
+            "vi": "Tăng 700 Mana tối đa",
             "zh-TW": "700 最大法力增量"
           },
           "color": "blue"
@@ -3437,6 +3477,7 @@
             "ru": "700 максимального увеличения жизни",
             "tl": "700 Maximum Life increment",
             "uk": "700 Максимальний приріст життя",
+            "vi": "Tăng 700 Sinh lực tối đa",
             "zh-TW": "700 最大生命增量"
           },
           "color": "blue"
@@ -3475,6 +3516,7 @@
             "ru": "Увеличение силы атаки +40.",
             "tl": "Pagtaas ng lakas ng pag-atake +40",
             "uk": "Приріст сили атаки +40",
+            "vi": "Tăng sức tấn công +40",
             "zh-TW": "攻擊力增量+40"
           },
           "color": "blue"
@@ -3662,6 +3704,7 @@
             "ru": "Мгновенно восстанавливает HP на 65% i.",
             "tl": "Ibinabalik ang HP nang 65% i kaagad.",
             "uk": "Відновлює HP на 65% iмразово.",
+            "vi": "Hồi 65% HP ngay lập tức.",
             "zh-TW": "立即恢復生命值65% i。"
           },
           "color": "blue"
@@ -3726,6 +3769,7 @@
             "ru": "Минимум +10–+15 повышение уровня предмета.",
             "tl": "Pinakamababang +10 - +15 na antas ng pag-upgrade ng item",
             "uk": "Мінімальне підвищення рівня +10 - +15",
+            "vi": "Nâng cấp vật phẩm tối thiểu +10 - +15",
             "zh-TW": "最低 +10 - +15 級物品升級"
           },
           "color": "blue"
@@ -3742,6 +3786,7 @@
             "ru": "блокирует рассеивание предмета.",
             "tl": "hinaharangan ang pagwawaldas ng item.",
             "uk": "блокує розсіювання предмета.",
+            "vi": "ngăn vật phẩm bị biến mất.",
             "zh-TW": "阻止物品耗散。"
           },
           "color": "purple"
@@ -3758,6 +3803,7 @@
             "ru": "+10~+15 При обновлении предмета уровня поместите его в окно комбинации.",
             "tl": "+10~+15 Kapag nag-a-upgrade ng item sa antas, mangyaring ilagay ito sa window ng kumbinasyon.",
             "uk": "+10~+15 Під час підвищення рівня предмета, будь ласка, помістіть його у вікно комбінацій.",
+            "vi": "Khi nâng cấp vật phẩm +10~+15, hãy đặt nó vào cửa sổ kết hợp.",
             "zh-TW": "+10~+15 升級等級項目時請將其放在組合視窗中。"
           },
           "color": "purple"
@@ -3796,6 +3842,7 @@
             "ru": "Увеличивает критический урон на 20%",
             "tl": "Pinapataas ng 20% ang Kritikal na Pinsala",
             "uk": "Збільшує критичну шкоду на 20%",
+            "vi": "Tăng sát thương chí mạng 20%",
             "zh-TW": "暴擊傷害增加 20%"
           },
           "color": "blue"
@@ -3838,6 +3885,7 @@
             "ru": "Увеличивает отличный урон на 20%",
             "tl": "Pinapataas ng 20% ang Napakahusay na Pinsala",
             "uk": "Збільшує чудову шкоду на 20%",
+            "vi": "Tăng sát thương hoàn hảo 20%",
             "zh-TW": "優秀傷害增加20%"
           },
           "color": "blue"
@@ -3896,6 +3944,7 @@
             "ru": "Зарегистрируйтесь у NPC, чтобы получать различные подарки.",
             "tl": "Magrehistro sa NPC upang makatanggap ng iba't ibang mga regalo.",
             "uk": "Зареєструйтесь у NPC, щоб отримувати різні подарунки.",
+            "vi": "Đăng ký với NPC để nhận nhiều quà tặng.",
             "zh-TW": "註冊NPC即可領取各種禮物。"
           },
           "color": "blue",
@@ -3940,6 +3989,7 @@
             "ru": "Это потертый листок бумаги с непонятным текстом.",
             "tl": "Isa itong pagod na papel na naglalaman ng hindi maintindihang teksto.",
             "uk": "Це потертий аркуш паперу з незрозумілим текстом.",
+            "vi": "Một mảnh giấy cũ nát chứa những dòng chữ khó hiểu.",
             "zh-TW": "這是一張破舊的紙，上面寫著難以理解的文字。"
           }
         }
@@ -3980,6 +4030,7 @@
             "ru": "В нем содержатся планы Гайона по разрушению империи.",
             "tl": "Naglalaman ito ng mga plano ni Gaion para sa pagkawasak ng imperyo",
             "uk": "Він містить плани Гайона щодо знищення імперії",
+            "vi": "Nó chứa kế hoạch hủy diệt đế chế của Gaion",
             "zh-TW": "它包含蓋昂毀滅帝國的計劃"
           }
         },
@@ -3995,6 +4046,7 @@
             "ru": "и заказы для Стражей Империи.",
             "tl": "at mga order para sa Empire Guardians.",
             "uk": "і накази для Вартових Імперії.",
+            "vi": "và mệnh lệnh cho Empire Guardians.",
             "zh-TW": "以及帝國守護者的命令。"
           }
         },
@@ -4010,6 +4062,7 @@
             "ru": "Вы можете войти в Крепость Хранителей Империи.",
             "tl": "Maaari kang pumasok sa Fortress of Empire Guardians.",
             "uk": "Ви можете увійти до Фортеці Вартових Імперії.",
+            "vi": "Bạn có thể vào Fortress of Empire Guardians.",
             "zh-TW": "您可以進入帝國守護者要塞。"
           }
         }
@@ -4226,6 +4279,7 @@
             "ru": "Содержит информацию об исследованиях Великого Волшебника Этраму Леноса.",
             "tl": "Naglalaman ng impormasyon tungkol sa pananaliksik ni Grand Wizard Etramu Lenos.",
             "uk": "Містить інформацію про дослідження великого чарівника Етраму Леноса.",
+            "vi": "Chứa thông tin về nghiên cứu của Đại pháp sư Etramu Lenos.",
             "zh-TW": "包含大巫師埃特拉姆·萊諾斯研究的資訊。"
           }
         }
@@ -4279,6 +4333,7 @@
             "ru": "Это единственное, что заставит Лугарда помочь вам.",
             "tl": "Iyan lang ang makakatutulong sa iyo ni Lugard",
             "uk": "Це єдине, що змусить Лугарда вам допомогти",
+            "vi": "Chỉ thứ đó mới khiến Lugard giúp bạn",
             "zh-TW": "這是唯一能讓盧加德幫助你的事情"
           },
           "color": "darkBlue"
@@ -4295,6 +4350,7 @@
             "ru": "войдите в зону Доппельгангера.",
             "tl": "pumasok sa lugar ng Doppelganger.",
             "uk": "увійдіть у зону Doppelganger.",
+            "vi": "vào khu vực Doppelganger.",
             "zh-TW": "進入分身區域。"
           },
           "color": "darkBlue"
@@ -4336,6 +4392,7 @@
             "ru": "Вы можете создать комбинацию Гоблина с Запечатанной Серебряной Коробкой, чтобы создать Серебряную Коробку.",
             "tl": "Maaari kang gumawa ng kumbinasyon ng Goblin na may Sealed Silver Box para gumawa ng Silver Box.",
             "uk": "Ви можете поєднати Гобліна з Запечатаною Срібною Скринькою, щоб створити Срібну Скриньку.",
+            "vi": "Có thể kết hợp Goblin với Sealed Silver Box để tạo Silver Box.",
             "zh-TW": "您可以將哥布林與密封銀盒進行組合來創建銀盒。"
           }
         }
@@ -4373,6 +4430,7 @@
             "ru": "Вы можете создать комбинацию Гоблина с Запечатанной Золотой Коробкой, чтобы создать Золотую Коробку.",
             "tl": "Maaari kang gumawa ng kumbinasyon ng Goblin na may Sealed Golden Box para gumawa ng Golden Box.",
             "uk": "Ви можете створити комбінацію гобліна із запечатаною золотою скринькою, щоб створити золоту скриньку.",
+            "vi": "Có thể kết hợp Goblin với Sealed Golden Box để tạo Golden Box.",
             "zh-TW": "您可以將哥布林與密封金盒進行組合來創建金盒。"
           }
         }
@@ -4524,6 +4582,7 @@
             "ru": "Вы можете получить очки гоблинов, используя хранилище магазина предметов MU.",
             "tl": "Maaari kang makakuha ng Goblin Points sa pamamagitan ng paggamit ng storage ng MU Item Shop.",
             "uk": "Ви можете отримати бали гоблінів, використовуючи сховище MU Item Shop.",
+            "vi": "Bạn có thể nhận Goblin Points bằng cách dùng kho của MU Item Shop.",
             "zh-TW": "您可以使用 MU 物品商店的存儲來獲取哥布林點數。"
           }
         }
@@ -4560,6 +4619,7 @@
             "ru": "Вы можете создать комбинацию Гоблина с Золотым ключом, чтобы создать Золотую шкатулку.",
             "tl": "Maaari kang gumawa ng kumbinasyon ng Goblin gamit ang isang Gold Key upang lumikha ng isang Golden Box.",
             "uk": "Ви можете створити комбінацію гобліна із золотим ключем, щоб створити золоту скриньку.",
+            "vi": "Có thể kết hợp Goblin với Gold Key để tạo Golden Box.",
             "zh-TW": "您可以將哥布林與金鑰匙組合來創建金盒子。"
           }
         }
@@ -4593,6 +4653,7 @@
             "ru": "Вы можете создать комбинацию гоблина с серебряным ключом, чтобы создать серебряную шкатулку.",
             "tl": "Maaari kang gumawa ng kumbinasyon ng Goblin na may Silver Key para gumawa ng Silver Box.",
             "uk": "Ви можете створити комбінацію гобліна зі срібним ключем, щоб створити срібну скриню.",
+            "vi": "Có thể kết hợp Goblin với Silver Key để tạo Silver Box.",
             "zh-TW": "您可以將哥布林與銀鑰匙組合來創建銀盒子。"
           }
         }
@@ -4824,6 +4885,7 @@
             "ru": "Восстанавливает SD на 65% i сразу.",
             "tl": "Ibinabalik kaagad ang SD nang 65% i.",
             "uk": "Миттєво відновлює SD на 65% i.",
+            "vi": "Hồi 65% SD ngay lập tức.",
             "zh-TW": "立即恢復 SD 65% i。"
           },
           "color": "blue"
@@ -5009,6 +5071,7 @@
             "ru": "Макс. Увеличение HP +100",
             "tl": "Max. Tumaas ang HP +100",
             "uk": "Макс. HP збільшення +100",
+            "vi": "Tăng HP tối đa +100",
             "zh-TW": "最大限度。生命值增加+100"
           },
           "color": "blue"
