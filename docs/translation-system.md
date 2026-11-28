@@ -420,7 +420,7 @@ name the item; hover it for the list.
 ### Translating items into a language the game already has
 
 The game's UI languages are `en`, `de`, `es`, `id`, `ja`, `pl`, `pt`, `ru`,
-`tl`, `uk`, `zh-CN` and `zh-TW`. Items currently have German (`de`), Portuguese (`pt`)
+`tl`, `uk`, `vi`, `zh-CN` and `zh-TW`. Items currently have German (`de`), Portuguese (`pt`)
 and Spanish (`es`) names. To translate items into another of these languages,
 add names with that code (by hand or in the Item Translations window); nothing else is
 needed. The names show as soon as a player picks that language.
@@ -586,6 +586,33 @@ pet and master-skill controls.
 Add future translations to `Game.zh-CN.resx` by screen or feature. Keep English
 resource keys, formatting arguments and command tokens unchanged.
 Missing translations intentionally use the existing English fallback.
+
+## Vietnamese (`vi`)
+
+Vietnamese covers the same screens as Simplified Chinese so far: the Options
+window and graphics tuning, login, character selection, creation and deletion,
+the inventory and equipment tooltips, storage, trade, personal stores, NPC
+shops, the main HUD and the character information window. The NPC quest
+dialogs (`Dialog.vi.resx`) and the editor's item metadata
+(`Metadata.vi.resx`) are complete. Other texts fall back to English.
+
+Class names, skill, monster, map and event names stay English, as Vietnamese
+players know them. NPC dialogs keep item names English in quotes
+(*'Scroll of the Emperor'*), because the item data has no Vietnamese names yet:
+the dialog then names the item as the inventory shows it.
+
+The bundled Liberation Sans, DejaVu Sans and Noto fonts have every Vietnamese
+letter. The map-name font (`MuMapName-Italic.otf`) and Cousine have none, so
+map names drawn in them show English or missing glyphs.
+
+Rebuild the client, then select **Tiếng Việt** in the Options language
+dropdown, or set `Locale=vi` under `[UI]` in `config.ini`. Check that the
+stacked tone marks (*ố*, *ặ*, *ữ*) are not clipped in buttons and labels at
+75% and 150% UI scale, and that Vietnamese typing tools (Unikey, EVKey) work
+in chat.
+
+Add future translations to `Game.vi.resx` by screen or feature. Keep English
+resource keys, formatting arguments and command tokens unchanged.
 
 ## Monster and NPC names
 

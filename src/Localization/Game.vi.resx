@@ -1,0 +1,1236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Dark Wizard" xml:space="preserve">
+    <value>Dark Wizard</value>
+  </data>
+  <data name="Dark Knight" xml:space="preserve">
+    <value>Dark Knight</value>
+  </data>
+  <data name="Elf" xml:space="preserve">
+    <value>Elf</value>
+  </data>
+  <data name="Magic Gladiator" xml:space="preserve">
+    <value>Magic Gladiator</value>
+  </data>
+  <data name="Dark Lord" xml:space="preserve">
+    <value>Dark Lord</value>
+  </data>
+  <data name="Soul Master" xml:space="preserve">
+    <value>Soul Master</value>
+  </data>
+  <data name="Blade Knight" xml:space="preserve">
+    <value>Blade Knight</value>
+  </data>
+  <data name="Muse Elf" xml:space="preserve">
+    <value>Muse Elf</value>
+  </data>
+  <data name="Cannot be equipped by %s" xml:space="preserve">
+    <value>%s không thể trang bị</value>
+  </data>
+  <data name="Can be equipped by %s" xml:space="preserve">
+    <value>Lớp nhân vật trang bị được: %s</value>
+  </data>
+  <data name="Purchase Price: %s" xml:space="preserve">
+    <value>Giá mua: %s</value>
+  </data>
+  <data name="Selling Price: %s" xml:space="preserve">
+    <value>Giá bán: %s</value>
+  </data>
+  <data name="Attack speed: %d" xml:space="preserve">
+    <value>Tốc độ tấn công: %d</value>
+  </data>
+  <data name="Defense: %d" xml:space="preserve">
+    <value>Phòng thủ: %d</value>
+  </data>
+  <data name="Defense rate: %d" xml:space="preserve">
+    <value>Tỷ lệ phòng thủ: %d</value>
+  </data>
+  <data name="Durability: [%d/%d]" xml:space="preserve">
+    <value>Độ bền: [%d/%d]</value>
+  </data>
+  <data name="Strength Requirement: %d" xml:space="preserve">
+    <value>Yêu cầu Sức mạnh: %d</value>
+  </data>
+  <data name="(lacking %d)" xml:space="preserve">
+    <value>(thiếu %d)</value>
+  </data>
+  <data name="Agility Requirement: %d" xml:space="preserve">
+    <value>Yêu cầu Nhanh nhẹn: %d</value>
+  </data>
+  <data name="Minimum Level Requirement: %d" xml:space="preserve">
+    <value>Yêu cầu cấp tối thiểu: %d</value>
+  </data>
+  <data name="Energy Requirement: %d" xml:space="preserve">
+    <value>Yêu cầu Năng lượng: %d</value>
+  </data>
+  <data name="I,V : Inventory" xml:space="preserve">
+    <value>I,V : Hành trang</value>
+  </data>
+  <data name="STR" xml:space="preserve">
+    <value>STR</value>
+  </data>
+  <data name="AGI" xml:space="preserve">
+    <value>AGI</value>
+  </data>
+  <data name="ENG" xml:space="preserve">
+    <value>ENG</value>
+  </data>
+  <data name="STA" xml:space="preserve">
+    <value>STA</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>Hành trang</value>
+  </data>
+  <data name="Close (I,V)" xml:space="preserve">
+    <value>Đóng (I,V)</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>Đồng ý</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Repair (L)" xml:space="preserve">
+    <value>Sửa (L)</value>
+  </data>
+  <data name="Repair all (A)" xml:space="preserve">
+    <value>Sửa tất cả (A)</value>
+  </data>
+  <data name="Repairing cost: %s" xml:space="preserve">
+    <value>Chi phí sửa: %s</value>
+  </data>
+  <data name="Repair all" xml:space="preserve">
+    <value>Sửa tất cả</value>
+  </data>
+  <data name="close" xml:space="preserve">
+    <value>đóng</value>
+  </data>
+  <data name="You are not allowed to drop this expensive item" xml:space="preserve">
+    <value>Bạn không được phép vứt vật phẩm đắt giá này</value>
+  </data>
+  <data name="Arrows: %d (%d)" xml:space="preserve">
+    <value>Mũi tên: %d (%d)</value>
+  </data>
+  <data name="Bolts: %d (%d)" xml:space="preserve">
+    <value>Tên nỏ: %d (%d)</value>
+  </data>
+  <data name="Inventory (I,V)" xml:space="preserve">
+    <value>Hành trang (I,V)</value>
+  </data>
+  <data name="Inventory is full." xml:space="preserve">
+    <value>Hành trang đã đầy.</value>
+  </data>
+  <data name="Exit Game" xml:space="preserve">
+    <value>Thoát trò chơi</value>
+  </data>
+  <data name="Select Server" xml:space="preserve">
+    <value>Chọn máy chủ</value>
+  </data>
+  <data name="Switch Character" xml:space="preserve">
+    <value>Đổi nhân vật</value>
+  </data>
+  <data name="Option385" xml:space="preserve">
+    <value>Tùy chọn</value>
+  </data>
+  <data name="Automatic Attack" xml:space="preserve">
+    <value>Tự động tấn công</value>
+  </data>
+  <data name="Beep sound for whispering" xml:space="preserve">
+    <value>Âm báo khi có tin nhắn riêng</value>
+  </data>
+  <data name="Sound volume" xml:space="preserve">
+    <value>Âm lượng hiệu ứng</value>
+  </data>
+  <data name="Music volume" xml:space="preserve">
+    <value>Âm lượng nhạc</value>
+  </data>
+  <data name="Render full effects" xml:space="preserve">
+    <value>Hiển thị đầy đủ hiệu ứng</value>
+  </data>
+  <data name="Resolution" xml:space="preserve">
+    <value>Độ phân giải</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Translate Item Names" xml:space="preserve">
+    <value>Dịch tên vật phẩm</value>
+  </data>
+  <data name="Enhanced graphics" xml:space="preserve">
+    <value>Đồ họa nâng cao</value>
+  </data>
+  <data name="Gameplay" xml:space="preserve">
+    <value>Lối chơi</value>
+  </data>
+  <data name="Audio" xml:space="preserve">
+    <value>Âm thanh</value>
+  </data>
+  <data name="Graphics" xml:space="preserve">
+    <value>Đồ họa</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Hiển thị</value>
+  </data>
+  <data name="Interface" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="Quality" xml:space="preserve">
+    <value>Chất lượng</value>
+  </data>
+  <data name="Effects" xml:space="preserve">
+    <value>Hiệu ứng</value>
+  </data>
+  <data name="Shadows" xml:space="preserve">
+    <value>Bóng đổ</value>
+  </data>
+  <data name="Enhanced Lighting" xml:space="preserve">
+    <value>Ánh sáng nâng cao</value>
+  </data>
+  <data name="Dynamic Lights" xml:space="preserve">
+    <value>Ánh sáng động</value>
+  </data>
+  <data name="Light Mood" xml:space="preserve">
+    <value>Ánh sáng bản đồ tối hơn</value>
+  </data>
+  <data name="Bloom And Colour Grading" xml:space="preserve">
+    <value>Bloom và chỉnh màu</value>
+  </data>
+  <data name="Tuning Directional Light" xml:space="preserve">
+    <value>Ánh sáng định hướng</value>
+  </data>
+  <data name="Tuning Directional Light Help" xml:space="preserve">
+    <value>Mức độ mặt trời chiếu sáng phía nhân vật, quái vật hoặc NPC hướng về nó.</value>
+  </data>
+  <data name="Tuning Rim Intensity" xml:space="preserve">
+    <value>Cường độ viền sáng</value>
+  </data>
+  <data name="Tuning Rim Intensity Help" xml:space="preserve">
+    <value>Ánh sáng dọc theo đường viền của mô hình, giúp nó tách biệt khỏi nền.</value>
+  </data>
+  <data name="Tuning Metallic Shine" xml:space="preserve">
+    <value>Độ bóng kim loại</value>
+  </data>
+  <data name="Tuning Metallic Shine Help" xml:space="preserve">
+    <value>Điểm sáng trên các bộ giáp kim loại có độ bóng.</value>
+  </data>
+  <data name="Tuning Ambient Fill" xml:space="preserve">
+    <value>Ánh sáng môi trường</value>
+  </data>
+  <data name="Tuning Ambient Fill Help" xml:space="preserve">
+    <value>Ánh sáng mà mọi phía của mô hình nhận được, kể cả phía quay lưng với mặt trời.</value>
+  </data>
+  <data name="Tuning Minimum Light" xml:space="preserve">
+    <value>Ánh sáng tối thiểu</value>
+  </data>
+  <data name="Tuning Minimum Light Help" xml:space="preserve">
+    <value>Mức tối nhất mà phía bị che bóng của mô hình có thể đạt tới.</value>
+  </data>
+  <data name="Tuning Highlight Knee" xml:space="preserve">
+    <value>Ngưỡng vùng sáng</value>
+  </data>
+  <data name="Tuning Highlight Knee Help" xml:space="preserve">
+    <value>Điểm mà màu sáng của mô hình bắt đầu chuyển dần sang trắng thay vì thành trắng phẳng. Thấp hơn là mềm hơn.</value>
+  </data>
+  <data name="Tuning Rim Concentration" xml:space="preserve">
+    <value>Độ tập trung viền sáng</value>
+  </data>
+  <data name="Tuning Rim Concentration Help" xml:space="preserve">
+    <value>Độ hẹp của ánh sáng đường viền. Cao hơn là viền mảnh hơn.</value>
+  </data>
+  <data name="Tuning Shine Concentration" xml:space="preserve">
+    <value>Độ tập trung độ bóng</value>
+  </data>
+  <data name="Tuning Shine Concentration Help" xml:space="preserve">
+    <value>Độ nhỏ của điểm sáng kim loại. Cao hơn là điểm sáng nhỏ và sắc nét hơn.</value>
+  </data>
+  <data name="Tuning Skill Intensity" xml:space="preserve">
+    <value>Cường độ kỹ năng</value>
+  </data>
+  <data name="Tuning Skill Intensity Help" xml:space="preserve">
+    <value>Độ sáng của ánh sáng mà kỹ năng và hiệu ứng chiếu lên mô hình và mặt đất, không phải của bản thân hình ảnh kỹ năng: 0 chỉ loại bỏ ánh sáng của chúng. Ánh sáng bản đồ và ánh sáng bản đồ tối hơn cũng cộng vào tổng.</value>
+  </data>
+  <data name="Tuning Skill Radius" xml:space="preserve">
+    <value>Bán kính kỹ năng</value>
+  </data>
+  <data name="Tuning Skill Radius Help" xml:space="preserve">
+    <value>Tầm chiếu của ánh sáng kỹ năng, tính theo bội số của bán kính gốc. Bán kính kỹ năng tối đa giới hạn kết quả.</value>
+  </data>
+  <data name="Tuning Skill Fade" xml:space="preserve">
+    <value>Mờ dần kỹ năng</value>
+  </data>
+  <data name="Tuning Skill Fade Help" xml:space="preserve">
+    <value>Số giây để ánh sáng kỹ năng mờ dần sau khi kỹ năng kết thúc. Tức thì sẽ tắt ngay lập tức.</value>
+  </data>
+  <data name="Tuning Overlapping Light Cap" xml:space="preserve">
+    <value>Giới hạn ánh sáng chồng lấp</value>
+  </data>
+  <data name="Tuning Overlapping Light Cap Help" xml:space="preserve">
+    <value>Mức ánh sáng tối đa mà nhiều kỹ năng chồng lên nhau có thể cộng lại. Không giới hạn cho phép cộng tự do; tùy chọn này không tắt ánh sáng kỹ năng.</value>
+  </data>
+  <data name="Tuning Light Wrap" xml:space="preserve">
+    <value>Ánh sáng bao quanh</value>
+  </data>
+  <data name="Tuning Light Wrap Help" xml:space="preserve">
+    <value>Mức ánh sáng của nến, lửa hoặc kỹ năng lan quanh cạnh của mô hình.</value>
+  </data>
+  <data name="Tuning Map Light Smoothing" xml:space="preserve">
+    <value>Làm mượt ánh sáng bản đồ</value>
+  </data>
+  <data name="Tuning Map Light Smoothing Help" xml:space="preserve">
+    <value>Số giây để nến, lửa và ánh sáng nhân vật nhấp nháy chuyển dần sang độ sáng mới. Tức thì sẽ theo từng lần nhấp nháy.</value>
+  </data>
+  <data name="Tuning Maximum Skill Radius" xml:space="preserve">
+    <value>Bán kính kỹ năng tối đa</value>
+  </data>
+  <data name="Tuning Maximum Skill Radius Help" xml:space="preserve">
+    <value>Tầm xa nhất mà ánh sáng kỹ năng có thể đạt tới sau Bán kính kỹ năng, tính bằng ô địa hình. Không giới hạn sẽ bỏ giới hạn; tùy chọn này không tắt ánh sáng kỹ năng.</value>
+  </data>
+  <data name="Tuning Mood Strength" xml:space="preserve">
+    <value>Cường độ không khí</value>
+  </data>
+  <data name="Tuning Mood Strength Help" xml:space="preserve">
+    <value>Mức áp dụng ánh sáng tối hơn của từng bản đồ. 0 % là ánh sáng gốc của bản đồ trong khi phần còn lại của giao diện Nâng cao vẫn bật. Nó cũng điều chỉnh mức ánh sáng tối hơn làm tăng nến, lửa và ánh sáng kỹ năng.</value>
+  </data>
+  <data name="Tuning Bloom Intensity" xml:space="preserve">
+    <value>Cường độ bloom</value>
+  </data>
+  <data name="Tuning Bloom Intensity Help" xml:space="preserve">
+    <value>Độ mạnh của quầng sáng quanh các hiệu ứng sáng. 0 loại bỏ quầng sáng.</value>
+  </data>
+  <data name="Tuning Bloom Spread" xml:space="preserve">
+    <value>Độ lan bloom</value>
+  </data>
+  <data name="Tuning Bloom Spread Help" xml:space="preserve">
+    <value>Độ rộng của quầng sáng lan quanh các hiệu ứng sáng.</value>
+  </data>
+  <data name="Tuning Colour Grading Strength" xml:space="preserve">
+    <value>Cường độ chỉnh màu</value>
+  </data>
+  <data name="Tuning Colour Grading Strength Help" xml:space="preserve">
+    <value>Mức áp dụng chỉnh màu của bản đồ. 0 % không áp dụng, trong khi bloom vẫn bật.</value>
+  </data>
+  <data name="Tuning More Settings" xml:space="preserve">
+    <value>Thêm cài đặt</value>
+  </data>
+  <data name="Tuning Reset" xml:space="preserve">
+    <value>Đặt lại</value>
+  </data>
+  <data name="Tuning Reset Group" xml:space="preserve">
+    <value>Đặt lại các cài đặt này</value>
+  </data>
+  <data name="Tuning Reset All" xml:space="preserve">
+    <value>Đặt lại toàn bộ tinh chỉnh</value>
+  </data>
+  <data name="Tuning Map Default" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="Tuning Custom" xml:space="preserve">
+    <value>Tùy chỉnh</value>
+  </data>
+  <data name="Tuning Not Saved" xml:space="preserve">
+    <value>Chưa lưu</value>
+  </data>
+  <data name="Tuning No Cap" xml:space="preserve">
+    <value>Không giới hạn</value>
+  </data>
+  <data name="Tuning Immediate" xml:space="preserve">
+    <value>Tức thì</value>
+  </data>
+  <data name="Tuning Seconds Unit" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="Tuning Cells Unit" xml:space="preserve">
+    <value>ô</value>
+  </data>
+  <data name="Tuning Locked Classic" xml:space="preserve">
+    <value>Đánh dấu Đồ họa nâng cao để dùng các cài đặt này. Giá trị của bạn được giữ nguyên.</value>
+  </data>
+  <data name="Tuning Locked Off" xml:space="preserve">
+    <value>Bật tính năng này để dùng các cài đặt này. Giá trị của bạn được giữ nguyên.</value>
+  </data>
+  <data name="Tuning Locked Needs Lighting" xml:space="preserve">
+    <value>Cần Ánh sáng nâng cao. Giá trị của bạn được giữ nguyên.</value>
+  </data>
+  <data name="Tuning Locked Unavailable" xml:space="preserve">
+    <value>Không khả dụng trên thiết bị đồ họa này.</value>
+  </data>
+  <data name="Tuning Locked Session" xml:space="preserve">
+    <value>Đã bị tắt trong phiên này bởi lệnh nhà phát triển.</value>
+  </data>
+  <data name="Tuning Locked Session Value" xml:space="preserve">
+    <value>Đã được đặt trong phiên này bởi lệnh nhà phát triển.</value>
+  </data>
+  <data name="Tuning Save Failed" xml:space="preserve">
+    <value>Không thể lưu tinh chỉnh đồ họa của bạn; thay đổi được hiển thị nhưng chưa lưu:</value>
+  </data>
+  <data name="VSync" xml:space="preserve">
+    <value>VSync</value>
+  </data>
+  <data name="FPS Limit" xml:space="preserve">
+    <value>Giới hạn FPS</value>
+  </data>
+  <data name="Disable Effects" xml:space="preserve">
+    <value>Tắt hiệu ứng</value>
+  </data>
+  <data name="Disable Particles" xml:space="preserve">
+    <value>Tắt hạt</value>
+  </data>
+  <data name="Disable Skill Effect Models" xml:space="preserve">
+    <value>Tắt hiệu ứng kỹ năng</value>
+  </data>
+  <data name="Disable Ambient Wildlife" xml:space="preserve">
+    <value>Tắt sinh vật môi trường</value>
+  </data>
+  <data name="Disable Wing Shadow" xml:space="preserve">
+    <value>Tắt bóng cánh</value>
+  </data>
+  <data name="Disable Shadows" xml:space="preserve">
+    <value>Tắt bóng đổ</value>
+  </data>
+  <data name="Show FPS Counter" xml:space="preserve">
+    <value>Hiện bộ đếm FPS</value>
+  </data>
+  <data name="Show Debug Info" xml:space="preserve">
+    <value>Hiện thông tin gỡ lỗi</value>
+  </data>
+  <data name="UI Theme" xml:space="preserve">
+    <value>Chủ đề giao diện</value>
+  </data>
+  <data name="UI Scale" xml:space="preserve">
+    <value>Tỷ lệ giao diện</value>
+  </data>
+  <data name="UI Scale Tooltip" xml:space="preserve">
+    <value>Hệ số nhân thêm ngoài mức tự động vừa với kích thước cửa sổ</value>
+  </data>
+  <data name="Texture Pack" xml:space="preserve">
+    <value>Gói texture</value>
+  </data>
+  <data name="Original Textures" xml:space="preserve">
+    <value>Gốc</value>
+  </data>
+  <data name="Texture Pack Tooltip" xml:space="preserve">
+    <value>Các thư mục trong Data/TexturePacks; thay đổi có hiệu lực sau khi khởi động lại trò chơi</value>
+  </data>
+  <data name="Uncapped" xml:space="preserve">
+    <value>Không giới hạn</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="Anti-aliasing" xml:space="preserve">
+    <value>Khử răng cưa</value>
+  </data>
+  <data name="Anti-aliasing Tooltip" xml:space="preserve">
+    <value>Làm mượt các cạnh trong giao diện Nâng cao; Cổ điển luôn hiển thị không có khử răng cưa</value>
+  </data>
+  <data name="Edge Smoothing" xml:space="preserve">
+    <value>Làm mượt cạnh (FXAA)</value>
+  </data>
+  <data name="Edge Smoothing Tooltip" xml:space="preserve">
+    <value>Làm mượt thêm những gì khử răng cưa bỏ sót: nhấp nháy ở điểm sáng, viền sáng và texture chi tiết. Chỉ ở giao diện Nâng cao; giảm độ sắc nét một chút</value>
+  </data>
+  <data name="Render Scale" xml:space="preserve">
+    <value>Tỷ lệ kết xuất</value>
+  </data>
+  <data name="Render Scale Tooltip" xml:space="preserve">
+    <value>Vẽ thế giới 3D ở một phần kích thước cửa sổ rồi phóng to (FSR 1) để có nhiều khung hình mỗi giây hơn; giao diện vẫn sắc nét. Chỉ ở giao diện Nâng cao</value>
+  </data>
+  <data name="Sharpness" xml:space="preserve">
+    <value>Độ sắc nét</value>
+  </data>
+  <data name="Sharpness Tooltip" xml:space="preserve">
+    <value>Làm sắc nét thế giới 3D (FSR 1), hữu ích nhất khi tỷ lệ kết xuất dưới 100%. Chỉ ở giao diện Nâng cao</value>
+  </data>
+  <data name="Anisotropic filtering" xml:space="preserve">
+    <value>Lọc bất đẳng hướng</value>
+  </data>
+  <data name="Anisotropic Filtering Tooltip" xml:space="preserve">
+    <value>Giữ texture sắc nét khi nhìn nghiêng: texture thế giới ở giao diện Nâng cao, texture được phóng to ở cả hai giao diện</value>
+  </data>
+  <data name="Close388" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Type more than 4 letters" xml:space="preserve">
+    <value>Nhập nhiều hơn 4 ký tự</value>
+  </data>
+  <data name="Cannot use symbols." xml:space="preserve">
+    <value>Không được dùng ký hiệu.</value>
+  </data>
+  <data name="No more characters can be created." xml:space="preserve">
+    <value>Không thể tạo thêm nhân vật.</value>
+  </data>
+  <data name="You cannot delete characters" xml:space="preserve">
+    <value>Bạn không thể xóa nhân vật</value>
+  </data>
+  <data name="The password you have entered is incorrect." xml:space="preserve">
+    <value>Mật khẩu bạn đã nhập không đúng.</value>
+  </data>
+  <data name="Enter your account" xml:space="preserve">
+    <value>Nhập tài khoản của bạn</value>
+  </data>
+  <data name="Enter your password" xml:space="preserve">
+    <value>Nhập mật khẩu của bạn</value>
+  </data>
+  <data name="Password is incorrect" xml:space="preserve">
+    <value>Mật khẩu không đúng</value>
+  </data>
+  <data name="Your account is invalid" xml:space="preserve">
+    <value>Tài khoản của bạn không hợp lệ</value>
+  </data>
+  <data name="Your account is already connected" xml:space="preserve">
+    <value>Tài khoản của bạn đang được kết nối</value>
+  </data>
+  <data name="This account is blocked" xml:space="preserve">
+    <value>Tài khoản này đã bị khóa</value>
+  </data>
+  <data name="Please enter your WEBZEN.COM password." xml:space="preserve">
+    <value>Vui lòng nhập mật khẩu WEBZEN.COM của bạn.</value>
+  </data>
+  <data name="This is a blocked character" xml:space="preserve">
+    <value>Nhân vật này đã bị khóa</value>
+  </data>
+  <data name="This account is item blocked." xml:space="preserve">
+    <value>Tài khoản này đã bị khóa vật phẩm.</value>
+  </data>
+  <data name="Please check on http://muonline.webzen.com site" xml:space="preserve">
+    <value>Vui lòng kiểm tra trên trang http://muonline.webzen.com</value>
+  </data>
+  <data name="You cannot remove your character since the guild cannot be removed" xml:space="preserve">
+    <value>Bạn không thể xóa nhân vật vì không thể giải tán bang hội</value>
+  </data>
+  <data name="The character is item blocked" xml:space="preserve">
+    <value>Nhân vật này đã bị khóa vật phẩm</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Tài khoản</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="LoginRememberUsername" xml:space="preserve">
+    <value>Ghi nhớ tài khoản</value>
+    <comment>Login screen: remember-username checkbox label.</comment>
+  </data>
+  <data name="LoginRememberPassword" xml:space="preserve">
+    <value>Ghi nhớ mật khẩu</value>
+    <comment>Login screen: remember-password checkbox label.</comment>
+  </data>
+  <data name="LoginTrustWarning" xml:space="preserve">
+    <value>Chỉ lưu mật khẩu trên máy tính bạn tin tưởng.</value>
+    <comment>Login screen: warning under the remember-password checkbox.</comment>
+  </data>
+  <data name="LoginSavePasswordWarningTitle" xml:space="preserve">
+    <value>CẢNH BÁO!!!</value>
+    <comment>Remember-password confirmation dialog: header.</comment>
+  </data>
+  <data name="LoginSavePasswordWarningBody" xml:space="preserve">
+    <value>Lưu mật khẩu cho phép bất kỳ ai dùng máy tính này đăng nhập vào tài khoản của bạn. Chỉ làm điều này trên máy tính bạn tin tưởng. Lưu mật khẩu?</value>
+    <comment>Remember-password confirmation dialog: body.</comment>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Kết nối</value>
+  </data>
+  <data name="Please wait" xml:space="preserve">
+    <value>Vui lòng chờ</value>
+  </data>
+  <data name="Verifying your account" xml:space="preserve">
+    <value>Đang xác minh tài khoản</value>
+  </data>
+  <data name="Commoner" xml:space="preserve">
+    <value>Thường dân</value>
+  </data>
+  <data name="These items cannot be traded." xml:space="preserve">
+    <value>Không thể giao dịch những vật phẩm này.</value>
+  </data>
+  <data name="An expensive item!" xml:space="preserve">
+    <value>Vật phẩm đắt giá!</value>
+  </data>
+  <data name="Check the item please" xml:space="preserve">
+    <value>Vui lòng kiểm tra vật phẩm</value>
+  </data>
+  <data name="Are you sure you want to sell it?" xml:space="preserve">
+    <value>Bạn có chắc muốn bán nó không?</value>
+  </data>
+  <data name="Increase %d%% of Damage" xml:space="preserve">
+    <value>Tăng %d%% sát thương</value>
+  </data>
+  <data name="Absorb %d%% of Damage" xml:space="preserve">
+    <value>Hấp thụ %d%% sát thương</value>
+  </data>
+  <data name="Increase speed" xml:space="preserve">
+    <value>Tăng tốc độ</value>
+  </data>
+  <data name="Exit game after closing the Chaos interface." xml:space="preserve">
+    <value>Hãy thoát trò chơi sau khi đóng giao diện Chaos.</value>
+  </data>
+  <data name="Charisma Requirement: %d" xml:space="preserve">
+    <value>Yêu cầu Mệnh lệnh: %d</value>
+  </data>
+  <data name="Cannot be traded." xml:space="preserve">
+    <value>Không thể giao dịch.</value>
+  </data>
+  <data name="Leave at least one empty slot in your inventory." xml:space="preserve">
+    <value>Hãy để trống ít nhất một ô trong hành trang.</value>
+  </data>
+  <data name="Slide Help" xml:space="preserve">
+    <value>Trợ giúp trượt</value>
+  </data>
+  <data name="Set option" xml:space="preserve">
+    <value>Tùy chọn bộ</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="Open personal store(S)" xml:space="preserve">
+    <value>Mở cửa hàng cá nhân(S)</value>
+  </data>
+  <data name="Close personal store(S)" xml:space="preserve">
+    <value>Đóng cửa hàng cá nhân(S)</value>
+  </data>
+  <data name="Can't be used in the safe zone" xml:space="preserve">
+    <value>Không thể dùng trong khu vực an toàn</value>
+  </data>
+  <data name="Master" xml:space="preserve">
+    <value>Chủ</value>
+  </data>
+  <data name="Assist. M." xml:space="preserve">
+    <value>Phó chủ</value>
+  </data>
+  <data name="Battle M." xml:space="preserve">
+    <value>Đội trưởng</value>
+  </data>
+  <data name="Members" xml:space="preserve">
+    <value>Thành viên</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Tạo</value>
+  </data>
+  <data name="Purchasing price: %s(%s)" xml:space="preserve">
+    <value>Giá mua: %s(%s)</value>
+  </data>
+  <data name="You can't delete the character that belongs to the guild" xml:space="preserve">
+    <value>Bạn không thể xóa nhân vật đang thuộc bang hội</value>
+  </data>
+  <data name="Blade Master" xml:space="preserve">
+    <value>Blade Master</value>
+  </data>
+  <data name="Grand Master" xml:space="preserve">
+    <value>Grand Master</value>
+  </data>
+  <data name="High Elf" xml:space="preserve">
+    <value>High Elf</value>
+  </data>
+  <data name="Dual Master" xml:space="preserve">
+    <value>Dual Master</value>
+  </data>
+  <data name="Lord Emperor" xml:space="preserve">
+    <value>Lord Emperor</value>
+  </data>
+  <data name="Summoner" xml:space="preserve">
+    <value>Summoner</value>
+  </data>
+  <data name="Bloody Summoner" xml:space="preserve">
+    <value>Bloody Summoner</value>
+  </data>
+  <data name="Dimension Master" xml:space="preserve">
+    <value>Dimension Master</value>
+  </data>
+  <data name="StrongMentalityAndExcellentInsightCreates" xml:space="preserve">
+    <value>Tinh thần mạnh mẽ và trí tuệ xuất sắc tạo nên những lời nguyền mạnh nhất. Nhân vật này còn triệu hồi các sinh vật từ thế giới khác và dùng tà thuật gây hại chống lại kẻ thù.</value>
+  </data>
+  <data name="Create a character" xml:space="preserve">
+    <value>Tạo nhân vật</value>
+  </data>
+  <data name="Strength" xml:space="preserve">
+    <value>Sức mạnh</value>
+  </data>
+  <data name="Agility" xml:space="preserve">
+    <value>Nhanh nhẹn</value>
+  </data>
+  <data name="Vitality" xml:space="preserve">
+    <value>Thể lực</value>
+  </data>
+  <data name="Energy" xml:space="preserve">
+    <value>Năng lượng</value>
+  </data>
+  <data name="KingdomOfWizardsDescendantOfArka" xml:space="preserve">
+    <value>Vương quốc của các pháp sư, hậu duệ của Arka. Thể chất yếu ớt nhưng sở hữu sức mạnh phép thuật to lớn và có thể tùy ý sử dụng phép tấn công.</value>
+  </data>
+  <data name="KingdomOfKnightsDescendantOfLorencia" xml:space="preserve">
+    <value>Vương quốc của các hiệp sĩ, hậu duệ của Lorencia. Với sức mạnh và kiếm thuật vượt trội, có thể sử dụng hầu hết vũ khí cận chiến.</value>
+  </data>
+  <data name="KingdomOfElvesDescendantsOfNoria" xml:space="preserve">
+    <value>Vương quốc của tộc elf, hậu duệ của Noria. Bậc thầy cung tên và sử dụng nhiều loại phép thuật.</value>
+  </data>
+  <data name="ComplexCharacterThatHasACharacteristics" xml:space="preserve">
+    <value>Nhân vật kết hợp đặc điểm của Dark Knight và Dark Wizard. Bậc thầy cận chiến và có thể tùy ý sử dụng phép thuật.</value>
+  </data>
+  <data name="CharismaticCharacterThatCanCommandThe" xml:space="preserve">
+    <value>Nhân vật có sức lôi cuốn, có thể chỉ huy quân đội và điều khiển Dark Spirit và Dark Horse.</value>
+  </data>
+  <data name="Character level above %d cannot be deleted." xml:space="preserve">
+    <value>Không thể xóa nhân vật trên cấp %d.</value>
+  </data>
+  <data name="Would you like to delete %s character?" xml:space="preserve">
+    <value>Bạn có muốn xóa nhân vật %s không?</value>
+  </data>
+  <data name="Character was deleted successfully." xml:space="preserve">
+    <value>Đã xóa nhân vật thành công.</value>
+  </data>
+  <data name="It contains prohibited words." xml:space="preserve">
+    <value>Có chứa từ ngữ bị cấm.</value>
+  </data>
+  <data name="Incorrect character name was entered or same character name exists." xml:space="preserve">
+    <value>Tên nhân vật không hợp lệ hoặc đã có nhân vật trùng tên.</value>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>Mệnh lệnh</value>
+  </data>
+  <data name="Inventory space is insufficient." xml:space="preserve">
+    <value>Hành trang không đủ chỗ.</value>
+  </data>
+  <data name="+Effect limitation" xml:space="preserve">
+    <value>+Giới hạn hiệu ứng</value>
+  </data>
+  <data name="Decrease" xml:space="preserve">
+    <value>Giảm</value>
+  </data>
+  <data name="It can be used with item removed." xml:space="preserve">
+    <value>Có thể dùng khi đã tháo vật phẩm.</value>
+  </data>
+  <data name="This item cannot be dropped." xml:space="preserve">
+    <value>Không thể vứt vật phẩm này.</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>Lớp nhân vật</value>
+  </data>
+  <data name="Incorrect item" xml:space="preserve">
+    <value>Vật phẩm không đúng</value>
+  </data>
+  <data name="Reinforced item can't be dropped." xml:space="preserve">
+    <value>Không thể vứt vật phẩm đã cường hóa.</value>
+  </data>
+  <data name="Can't wear item." xml:space="preserve">
+    <value>Không thể trang bị vật phẩm.</value>
+  </data>
+  <data name="You can only use this in a safe zone." xml:space="preserve">
+    <value>Bạn chỉ có thể dùng vật phẩm này trong khu vực an toàn.</value>
+  </data>
+  <data name=" You cannot use this item while the Potion effects remain active." xml:space="preserve">
+    <value> Bạn không thể dùng vật phẩm này khi hiệu ứng thuốc vẫn còn.</value>
+  </data>
+  <data name="You cannot use the item at certain applicable locations." xml:space="preserve">
+    <value>Bạn không thể dùng vật phẩm ở một số địa điểm nhất định.</value>
+  </data>
+  <data name="This item cannot be used along with an item that's already in use." xml:space="preserve">
+    <value>Không thể dùng vật phẩm này cùng với vật phẩm đang được sử dụng.</value>
+  </data>
+  <data name="Socket option" xml:space="preserve">
+    <value>Tùy chọn socket</value>
+  </data>
+  <data name="Open Inventory (I/V) Window" xml:space="preserve">
+    <value>Mở cửa sổ Hành trang (I/V)</value>
+  </data>
+  <data name="Rage Fighter" xml:space="preserve">
+    <value>Rage Fighter</value>
+  </data>
+  <data name="Fist Master" xml:space="preserve">
+    <value>Fist Master</value>
+  </data>
+  <data name="LegitimateBearersOfTheKarutanRoyal" xml:space="preserve">
+    <value>Những người kế thừa chính thống của Đội Hiệp sĩ Hoàng gia Karutan và là võ sĩ có thể lực phi thường. Họ còn hỗ trợ đồng đội bằng các phép tăng cường.</value>
+  </data>
+  <data name="Open Expanded Inventory (K)" xml:space="preserve">
+    <value>Mở Hành trang mở rộng (K)</value>
+  </data>
+  <data name="Expanded Inventory" xml:space="preserve">
+    <value>Hành trang mở rộng</value>
+  </data>
+  <data name="Insufficient space in the expanded inventory" xml:space="preserve">
+    <value>Hành trang mở rộng không đủ chỗ</value>
+  </data>
+  <data name="Please log in to game again to use the expanded inventory/vault." xml:space="preserve">
+    <value>Vui lòng đăng nhập lại để dùng hành trang/kho mở rộng.</value>
+  </data>
+  <data name="Use this to expand your inventory." xml:space="preserve">
+    <value>Dùng vật phẩm này để mở rộng hành trang.</value>
+  </data>
+  <data name="System Menu" xml:space="preserve">
+    <value>Menu hệ thống</value>
+  </data>
+  <data name="You must purchase Expanded Inventory first." xml:space="preserve">
+    <value>Bạn phải mua Hành trang mở rộng trước.</value>
+  </data>
+  <data name="Repair Item" xml:space="preserve">
+    <value>Sửa vật phẩm</value>
+  </data>
+  <data name="Loading character list" xml:space="preserve">
+    <value>Đang tải danh sách nhân vật</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Phông chữ</value>
+  </data>
+  <data name="DefaultFont" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="KeepFlightEquipmentInIcarus" xml:space="preserve">
+    <value>Ở Icarus bạn không thể tháo đôi cánh hoặc thú cưỡi bay cuối cùng.</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Base Attributes" xml:space="preserve">
+    <value>Chỉ số cơ bản</value>
+  </data>
+  <data name="Storage" xml:space="preserve">
+    <value>Kho đồ</value>
+  </data>
+  <data name="Storage fee" xml:space="preserve">
+    <value>Phí gửi đồ</value>
+  </data>
+  <data name="Deposit" xml:space="preserve">
+    <value>Gửi</value>
+  </data>
+  <data name="Withdraw" xml:space="preserve">
+    <value>Rút</value>
+  </data>
+  <data name="open" xml:space="preserve">
+    <value>mở</value>
+  </data>
+  <data name="Expanded Vault" xml:space="preserve">
+    <value>Kho mở rộng</value>
+  </data>
+  <data name="Opening an Expanded Vault (H)" xml:space="preserve">
+    <value>Mở Kho mở rộng (H)</value>
+  </data>
+  <data name="Enter the amount of Zen you would like to deposit." xml:space="preserve">
+    <value>Nhập số Zen bạn muốn gửi.</value>
+  </data>
+  <data name="Enter the amount of Zen you would like to withdraw." xml:space="preserve">
+    <value>Nhập số Zen bạn muốn rút.</value>
+  </data>
+  <data name="You are short of Zen." xml:space="preserve">
+    <value>Bạn không đủ Zen.</value>
+  </data>
+  <data name="Exceeded maximum amount of Zen you can possess." xml:space="preserve">
+    <value>Đã vượt quá số Zen tối đa bạn có thể sở hữu.</value>
+  </data>
+  <data name="Cannot store in vault." xml:space="preserve">
+    <value>Không thể cất vào kho.</value>
+  </data>
+  <data name="These items cannot be stored in the inventory." xml:space="preserve">
+    <value>Không thể cất những vật phẩm này vào hành trang.</value>
+  </data>
+  <data name="Warehouse Lock/Unlock" xml:space="preserve">
+    <value>Khóa/Mở khóa kho</value>
+  </data>
+  <data name="Inventory is already locked" xml:space="preserve">
+    <value>Kho đã được khóa</value>
+  </data>
+  <data name="Password Verification" xml:space="preserve">
+    <value>Xác minh mật khẩu</value>
+  </data>
+  <data name="Choose 4 digits for password" xml:space="preserve">
+    <value>Chọn 4 chữ số làm mật khẩu</value>
+  </data>
+  <data name="Choose new password" xml:space="preserve">
+    <value>Chọn mật khẩu mới</value>
+  </data>
+  <data name="Verify new password" xml:space="preserve">
+    <value>Xác nhận mật khẩu mới</value>
+  </data>
+  <data name="Enter password again" xml:space="preserve">
+    <value>Nhập lại mật khẩu</value>
+  </data>
+  <data name="it is not allowed to use same 4 numbers" xml:space="preserve">
+    <value>không được dùng 4 chữ số giống nhau</value>
+  </data>
+  <data name="Enter your WEBZEN.COM password." xml:space="preserve">
+    <value>Nhập mật khẩu WEBZEN.COM của bạn.</value>
+  </data>
+  <data name="EnterYourWEBZENCOMPassword697" xml:space="preserve">
+    <value>Nhập mật khẩu WEBZEN.COM của bạn</value>
+  </data>
+  <data name="Incorrect password" xml:space="preserve">
+    <value>Mật khẩu không đúng</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="Trade" xml:space="preserve">
+    <value>Giao dịch</value>
+  </data>
+  <data name="Zen Trade" xml:space="preserve">
+    <value>Giao dịch Zen</value>
+  </data>
+  <data name="About %d" xml:space="preserve">
+    <value>Khoảng %d</value>
+  </data>
+  <data name="Warning!" xml:space="preserve">
+    <value>Cảnh báo!</value>
+  </data>
+  <data name="Notice! Please check out" xml:space="preserve">
+    <value>Chú ý! Vui lòng kiểm tra</value>
+  </data>
+  <data name="the level of the player" xml:space="preserve">
+    <value>cấp độ của người chơi</value>
+  </data>
+  <data name="and the items before trading." xml:space="preserve">
+    <value>và vật phẩm trước khi giao dịch.</value>
+  </data>
+  <data name="The levels and options of some items" xml:space="preserve">
+    <value>Cấp độ và tùy chọn của một số vật phẩm</value>
+  </data>
+  <data name="have been changed in trade." xml:space="preserve">
+    <value>đã bị thay đổi trong giao dịch.</value>
+  </data>
+  <data name="Please check whether the item is" xml:space="preserve">
+    <value>Vui lòng kiểm tra xem vật phẩm có phải là</value>
+  </data>
+  <data name="the same item that you want to trade." xml:space="preserve">
+    <value>vật phẩm bạn muốn giao dịch không.</value>
+  </data>
+  <data name="would like to trade with you." xml:space="preserve">
+    <value>muốn giao dịch với bạn.</value>
+  </data>
+  <data name="Enter the amount of Zen you would like to trade." xml:space="preserve">
+    <value>Nhập số Zen bạn muốn giao dịch.</value>
+  </data>
+  <data name="Your trade has been canceled." xml:space="preserve">
+    <value>Giao dịch của bạn đã bị hủy.</value>
+  </data>
+  <data name="You cannot trade right now." xml:space="preserve">
+    <value>Bạn không thể giao dịch lúc này.</value>
+  </data>
+  <data name="Your trade has been canceled because your inventory is full." xml:space="preserve">
+    <value>Giao dịch của bạn đã bị hủy vì hành trang đã đầy.</value>
+  </data>
+  <data name="Trade request is canceled" xml:space="preserve">
+    <value>Yêu cầu giao dịch đã bị hủy</value>
+  </data>
+  <data name="Reinforced item can't be traded." xml:space="preserve">
+    <value>Không thể giao dịch vật phẩm đã cường hóa.</value>
+  </data>
+  <data name="Personal store" xml:space="preserve">
+    <value>Cửa hàng cá nhân</value>
+  </data>
+  <data name="[Store]" xml:space="preserve">
+    <value>[Cửa hàng]</value>
+  </data>
+  <data name="Open1107" xml:space="preserve">
+    <value>Mở</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Đã đóng</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="Still opening" xml:space="preserve">
+    <value>Đang mở</value>
+  </data>
+  <data name="Zen" xml:space="preserve">
+    <value>Zen</value>
+  </data>
+  <data name="W Coin(C)" xml:space="preserve">
+    <value>W Coin(C)</value>
+  </data>
+  <data name="W Coin(P)" xml:space="preserve">
+    <value>W Coin(P)</value>
+  </data>
+  <data name="Goblin Points" xml:space="preserve">
+    <value>Goblin Points</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Tiền tệ</value>
+  </data>
+  <data name="Currency: %ls" xml:space="preserve">
+    <value>Tiền tệ: %ls</value>
+  </data>
+  <data name="Other items" xml:space="preserve">
+    <value>Vật phẩm khác</value>
+  </data>
+  <data name="Enter selling price." xml:space="preserve">
+    <value>Nhập giá bán.</value>
+  </data>
+  <data name="Selling price : %s zen" xml:space="preserve">
+    <value>Giá bán : %s zen</value>
+  </data>
+  <data name="Do you want to sell item at this price?" xml:space="preserve">
+    <value>Bạn có muốn bán vật phẩm với giá này không?</value>
+  </data>
+  <data name="Do you want to buy an item?" xml:space="preserve">
+    <value>Bạn có muốn mua vật phẩm không?</value>
+  </data>
+  <data name="Do you want to open a store?" xml:space="preserve">
+    <value>Bạn có muốn mở cửa hàng không?</value>
+  </data>
+  <data name="There's no store name or item price." xml:space="preserve">
+    <value>Chưa có tên cửa hàng hoặc giá vật phẩm.</value>
+  </data>
+  <data name="This item is not allowed to use the private store." xml:space="preserve">
+    <value>Vật phẩm này không được phép bán trong cửa hàng cá nhân.</value>
+  </data>
+  <data name="Selling price when opening the store" xml:space="preserve">
+    <value>Giá bán khi mở cửa hàng</value>
+  </data>
+  <data name="Please verify." xml:space="preserve">
+    <value>Vui lòng kiểm tra lại.</value>
+  </data>
+  <data name="Already in the personal store" xml:space="preserve">
+    <value>Đã có trong cửa hàng cá nhân</value>
+  </data>
+  <data name="Cancel sold item" xml:space="preserve">
+    <value>Hủy vật phẩm đã bán</value>
+  </data>
+  <data name="Cancel purchased item" xml:space="preserve">
+    <value>Hủy vật phẩm đã mua</value>
+  </data>
+  <data name="Can't be returned." xml:space="preserve">
+    <value>Không thể hoàn trả.</value>
+  </data>
+  <data name="All item trading" xml:space="preserve">
+    <value>Mọi giao dịch vật phẩm</value>
+  </data>
+  <data name="can only be done using zen." xml:space="preserve">
+    <value>chỉ có thể thực hiện bằng zen.</value>
+  </data>
+  <data name="Merchant" xml:space="preserve">
+    <value>Thương nhân</value>
+  </data>
+  <data name="Would you like to purchase?" xml:space="preserve">
+    <value>Bạn có muốn mua không?</value>
+  </data>
+  <data name="Tax rate: %d%% (changed in real-time)" xml:space="preserve">
+    <value>Thuế suất: %d%% (thay đổi theo thời gian thực)</value>
+  </data>
+  <data name="Reinforced item can't be sold." xml:space="preserve">
+    <value>Không thể bán vật phẩm đã cường hóa.</value>
+  </data>
+  <data name="Life: %d/%d" xml:space="preserve">
+    <value>Máu: %d/%d</value>
+  </data>
+  <data name="ManaDD359" xml:space="preserve">
+    <value>Mana: %d/%d</value>
+  </data>
+  <data name="A G: %d / %d" xml:space="preserve">
+    <value>A G: %d / %d</value>
+  </data>
+  <data name=" S D : %d / %d" xml:space="preserve">
+    <value> S D : %d / %d</value>
+  </data>
+  <data name="EXP:%I64d / %I64d" xml:space="preserve">
+    <value>Kinh nghiệm:%llu / %llu</value>
+  </data>
+  <data name="Character (C)" xml:space="preserve">
+    <value>Nhân vật (C)</value>
+  </data>
+  <data name="Friend (F)" xml:space="preserve">
+    <value>Bạn bè (F)</value>
+  </data>
+  <data name="Menu (U)" xml:space="preserve">
+    <value>Menu (U)</value>
+  </data>
+  <data name="Party (P)" xml:space="preserve">
+    <value>Tổ đội (P)</value>
+  </data>
+  <data name="Guild (G)" xml:space="preserve">
+    <value>Bang hội (G)</value>
+  </data>
+  <data name="Command (D)" xml:space="preserve">
+    <value>Lệnh (D)</value>
+  </data>
+  <data name="MU Item Shop(X)" xml:space="preserve">
+    <value>Cửa hàng vật phẩm MU(X)</value>
+  </data>
+  <data name="You must be at least level 6 to use the 'My Friend' function." xml:space="preserve">
+    <value>Bạn phải đạt ít nhất cấp 6 để dùng chức năng 'Bạn bè'.</value>
+  </data>
+  <data name="Official MU Helper Setting" xml:space="preserve">
+    <value>Cài đặt MU Helper</value>
+  </data>
+  <data name="Start Official MU Helper" xml:space="preserve">
+    <value>Bật MU Helper</value>
+  </data>
+  <data name="Stop Official MU Helper" xml:space="preserve">
+    <value>Tắt MU Helper</value>
+  </data>
+  <data name="Duration period: %s" xml:space="preserve">
+    <value>Thời hạn: %s</value>
+  </data>
+  <data name="CancelSkillQuestion" xml:space="preserve">
+    <value>Bạn có muốn hủy %ls không?</value>
+  </data>
+  <data name="Dmg(rate): %d~%d (%d)" xml:space="preserve">
+    <value>Sát thương(tỷ lệ): %d~%d (%d)</value>
+  </data>
+  <data name="Dmg: %d~%d" xml:space="preserve">
+    <value>Sát thương: %d~%d</value>
+  </data>
+  <data name="Defense (rate):%d (%d +%d)" xml:space="preserve">
+    <value>Phòng thủ (tỷ lệ):%d (%d +%d)</value>
+  </data>
+  <data name="Defense: %d (+%d)" xml:space="preserve">
+    <value>Phòng thủ: %d (+%d)</value>
+  </data>
+  <data name="Defense (rate):%d (%d)" xml:space="preserve">
+    <value>Phòng thủ (tỷ lệ):%d (%d)</value>
+  </data>
+  <data name="HP: %d / %d" xml:space="preserve">
+    <value>HP: %d / %d</value>
+  </data>
+  <data name="Mana: %d / %d" xml:space="preserve">
+    <value>Mana: %d / %d</value>
+  </data>
+  <data name="Wizardry Dmg: %d~%d (+%d)" xml:space="preserve">
+    <value>Sát thương phép: %d~%d (+%d)</value>
+  </data>
+  <data name="WizardryDmgDD216" xml:space="preserve">
+    <value>Sát thương phép: %d~%d</value>
+  </data>
+  <data name="Point: %d" xml:space="preserve">
+    <value>Điểm: %d</value>
+  </data>
+  <data name="Close (%s)" xml:space="preserve">
+    <value>Đóng (%s)</value>
+  </data>
+  <data name="Quest" xml:space="preserve">
+    <value>Nhiệm vụ</value>
+  </data>
+  <data name="Pet" xml:space="preserve">
+    <value>Thú cưng</value>
+  </data>
+  <data name="Skill Damage: %d%%" xml:space="preserve">
+    <value>Sát thương kỹ năng: %d%%</value>
+  </data>
+  <data name=" Curse Spell: %d ~ %d(+%d)" xml:space="preserve">
+    <value> Lời nguyền: %d ~ %d(+%d)</value>
+  </data>
+  <data name="CurseSpellDD1694" xml:space="preserve">
+    <value> Lời nguyền: %d ~ %d</value>
+  </data>
+  <data name="Master skill tree (A)" xml:space="preserve">
+    <value>Cây kỹ năng Master (A)</value>
+  </data>
+  <data name="DD1907" xml:space="preserve">
+    <value>[+]:%d%%|[-]:%d%%</value>
+  </data>
+  <data name="Attack rate: %d" xml:space="preserve">
+    <value>Tỷ lệ tấn công: %d</value>
+  </data>
+  <data name="Attack rate: %d (+%d)" xml:space="preserve">
+    <value>Tỷ lệ tấn công: %d (+%d)</value>
+  </data>
+  <data name="DefenseRateDD2110" xml:space="preserve">
+    <value>Tỷ lệ phòng thủ: %d (+%d)</value>
+  </data>
+  <data name="Melee Damage: %d%%" xml:space="preserve">
+    <value>Sát thương cận chiến: %d%%</value>
+  </data>
+  <data name="Divine Damage (Roar, Slasher): %d%%" xml:space="preserve">
+    <value>Sát thương thần thánh (Roar, Slasher): %d%%</value>
+  </data>
+  <data name="AOE Damage (Dark Side): %d%%" xml:space="preserve">
+    <value>Sát thương diện rộng (Dark Side): %d%%</value>
+  </data>
+  <data name="Level: %u | Resets: %u" xml:space="preserve">
+    <value>Cấp: %u | Reset: %u</value>
+  </data>
+  <data name="StatPointsAdded" xml:space="preserve">
+    <value>Đã cộng</value>
+  </data>
+  <data name="StatPointsRemoved" xml:space="preserve">
+    <value>Đã trừ</value>
+  </data>
+  <data name="Critical damage rate: %d%%" xml:space="preserve">
+    <value>Tỷ lệ sát thương chí mạng: %d%%</value>
+  </data>
+  <data name="Critical damage rate: %d%% (+%d%%)" xml:space="preserve">
+    <value>Tỷ lệ sát thương chí mạng: %d%% (+%d%%)</value>
+  </data>
+  <data name="Critical damage rate" xml:space="preserve">
+    <value>Tỷ lệ sát thương chí mạng</value>
+  </data>
+  <data name="Luck (×%d): %d%%" xml:space="preserve">
+    <value>May mắn (×%d): %d%%</value>
+  </data>
+  <data name="Set options: %d%%" xml:space="preserve">
+    <value>Tùy chọn bộ: %d%%</value>
+  </data>
+  <data name="Socket options: %d%%" xml:space="preserve">
+    <value>Tùy chọn socket: %d%%</value>
+  </data>
+  <data name="Total: %d%%" xml:space="preserve">
+    <value>Tổng: %d%%</value>
+  </data>
+  <data name="Damage" xml:space="preserve">
+    <value>Sát thương</value>
+  </data>
+  <data name="Normal hit: %d~%d" xml:space="preserve">
+    <value>Đòn thường: %d~%d</value>
+  </data>
+  <data name="Critical hit: %d" xml:space="preserve">
+    <value>Đòn chí mạng: %d</value>
+  </data>
+  <data name="Excellent hit: %d" xml:space="preserve">
+    <value>Đòn hoàn hảo: %d</value>
+  </data>
+  <data name="before the target's defense" xml:space="preserve">
+    <value>trước khi trừ phòng thủ của mục tiêu</value>
+  </data>
+  <data name="Critical damage" xml:space="preserve">
+    <value>Sát thương chí mạng</value>
+  </data>
+  <data name="Critical damage from set options: +%d" xml:space="preserve">
+    <value>Tùy chọn bộ: +%d</value>
+  </data>
+  <data name="Critical damage from harmony options: +%d" xml:space="preserve">
+    <value>Tùy chọn harmony: +%d</value>
+  </data>
+  <data name="Critical damage from socket options: +%d" xml:space="preserve">
+    <value>Tùy chọn socket: +%d</value>
+  </data>
+  <data name="Critical damage total: +%d" xml:space="preserve">
+    <value>Tổng: +%d</value>
+  </data>
+  <data name="Attack rate (PvM): +%d" xml:space="preserve">
+    <value>Tỷ lệ tấn công (PvM): +%d</value>
+  </data>
+  <data name="Dark Raven damage: +%d~%d" xml:space="preserve">
+    <value>Sát thương {item:13,5}: +%d~%+d</value>
+  </data>
+  <data name="Dark Raven attack speed: +%d" xml:space="preserve">
+    <value>Tốc độ tấn công {item:13,5}: +%d</value>
+  </data>
+  <data name="Dark Raven attack success rate: +%d" xml:space="preserve">
+    <value>Tỷ lệ tấn công trúng {item:13,5}: +%d</value>
+  </data>
+  <data name="Dark Horse damage: +%d~%d" xml:space="preserve">
+    <value>Sát thương {item:13,4}: +%d~%+d</value>
+  </data>
+  <data name="Dark Horse attack speed: +%d" xml:space="preserve">
+    <value>Tốc độ tấn công {item:13,4}: +%d</value>
+  </data>
+  <data name="Dark Horse attack success rate: +%d" xml:space="preserve">
+    <value>Tỷ lệ tấn công trúng {item:13,4}: +%d</value>
+  </data>
+  <data name="Guild members as guild master: +%d" xml:space="preserve">
+    <value>Thành viên bang hội khi là chủ bang: +%d</value>
+  </data>
+  <data name="WarpBlockedByEquipment" xml:space="preserve">
+    <value>Bạn không thể dịch chuyển tới đó với trang bị hiện tại.</value>
+  </data>
+  <data name="Warp master level %d" xml:space="preserve">
+    <value>ML %d</value>
+  </data>
+  <data name="Warp resets %d" xml:space="preserve">
+    <value>R %d</value>
+  </data>
+</root>
