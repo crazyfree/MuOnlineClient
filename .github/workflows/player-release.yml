@@ -82,6 +82,13 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
+      - name: Checkout this workflow's release files
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: _release
+          sparse-checkout: .github/player-release
+
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v6
         with:
@@ -182,6 +189,11 @@ jobs:
               --translations $translations --out (Join-Path $stage "Data")
             if ($LASTEXITCODE -ne 0) { throw "Building Data/Local/$env:DATA_LANGUAGE failed." }
           }
+
+          # This server's groups and channels on the login screen, in place of the branch's sample list. The workflow
+          # runs from main, so the file comes from main's checkout of this workflow, not from the built branch.
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE "_release/.github/player-release/ServerList.json") `
+            -Destination (Join-Path $stage "Data/Local/ServerList.json") -Force
 
           # The server's defaults for a player's first start.
           $template = Join-Path $stage "config.ini.template"
