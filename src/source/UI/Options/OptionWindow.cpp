@@ -177,6 +177,7 @@ static const struct { const char* code; const wchar_t* label; } s_Languages[] = 
     { "ru",    L"Русский" },                   // Русский
     { "tl",    L"Tagalog" },
     { "uk",    L"Українська" }, // Українська
+    { "vi",    L"Tiếng Việt" },
     { "zh-CN", L"简体中文" },
     { "zh-TW", L"繁體中文" },                                      // 繁體中文
 };
