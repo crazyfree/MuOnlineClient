@@ -32,6 +32,10 @@ on:
         description: UI language on first start (en, vi, ...)
         default: vi
         required: true
+      data_language:
+        description: Data language folder for quests, ticker and tooltips (Eng, Por, Spn, or Vie built from tools/LegacyLocale/vi.json)
+        default: Vie
+        required: true
 
 concurrency:
   group: player-release
@@ -59,6 +63,7 @@ jobs:
           SERVER_HOST: ${{ inputs.server_host }}
           SERVER_PORT: ${{ inputs.server_port }}
           LOCALE: ${{ inputs.locale }}
+          DATA_LANGUAGE: ${{ inputs.data_language }}
         run: |
           if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 1.0.0." }
           if ($env:SERVER_HOST -notmatch '^[A-Za-z0-9.-]+$') {
@@ -66,6 +71,7 @@ jobs:
           }
           if ($env:SERVER_PORT -notmatch '^\d{1,5}$' -or [int]$env:SERVER_PORT -gt 65535) { throw "Bad port." }
           if ($env:LOCALE -notmatch '^[A-Za-z]{2}(-[A-Za-z]{2})?$') { throw "Bad locale." }
+          if ($env:DATA_LANGUAGE -notmatch '^[A-Z][a-z]{2}$') { throw "Data language must look like Eng or Vie." }
           if (gh release view "client-v$env:VERSION" -R "$env:GITHUB_REPOSITORY" 2>$null) {
             throw "Release client-v$env:VERSION exists already."
           }
@@ -144,6 +150,7 @@ jobs:
           SERVER_HOST: ${{ inputs.server_host }}
           SERVER_PORT: ${{ inputs.server_port }}
           LOCALE: ${{ inputs.locale }}
+          DATA_LANGUAGE: ${{ inputs.data_language }}
         run: |
           $built = "$env:BUILD_DIR/src/Release"
           $stage = Join-Path $env:RUNNER_TEMP "game"
@@ -163,6 +170,19 @@ jobs:
             if (-not (Test-Path -LiteralPath (Join-Path $stage $required) -PathType Container)) { throw "Missing $required/." }
           }
 
+          # A data language the original client lacks is built from Eng and the UI language's translations
+          # (tools/LegacyLocale): quest dialogue and titles, the slide ticker, socket, Jewel of Harmony and master
+          # skill texts.
+          if (-not (Test-Path -LiteralPath (Join-Path $stage "Data/Local/$env:DATA_LANGUAGE") -PathType Container)) {
+            $translations = "tools/LegacyLocale/$env:LOCALE.json"
+            if (-not (Test-Path -LiteralPath $translations -PathType Leaf)) {
+              throw "Data/Local/$env:DATA_LANGUAGE is not shipped and $translations is missing."
+            }
+            python tools/LegacyLocale/build_locale.py build --data src/bin/Data --target $env:DATA_LANGUAGE `
+              --translations $translations --out (Join-Path $stage "Data")
+            if ($LASTEXITCODE -ne 0) { throw "Building Data/Local/$env:DATA_LANGUAGE failed." }
+          }
+
           # The server's defaults for a player's first start.
           $template = Join-Path $stage "config.ini.template"
           $text = Get-Content -LiteralPath $template -Raw -Encoding utf8
@@ -171,6 +191,7 @@ jobs:
             "ServerIP"   = $env:SERVER_HOST
             "ServerPort" = $env:SERVER_PORT
             "Locale"     = $env:LOCALE
+            "Language"   = $env:DATA_LANGUAGE
           }
           foreach ($key in $set.Keys) {
             # Up to the line break: a Windows checkout ends the lines with CRLF.
@@ -179,7 +200,7 @@ jobs:
             $text = [regex]::Replace($text, $pattern, "$key=$($set[$key])")
           }
           [IO.File]::WriteAllText($template, $text, [Text.UTF8Encoding]::new($false))
-          Get-Content -LiteralPath $template | Select-String -Pattern '^(Name|ServerIP|ServerPort|Locale)='
+          Get-Content -LiteralPath $template | Select-String -Pattern '^(Name|ServerIP|ServerPort|Locale|Language)='
 
           "STAGE=$stage" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           $size = (Get-ChildItem -LiteralPath $stage -Recurse -File | Measure-Object Length -Sum).Sum
