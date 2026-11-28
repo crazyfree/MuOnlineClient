@@ -21,6 +21,7 @@
         "ru": "Контракт может быть заключен на %d раз.",
         "tl": "Maaaring gawin ang kontrata para sa %d beses.",
         "uk": "Контракт можна укласти на %d разів.",
+        "vi": "Có thể lập khế ước %d lần.",
         "zh-TW": "可以簽訂%d次的合約。"
       },
       "proceed": {
@@ -34,6 +35,7 @@
         "ru": "Хотите продолжить контракт?",
         "tl": "Gusto mo bang magpatuloy sa kontrata?",
         "uk": "Бажаєте продовжити контракт?",
+        "vi": "Bạn có muốn tiếp tục lập khế ước không?",
         "zh-TW": "您想繼續履行合約嗎？"
       },
       "onMount": {
@@ -47,6 +49,7 @@
         "ru": "Контракт не может быть заключен, когда вы находитесь на скакуне.",
         "tl": "Ang kontrata ay hindi maaaring gawin kapag ikaw ay nasa bundok.",
         "uk": "Контракт не можна укласти, коли ви перебуваєте на верховій їзді.",
+        "vi": "Không thể lập khế ước khi đang cưỡi thú.",
         "zh-TW": "坐騎時無法簽訂契約。"
       },
       "needGuardian": {
@@ -60,6 +63,7 @@
         "ru": "Нам нужен страж, который защитит волка.",
         "tl": "Kailangan natin ng tagapag-alaga para protektahan ang lobo.",
         "uk": "Нам потрібен охоронець, щоб захистити вовка.",
+        "vi": "Chúng ta cần một hộ vệ để bảo vệ con sói.",
         "zh-TW": "我們需要一個守護者來保護狼。"
       },
       "destroyed": {
@@ -73,6 +77,7 @@
         "ru": "Дальнейший контракт невозможно заключить, так как алтарь разрушен.",
         "tl": "Ang karagdagang kontrata ay hindi maaaring gawin dahil ang altar ay nawasak.",
         "uk": "Подальший контракт неможливий, оскільки вівтар було зруйновано.",
+        "vi": "Không thể lập thêm khế ước vì bệ thờ đã bị phá hủy.",
         "zh-TW": "由於祭壇已被毀壞，進一步的契約無法進行。"
       },
       "ongoing": {
@@ -86,6 +91,7 @@
         "ru": "Контракт действует, поэтому двойной договор невозможен.",
         "tl": "Patuloy ang kontrata kaya hindi posible ang dual compact.",
         "uk": "Контракт діє, тому подвійний компакт неможливий.",
+        "vi": "Khế ước đang diễn ra nên không thể lập khế ước kép.",
         "zh-TW": "合約正在進行中，因此雙重緊湊是不可能的。"
       }
     }
@@ -3097,6 +3103,7 @@
           "ru": "Только уровень выше %d может выполнить Комбинацию Хаоса.",
           "tl": "Ang antas lamang sa itaas ng %d ang makakagawa ng Chaos Combination.",
           "uk": "Тільки рівень вище %d може виконувати комбінацію хаосу.",
+          "vi": "Chỉ nhân vật trên cấp %d mới kết hợp Chaos được.",
           "zh-TW": "只有%d以上的等級才能進行混沌組合。"
         }
       },
@@ -4889,6 +4896,7 @@
                 "ru": "— Ты вообще знаешь обо мне? Лугард одновременно благословил и проклял меня. Вам могут помочь, если вы обладаете соответствующей квалификацией».",
                 "tl": "'May alam ka pa ba tungkol sa akin? Pareho akong pinagpala at isinumpa mula kay Lugard. Maaari kang matulungan kung ikaw ay angkop na kuwalipikado.'",
                 "uk": "«Ти взагалі про мене знаєш? Мене одночасно благословив і прокляв Лугард. Вам можуть допомогти, якщо ви маєте належну кваліфікацію».",
+                "vi": "'Ngươi có biết về ta không? Ta vừa được Lugard ban phước vừa bị nguyền rủa. Nếu đủ tư cách, ngươi có thể được giúp đỡ.'",
                 "zh-TW": "'你還了解我嗎？我既受到盧加德的祝福，也受到盧加德的詛咒。如果您有適當的資格，您可能會得到幫助。"
               },
               {
@@ -4902,6 +4910,7 @@
                 "ru": "Если вы прошли испытание апостола Девина, гвардеец-оборотень отправит вас и членов вашей группы в казарму Балгасса.",
                 "tl": "Kung nakapasa ka sa pagsubok ni Apostol Devin, ipapadala ka ng Werewolf Guardsman at ng iyong mga miyembro ng partido na Balgass' Barrack.",
                 "uk": "Якщо ви пройшли випробування Апостола Девіна, Werewolf Guardsman надішле вам і членам вашої групи казарму Балгаса.",
+                "vi": "Nếu bạn đã vượt qua thử thách của Apostle Devin, Werewolf Guardsman sẽ đưa bạn và tổ đội đến Balgass' Barrack.",
                 "zh-TW": "如果你通過了使徒德文的考驗，狼人守衛將把你和你的小隊成員送到巴爾加斯的兵營。"
               },
               {
@@ -4915,6 +4924,7 @@
                 "ru": "Вы должны находиться близко друг к другу, чтобы сразу войти в казарму Балгасса.",
                 "tl": "Dapat kang matatagpuan malapit nang magkasama upang makapasok nang sabay-sabay sa Balgass' Barrack.",
                 "uk": "Ви повинні розташуватися близько один до одного, щоб відразу потрапити в казарму Балгаса.",
+                "vi": "Các bạn phải đứng gần nhau để cùng vào Balgass' Barrack một lúc.",
                 "zh-TW": "你們必須靠得很近才能立即進入巴爾加斯的軍營。"
               },
               {
@@ -4928,6 +4938,7 @@
                 "ru": "Чтобы получить помощь от гвардейца-оборотня; вы должны заплатить ему 3 000 000 дзэн.",
                 "tl": "Upang makatanggap ng tulong mula sa Werewolf Guardsman; kailangan mong bayaran siya ng 3,000,000 Zen.",
                 "uk": "Щоб отримати допомогу від Werewolf Guardsman; ви повинні заплатити йому 3 000 000 дзен.",
+                "vi": "Để được Werewolf Guardsman giúp đỡ, bạn phải trả cho hắn 3,000,000 Zen.",
                 "zh-TW": "為了得到狼人守衛的幫助；你必須付給他 3,000,000 Zen。"
               }
             ],
@@ -4952,6 +4963,7 @@
                 "ru": "Вам не хватает дзэн.",
                 "tl": "Kulang ka kay Zen.",
                 "uk": "Вам не вистачає Дзен.",
+                "vi": "Bạn không đủ Zen.",
                 "zh-TW": "你缺乏禪宗。"
               }
             }
@@ -5004,6 +5016,7 @@
                 "ru": "'Хм, а ты кто? Я в замешательстве. Вы вообще одобряете Балгасса?",
                 "tl": "'Hmm, sino ka? naguguluhan ako. Approved ka na ba kay Balgass?",
                 "uk": "«Хм, хто ти? я збентежений Ви взагалі схвалюєте Балгасса?",
+                "vi": "'Hừm, ngươi là ai? Ta bối rối quá. Ngươi có được Balgass chấp thuận không vậy?",
                 "zh-TW": "’嗯，你是誰？我很困惑。您是否認可巴爾加斯？"
               },
               {
@@ -5017,6 +5030,7 @@
                 "ru": "12 апостолов Лугадра помогают ослепить привратника на дороге к месту упокоения Балгасса.",
                 "tl": "Ang 12 apostol ni Lugadr ay tumutulong sa pamamagitan ng pagbulag sa bantay-pinto sa daan patungo sa Balgass' Resting Place.",
                 "uk": "12 апостолів Лугадра допомагають, засліплюючи воротаря біля дороги до місця спочинку Балгаса.",
+                "vi": "12 tông đồ của Lugard đang giúp bằng cách làm mù người gác cổng trên đường đến Balgass' Resting Place.",
                 "zh-TW": "盧加德爾的 12 名使徒正在幫忙，他們蒙蔽了通往巴爾加斯安息之地的道路旁的守門人。"
               },
               {
@@ -5030,6 +5044,7 @@
                 "ru": "Третья миссия апостола Девина позволяет войти в место упокоения.",
                 "tl": "Ang ikatlong kahilingan sa misyon ni Apostol Devin ay nagbibigay-daan sa pagpasok sa pahingahang lugar.",
                 "uk": "Третє прохання апостола Девіна про місію дозволяє ввійти до місця спочинку.",
+                "vi": "Lời nhờ thứ ba của Apostle Devin cho phép vào nơi yên nghỉ.",
                 "zh-TW": "使徒德文的第三個任務請求允許進入安息之地。"
               }
             ],
@@ -5718,6 +5733,7 @@
             "ru": "Здоровье восстановлено на 100%.",
             "tl": "Ang kalusugan ay nakuhang muli ng 100%.",
             "uk": "Здоров'я відновлено на 100%.",
+            "vi": "Đã hồi 100% sinh lực.",
             "zh-TW": "健康已恢復100%。"
           }
         }
@@ -5748,6 +5764,7 @@
             "ru": "Мана восстановлена ​​на 100%.",
             "tl": "Nabawi ang Mana ng 100%.",
             "uk": "Мана була відновлена ​​на 100%.",
+            "vi": "Đã hồi 100% mana.",
             "zh-TW": "魔力已恢復100%。"
           }
         }

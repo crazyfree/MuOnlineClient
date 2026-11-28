@@ -31,6 +31,7 @@
         "ru": "Сила атаки увеличивается.",
         "tl": "Tumataas ang lakas ng pag-atake.",
         "uk": "Сила атаки збільшується.",
+        "vi": "Sức tấn công tăng.",
         "zh-CN": "攻击力提高。",
         "zh-TW": "攻擊力提高。"
       },
@@ -83,6 +84,7 @@
         "ru": "Защита увеличивается.",
         "tl": "Tumataas ang depensa.",
         "uk": "Захист збільшується.",
+        "vi": "Phòng thủ tăng.",
         "zh-CN": "防御力提高。",
         "zh-TW": "防禦力提高。"
       },
@@ -135,6 +137,7 @@
         "ru": "Сила атаки и защита увеличиваются.",
         "tl": "Tumataas ang lakas ng pag-atake at depensa.",
         "uk": "Сила атаки та захист збільшуються.",
+        "vi": "Sức tấn công và phòng thủ tăng.",
         "zh-CN": "攻击力与防御力提高。",
         "zh-TW": "攻擊力與防禦力提高。"
       }
@@ -166,6 +169,7 @@
         "ru": "Мана поглощает урон.",
         "tl": "Sinisipsip ng mana ang pinsala.",
         "uk": "Мана поглинає шкоду.",
+        "vi": "Mana hấp thụ sát thương.",
         "zh-CN": "以魔法值吸收伤害。",
         "zh-TW": "以法力吸收傷害。"
       },
@@ -240,6 +244,7 @@
         "ru": "Критический урон увеличивается.",
         "tl": "Tumataas ang kritikal na pinsala.",
         "uk": "Критична шкода збільшується.",
+        "vi": "Sát thương chí mạng tăng.",
         "zh-CN": "幸运一击伤害提高。",
         "zh-TW": "暴擊傷害提高。"
       },
@@ -301,6 +306,7 @@
         "ru": "Стрелы не расходуются.",
         "tl": "Hindi nauubos ang mga palaso.",
         "uk": "Стріли не витрачаються.",
+        "vi": "Không tiêu hao mũi tên.",
         "zh-CN": "不消耗箭矢。",
         "zh-TW": "不消耗箭矢。"
       },
@@ -372,6 +378,7 @@
         "ru": "Макс. жизнь увеличивается.",
         "tl": "Tumataas ang max na buhay.",
         "uk": "Макс. життя збільшується.",
+        "vi": "Sinh lực tối đa tăng.",
         "zh-CN": "最大生命值提高。",
         "zh-TW": "最大生命提高。"
       },
@@ -438,6 +445,7 @@
         "ru": "Макс. мана увеличивается.",
         "tl": "Tumataas ang max na mana.",
         "uk": "Макс. мана збільшується.",
+        "vi": "Mana tối đa tăng.",
         "zh-CN": "最大魔法值提高。",
         "zh-TW": "最大法力提高。"
       }
@@ -471,6 +479,7 @@
         "ru": "Сила атаки +20%",
         "tl": "Lakas ng pag-atake +20%",
         "uk": "Сила атаки +20%",
+        "vi": "Sức tấn công +20%",
         "zh-CN": "攻击力 +20%",
         "zh-TW": "攻擊力 +20%"
       }
@@ -504,6 +513,7 @@
         "ru": "Скорость восстановления AG +8\nСопротивление молнии и льду увеличено\nСкорость атаки +20",
         "tl": "Bilis ng pagbawi ng AG +8\nTumataas ang resistensya sa kidlat at yelo\nBilis ng pag-atake +20",
         "uk": "Швидкість відновлення AG +8\nОпір блискавці та льоду збільшено\nШвидкість атаки +20",
+        "vi": "Tốc độ hồi AG +8\nKháng sét và băng tăng\nTốc độ tấn công +20",
         "zh-CN": "AG恢复速度 +8\n雷、冰抗性提高\n攻击速度 +20",
         "zh-TW": "AG恢復速度 +8\n雷、冰抗性提高\n攻擊速度 +20"
       }
@@ -576,6 +586,7 @@
         "ru": "Наблюдает за замком.",
         "tl": "Binabantayan ang kastilyo.",
         "uk": "Стежить за замком.",
+        "vi": "Đang canh giữ lâu đài.",
         "zh-CN": "正在监视城堡。",
         "zh-TW": "正在監視城堡。"
       }
@@ -610,6 +621,7 @@
         "ru": "Штурмует замок",
         "tl": "Sinasalakay ang kastilyo",
         "uk": "Штурмує замок",
+        "vi": "Đang tấn công lâu đài",
         "zh-CN": "正在攻城",
         "zh-TW": "正在攻城"
       }
@@ -644,6 +656,7 @@
         "ru": "Штурмует замок",
         "tl": "Sinasalakay ang kastilyo",
         "uk": "Штурмує замок",
+        "vi": "Đang tấn công lâu đài",
         "zh-CN": "正在攻城",
         "zh-TW": "正在攻城"
       }
@@ -678,6 +691,7 @@
         "ru": "Штурмует замок",
         "tl": "Sinasalakay ang kastilyo",
         "uk": "Штурмує замок",
+        "vi": "Đang tấn công lâu đài",
         "zh-CN": "正在攻城",
         "zh-TW": "正在攻城"
       }
@@ -711,6 +725,7 @@
         "ru": "Невидим",
         "tl": "Hindi nakikita",
         "uk": "Невидимий",
+        "vi": "Tàng hình",
         "zh-CN": "隐身中",
         "zh-TW": "隱身中"
       }
@@ -967,6 +982,7 @@
         "ru": "Прирост опыта 150%\nВыпадение предметов 200%",
         "tl": "Nakukuhang EXP 150%\nNakukuhang item 200%",
         "uk": "Збільшення досвіду 150%\nВипадіння предметів 200%",
+        "vi": "Kinh nghiệm nhận được 150%\nVật phẩm nhận được 200%",
         "zh-CN": "经验值获得 150%\n物品获得 200%",
         "zh-TW": "經驗值獲得 150%\n物品獲得 200%"
       },
@@ -1018,6 +1034,7 @@
         "ru": "Опыт не начисляется",
         "tl": "Walang nakukuhang EXP",
         "uk": "Досвід не нараховується",
+        "vi": "Không nhận kinh nghiệm",
         "zh-CN": "不获得经验值",
         "zh-TW": "不獲得經驗值"
       },
@@ -1104,6 +1121,7 @@
         "ru": "Поглощает 100% урона.",
         "tl": "Sinisipsip ang 100% ng pinsala.",
         "uk": "Поглинає 100% шкоди.",
+        "vi": "Hấp thụ 100% sát thương.",
         "zh-CN": "吸收 100% 的伤害。",
         "zh-TW": "吸收 100% 的傷害。"
       }
@@ -1378,6 +1396,7 @@
         "ru": "Опыт не начисляется",
         "tl": "Walang nakukuhang EXP",
         "uk": "Досвід не нараховується",
+        "vi": "Không nhận kinh nghiệm",
         "zh-CN": "不获得经验值",
         "zh-TW": "不獲得經驗值"
       },
@@ -1426,6 +1445,7 @@
         "ru": "Перемещение доступно",
         "tl": "Aktibo ang mobility",
         "uk": "Пересування доступне",
+        "vi": "Có thể di chuyển",
         "zh-CN": "可使用移动功能",
         "zh-TW": "可使用移動功能"
       },
@@ -1843,6 +1863,7 @@
         "ru": "Отравлен",
         "tl": "Nalason",
         "uk": "Отруєний",
+        "vi": "Trúng độc",
         "zh-CN": "中毒状态",
         "zh-TW": "中毒狀態"
       }
@@ -1877,6 +1898,7 @@
         "ru": "Скорость передвижения снижается.",
         "tl": "Bumababa ang bilis ng paggalaw.",
         "uk": "Швидкість пересування знижується.",
+        "vi": "Tốc độ di chuyển giảm.",
         "zh-CN": "移动速度降低。",
         "zh-TW": "移動速度降低。"
       }
@@ -1908,6 +1930,7 @@
         "ru": "Нельзя двигаться",
         "tl": "Hindi makagalaw",
         "uk": "Неможливо рухатися",
+        "vi": "Không thể di chuyển",
         "zh-CN": "无法移动",
         "zh-TW": "無法移動"
       }
@@ -1942,6 +1965,7 @@
         "ru": "Защита снижена на 10%.",
         "tl": "Bumababa ang depensa nang 10%.",
         "uk": "Захист знижено на 10%.",
+        "vi": "Phòng thủ giảm 10%.",
         "zh-CN": "防御力降低 10%。",
         "zh-TW": "防禦力降低 10%。"
       }
@@ -2015,6 +2039,7 @@
         "ru": "Нельзя двигаться",
         "tl": "Hindi makagalaw",
         "uk": "Неможливо рухатися",
+        "vi": "Không thể di chuyển",
         "zh-CN": "无法移动",
         "zh-TW": "無法移動"
       }
@@ -2107,6 +2132,7 @@
         "ru": "Нельзя двигаться",
         "tl": "Hindi makagalaw",
         "uk": "Неможливо рухатися",
+        "vi": "Không thể di chuyển",
         "zh-CN": "无法移动",
         "zh-TW": "無法移動"
       }
@@ -2238,6 +2264,7 @@
         "ru": "Отражает часть урона.",
         "tl": "Ibinabalik ang bahagi ng pinsala.",
         "uk": "Відбиває частину шкоди.",
+        "vi": "Phản lại một phần sát thương.",
         "zh-CN": "反射部分伤害。",
         "zh-TW": "反射部分傷害。"
       },
@@ -2295,6 +2322,7 @@
         "ru": "Ненадолго усыплён",
         "tl": "Nakatulog nang sandali",
         "uk": "Ненадовго приспаний",
+        "vi": "Ngủ trong thời gian ngắn",
         "zh-CN": "短时间内陷入睡眠",
         "zh-TW": "短時間內陷入睡眠"
       }
@@ -2326,6 +2354,7 @@
         "ru": "Меньше обзор и ниже шанс попадания.",
         "tl": "Mas maikling tanaw at mas mababang success rate ng pag-atake.",
         "uk": "Менший огляд і нижчий шанс влучання.",
+        "vi": "Tầm nhìn ngắn hơn và tỷ lệ đánh trúng thấp hơn.",
         "zh-CN": "视野缩小，攻击成功率降低。",
         "zh-TW": "視野縮小，攻擊成功率降低。"
       },
@@ -2357,6 +2386,7 @@
         "ru": "Атака Нейла, призванного призывателем",
         "tl": "Atake ng ipinatawag na si Neil",
         "uk": "Атака Нейла, викликаного призивачем",
+        "vi": "Đòn tấn công của Summoner Neil",
         "zh-CN": "召唤兽尼尔的攻击",
         "zh-TW": "召喚獸尼爾的攻擊"
       }
@@ -2388,6 +2418,7 @@
         "ru": "Атака Шамута, призванного призывателем",
         "tl": "Atake ng ipinatawag na si Shamut",
         "uk": "Атака Шамута, викликаного призивачем",
+        "vi": "Đòn tấn công của Summoner Shamut",
         "zh-CN": "召唤兽沙穆特的攻击",
         "zh-TW": "召喚獸沙穆特的攻擊"
       }
@@ -2419,6 +2450,7 @@
         "ru": "Сила атаки снижается.",
         "tl": "Bumababa ang lakas ng pag-atake.",
         "uk": "Сила атаки знижується.",
+        "vi": "Sức tấn công giảm.",
         "zh-CN": "攻击力降低。",
         "zh-TW": "攻擊力降低。"
       }
@@ -2450,6 +2482,7 @@
         "ru": "Защита снижается.",
         "tl": "Bumababa ang depensa.",
         "uk": "Захист знижується.",
+        "vi": "Phòng thủ giảm.",
         "zh-CN": "防御力降低。",
         "zh-TW": "防禦力降低。"
       }
@@ -2581,6 +2614,7 @@
         "ru": "Проклятие, волшебство, сила атаки и макс. мана увеличиваются.\nЗащита и макс. жизнь снижаются.",
         "tl": "Tumataas ang curse, wizardry, lakas ng pag-atake at max na mana.\nBumababa ang depensa at max na buhay.",
         "uk": "Прокляття, магія, сила атаки та макс. мана збільшуються.\nЗахист і макс. життя знижуються.",
+        "vi": "Lời nguyền, phép thuật, sức tấn công và mana tối đa tăng.\nPhòng thủ và sinh lực tối đa giảm.",
         "zh-CN": "诅咒力、魔力、攻击力与最大魔法值提高。\n防御力与最大生命值降低。",
         "zh-TW": "詛咒、魔力、攻擊力與最大法力提高。\n防禦力與最大生命降低。"
       },
@@ -2700,6 +2734,7 @@
         "ru": "Мин. волшебство увеличивается.",
         "tl": "Tumataas ang minimum na wizardry.",
         "uk": "Мін. магія збільшується.",
+        "vi": "Phép thuật tối thiểu tăng.",
         "zh-CN": "最小魔力提高。",
         "zh-TW": "最小魔力提高。"
       },
@@ -2809,6 +2844,7 @@
         "ru": "Холод снижает скорость передвижения.",
         "tl": "Pinabababa ng lamig ang bilis ng paggalaw.",
         "uk": "Холод знижує швидкість пересування.",
+        "vi": "Cái lạnh làm giảm tốc độ di chuyển.",
         "zh-CN": "寒冷使移动速度降低。",
         "zh-TW": "寒冷使移動速度降低。"
       }
@@ -2991,6 +3027,7 @@
         "ru": "Сила атаки и защита увеличиваются.",
         "tl": "Tumataas ang lakas ng pag-atake at depensa.",
         "uk": "Сила атаки та захист збільшуються.",
+        "vi": "Sức tấn công và phòng thủ tăng.",
         "zh-CN": "攻击力与防御力提高。",
         "zh-TW": "攻擊力與防禦力提高。"
       }
@@ -3025,6 +3062,7 @@
         "ru": "Макс. жизнь +500",
         "tl": "Max na buhay +500",
         "uk": "Макс. життя +500",
+        "vi": "Sinh lực tối đa +500",
         "zh-CN": "最大生命值 +500",
         "zh-TW": "最大生命 +500"
       }
@@ -3059,6 +3097,7 @@
         "ru": "Макс. мана +500",
         "tl": "Max na mana +500",
         "uk": "Макс. мана +500",
+        "vi": "Mana tối đa +500",
         "zh-CN": "最大魔法值 +500",
         "zh-TW": "最大法力 +500"
       }
@@ -3093,6 +3132,7 @@
         "ru": "Сила атаки +30",
         "tl": "Lakas ng pag-atake +30",
         "uk": "Сила атаки +30",
+        "vi": "Sức tấn công +30",
         "zh-CN": "攻击力 +30",
         "zh-TW": "攻擊力 +30"
       }
@@ -3127,6 +3167,7 @@
         "ru": "Защита +100",
         "tl": "Depensa +100",
         "uk": "Захист +100",
+        "vi": "Phòng thủ +100",
         "zh-CN": "防御力 +100",
         "zh-TW": "防禦力 +100"
       }
@@ -3161,6 +3202,7 @@
         "ru": "Скорость атаки +15",
         "tl": "Bilis ng pag-atake +15",
         "uk": "Швидкість атаки +15",
+        "vi": "Tốc độ tấn công +15",
         "zh-CN": "攻击速度 +15",
         "zh-TW": "攻擊速度 +15"
       }
@@ -3195,6 +3237,7 @@
         "ru": "Скорость восстановления AG +10",
         "tl": "Bilis ng pagbawi ng AG +10",
         "uk": "Швидкість відновлення AG +10",
+        "vi": "Tốc độ hồi AG +10",
         "zh-CN": "AG恢复速度 +10",
         "zh-TW": "AG恢復速度 +10"
       }
@@ -3229,6 +3272,7 @@
         "ru": "Можно войти на арену и смотреть дуэль.",
         "tl": "Maaari kang pumasok sa arena at manood ng duel.",
         "uk": "Можна зайти на арену й дивитися дуель.",
+        "vi": "Bạn có thể vào đấu trường và xem đấu tay đôi.",
         "zh-CN": "可进入竞技场观看决斗。",
         "zh-TW": "可進入競技場觀看決鬥。"
       }
@@ -3262,6 +3306,7 @@
         "ru": "Нет штрафа за смерть.",
         "tl": "Walang parusa sa pagkamatay.",
         "uk": "Без штрафу за смерть.",
+        "vi": "Không bị phạt khi chết.",
         "zh-CN": "死亡时不受惩罚。",
         "zh-TW": "死亡時不受懲罰。"
       },
@@ -3316,6 +3361,7 @@
         "ru": "Предметы не теряют прочность.",
         "tl": "Hindi nababawasan ang tibay ng mga item.",
         "uk": "Предмети не втрачають міцність.",
+        "vi": "Vật phẩm giữ nguyên độ bền.",
         "zh-CN": "物品耐久度不会降低。",
         "zh-TW": "物品耐久度不會降低。"
       },
@@ -3438,6 +3484,7 @@
         "ru": "Опыт +20%\nВыше шанс выпадения редких предметов\nТолько в Вулкане",
         "tl": "EXP +20%\nMas mataas na drop rate ng rare item\nSa Vulcanus lamang",
         "uk": "Досвід +20%\nВищий шанс випадіння рідкісних предметів\nЛише у Вулкані",
+        "vi": "Kinh nghiệm +20%\nTỷ lệ rơi vật phẩm hiếm cao hơn\nChỉ ở Vulcanus",
         "zh-CN": "经验值 +20%\n稀有物品掉落率提高\n仅限武尔坎努斯",
         "zh-TW": "經驗值 +20%\n稀有物品掉落率提高\n僅限武爾坎努斯"
       },
@@ -3492,6 +3539,7 @@
         "ru": "Повышает точность атаки и уровень защиты.",
         "tl": "Pinapataas ang rate ng pag-atake at rate ng depensa.",
         "uk": "Підвищує точність атаки та рівень захисту.",
+        "vi": "Tăng tỷ lệ tấn công và tỷ lệ phòng thủ.",
         "zh-CN": "攻击率与防御率提高。",
         "zh-TW": "攻擊率與防禦率提高。"
       },
@@ -3566,6 +3614,7 @@
         "ru": "Окно управления варпом заблокировано на пять минут.",
         "tl": "Naka-lock ang Warp Command Window nang limang minuto.",
         "uk": "Вікно команд Warp заблоковано на п'ять хвилин.",
+        "vi": "Cửa sổ lệnh dịch chuyển bị khóa trong năm phút.",
         "zh-CN": "传送指令窗口锁定五分钟。",
         "zh-TW": "傳送指令視窗鎖定五分鐘。"
       }
@@ -3600,6 +3649,7 @@
         "ru": "Прирост опыта 50%\nВыпадение предметов 50%",
         "tl": "Nakukuhang EXP 50%\nItem Drop Rate 50%",
         "uk": "Збільшення досвіду 50%\nВипадіння предметів 50%",
+        "vi": "Kinh nghiệm nhận được 50%\nTỷ lệ rơi vật phẩm 50%",
         "zh-CN": "经验值获得 50%\n物品掉落率 50%",
         "zh-TW": "經驗值獲得 50%\n物品掉落率 50%"
       }
@@ -3634,6 +3684,7 @@
         "ru": "Прирост опыта 50%\nВыпадение предметов 0%",
         "tl": "Nakukuhang EXP 50%\nItem Drop Rate 0%",
         "uk": "Збільшення досвіду 50%\nВипадіння предметів 0%",
+        "vi": "Kinh nghiệm nhận được 50%\nTỷ lệ rơi vật phẩm 0%",
         "zh-CN": "经验值获得 50%\n物品掉落率 0%",
         "zh-TW": "經驗值獲得 50%\n物品掉落率 0%"
       }
@@ -3667,6 +3718,7 @@
         "ru": "До 170% прироста опыта в зависимости от числа членов группы.",
         "tl": "Hanggang 170% EXP, depende sa dami ng miyembro ng party.",
         "uk": "До 170% досвіду залежно від кількості учасників групи.",
+        "vi": "Kinh nghiệm nhận được tối đa 170%, tùy theo số thành viên trong tổ đội.",
         "zh-CN": "根据队伍人数，经验值获得最高可达 170%。",
         "zh-TW": "依隊伍人數，經驗值獲得最高可達 170%。"
       },
@@ -3715,6 +3767,7 @@
         "ru": "Увеличивает макс. AG.",
         "tl": "Pinapataas ang iyong max AG.",
         "uk": "Збільшує макс. AG.",
+        "vi": "Tăng AG tối đa của bạn.",
         "zh-CN": "提高最大AG。",
         "zh-TW": "提高最大AG。"
       },
@@ -3769,6 +3822,7 @@
         "ru": "Увеличивает макс. SD.",
         "tl": "Pinapataas ang iyong max SD.",
         "uk": "Збільшує макс. SD.",
+        "vi": "Tăng SD tối đa của bạn.",
         "zh-CN": "提高最大SD。",
         "zh-TW": "提高最大SD。"
       },
@@ -3823,6 +3877,7 @@
         "ru": "Прирост опыта 100%\nВыпадение предметов 100%\nВыносливость временно не уменьшается.",
         "tl": "Nakukuhang EXP 100%\nItem Drop Rate 100%\nPansamantalang hindi bababa ang stamina.",
         "uk": "Збільшення досвіду 100%\nВипадіння предметів 100%\nВитривалість тимчасово не зменшується.",
+        "vi": "Kinh nghiệm nhận được 100%\nTỷ lệ rơi vật phẩm 100%\nThể lực không giảm trong một thời gian.",
         "zh-CN": "经验值获得 100%\n物品掉落率 100%\n一段时间内精力不会减少。",
         "zh-TW": "經驗值獲得 100%\n物品掉落率 100%\n體力暫時不會減少。"
       },
@@ -3871,6 +3926,7 @@
         "ru": "Прирост опыта 100%\nВыпадение предметов 100%\nВыносливость временно не уменьшается.",
         "tl": "Nakukuhang EXP 100%\nItem Drop Rate 100%\nPansamantalang hindi bababa ang stamina.",
         "uk": "Збільшення досвіду 100%\nВипадіння предметів 100%\nВитривалість тимчасово не зменшується.",
+        "vi": "Kinh nghiệm nhận được 100%\nTỷ lệ rơi vật phẩm 100%\nThể lực không giảm trong một thời gian.",
         "zh-CN": "经验值获得 100%\n物品掉落率 100%\n一段时间内精力不会减少。",
         "zh-TW": "經驗值獲得 100%\n物品掉落率 100%\n體力暫時不會減少。"
       },
@@ -3919,6 +3975,7 @@
         "ru": "Прирост опыта 100%\nВыпадение предметов 100%\nВыносливость временно не уменьшается.",
         "tl": "Nakukuhang EXP 100%\nItem Drop Rate 100%\nPansamantalang hindi bababa ang stamina.",
         "uk": "Збільшення досвіду 100%\nВипадіння предметів 100%\nВитривалість тимчасово не зменшується.",
+        "vi": "Kinh nghiệm nhận được 100%\nTỷ lệ rơi vật phẩm 100%\nThể lực không giảm trong một thời gian.",
         "zh-CN": "经验值获得 100%\n物品掉落率 100%\n一段时间内精力不会减少。",
         "zh-TW": "經驗值獲得 100%\n物品掉落率 100%\n體力暫時不會減少。"
       },
@@ -3967,6 +4024,7 @@
         "ru": "Прирост опыта 100%\nВыпадение предметов 100%\nВыносливость временно не уменьшается.",
         "tl": "Nakukuhang EXP 100%\nItem Drop Rate 100%\nPansamantalang hindi bababa ang stamina.",
         "uk": "Збільшення досвіду 100%\nВипадіння предметів 100%\nВитривалість тимчасово не зменшується.",
+        "vi": "Kinh nghiệm nhận được 100%\nTỷ lệ rơi vật phẩm 100%\nThể lực không giảm trong một thời gian.",
         "zh-CN": "经验值获得 100%\n物品掉落率 100%\n一段时间内精力不会减少。",
         "zh-TW": "經驗值獲得 100%\n物品掉落率 100%\n體力暫時不會減少。"
       },
@@ -4050,6 +4108,7 @@
         "ru": "Прирост опыта 50%\nВыпадение предметов 0%",
         "tl": "Nakukuhang EXP 50%\nItem Drop Rate 0%",
         "uk": "Збільшення досвіду 50%\nВипадіння предметів 0%",
+        "vi": "Kinh nghiệm nhận được 50%\nTỷ lệ rơi vật phẩm 0%",
         "zh-CN": "经验值获得 50%\n物品掉落率 0%",
         "zh-TW": "經驗值獲得 50%\n物品掉落率 0%"
       },
@@ -4125,6 +4184,7 @@
         "ru": "Повышает шанс нанести урон, игнорируя защиту врага.",
         "tl": "Pinapataas ang tsansang balewalain ang depensa ng kalaban at magdulot ng pinsala.",
         "uk": "Підвищує шанс завдати шкоди, ігноруючи захист ворога.",
+        "vi": "Tăng cơ hội bỏ qua phòng thủ địch khi gây sát thương.",
         "zh-CN": "提高无视敌人防御力造成伤害的几率。",
         "zh-TW": "提高無視敵人防禦力造成傷害的機率。"
       },
@@ -4184,6 +4244,7 @@
         "ru": "Повышает показатель здоровья.",
         "tl": "Pinapataas ang Kasiglahan.",
         "uk": "Підвищує показник здоров'я.",
+        "vi": "Tăng chỉ số sinh lực.",
         "zh-CN": "提高体力属性。",
         "zh-TW": "提高活力屬性。"
       },
@@ -4244,6 +4305,7 @@
         "ru": "Повышает макс. уровень защиты.",
         "tl": "Pinapataas ang max na rate ng depensa.",
         "uk": "Підвищує макс. рівень захисту.",
+        "vi": "Tăng tỷ lệ phòng thủ tối đa.",
         "zh-CN": "提高最大防御率。",
         "zh-TW": "提高最大防禦率。"
       },
@@ -4304,6 +4366,7 @@
         "ru": "Снижает шанс успешной защиты.",
         "tl": "Binabawasan ang rate ng tagumpay sa pagtatanggol.",
         "uk": "Знижує шанс успішного захисту.",
+        "vi": "Giảm tỷ lệ phòng thủ thành công.",
         "zh-CN": "降低防御成功率。",
         "zh-TW": "降低防禦成功率。"
       }
@@ -4337,6 +4400,7 @@
         "ru": "Неуязвим",
         "tl": "Hindi tinatablan",
         "uk": "Невразливий",
+        "vi": "Bất tử",
         "zh-CN": "无敌状态",
         "zh-TW": "無敵狀態"
       }
@@ -4368,6 +4432,7 @@
         "ru": "Значительно повышает защиту и HP.",
         "tl": "Malaking dagdag sa depensa at HP.",
         "uk": "Значно підвищує захист і HP.",
+        "vi": "Tăng mạnh phòng thủ và HP.",
         "zh-CN": "大幅提高防御力与生命值。",
         "zh-TW": "大幅提高防禦力與生命值。"
       },
@@ -4400,6 +4465,7 @@
         "ru": "Повышает макс. жизнь и ману.",
         "tl": "Pinapataas ang max na buhay at mana.",
         "uk": "Підвищує макс. життя та ману.",
+        "vi": "Tăng sinh lực và Mana tối đa.",
         "zh-CN": "提高最大生命值与魔法值。",
         "zh-TW": "提高最大生命與法力。"
       },
@@ -4479,6 +4545,7 @@
         "ru": "Повышает макс. жизнь, ману и AG.",
         "tl": "Pinapataas ang max na buhay, mana at AG.",
         "uk": "Підвищує макс. життя, ману та AG.",
+        "vi": "Tăng sinh lực, Mana và AG tối đa.",
         "zh-CN": "提高最大生命值、魔法值与AG。",
         "zh-TW": "提高最大生命、法力與AG。"
       },
@@ -4515,6 +4582,7 @@
         "ru": "Потеря HP каждую секунду.",
         "tl": "Nababawasan ng HP bawat segundo.",
         "uk": "Втрата HP щосекунди.",
+        "vi": "Mất HP mỗi giây.",
         "zh-CN": "每秒损失生命值。",
         "zh-TW": "每秒損失生命值。"
       }
@@ -4546,6 +4614,7 @@
         "ru": "Повышает мин. и макс. волшебство.",
         "tl": "Pinapataas ang min at max na wizardry.",
         "uk": "Підвищує мін. і макс. магію.",
+        "vi": "Tăng phép thuật tối thiểu và tối đa.",
         "zh-CN": "提高最小魔力与最大魔力。",
         "zh-TW": "提高最小魔力與最大魔力。"
       },
@@ -4605,6 +4674,7 @@
         "ru": "Повышает мин. и макс. волшебство\nи шанс критического урона.",
         "tl": "Pinapataas ang min at max na wizardry\nat ang critical damage rate.",
         "uk": "Підвищує мін. і макс. магію\nта шанс критичної шкоди.",
+        "vi": "Tăng phép thuật tối thiểu và tối đa\nvà tỷ lệ sát thương chí mạng.",
         "zh-CN": "提高最小与最大魔力\n以及幸运一击伤害几率。",
         "zh-TW": "提高最小與最大魔力\n以及暴擊傷害率。"
       },
@@ -4670,6 +4740,7 @@
         "ru": "Поглощает урон за счёт маны\nи повышает макс. ману.",
         "tl": "Gumagamit ng mana para sipsipin ang pinsala\nat pinapataas ang max na mana.",
         "uk": "Поглинає шкоду за рахунок мани\nта підвищує макс. ману.",
+        "vi": "Dùng mana để hấp thụ sát thương\nvà tăng mana tối đa.",
         "zh-CN": "以魔法值吸收伤害，\n并提高最大魔法值。",
         "zh-TW": "以法力吸收傷害，\n並提高最大法力。"
       }
@@ -4704,6 +4775,7 @@
         "ru": "Снижает скорость атаки.",
         "tl": "Binabawasan ang bilis ng pag-atake.",
         "uk": "Знижує швидкість атаки.",
+        "vi": "Giảm tốc độ tấn công.",
         "zh-CN": "降低攻击速度。",
         "zh-TW": "降低攻擊速度。"
       }
@@ -4735,6 +4807,7 @@
         "ru": "Повышает все характеристики.",
         "tl": "Pinapataas ang lahat ng stat.",
         "uk": "Підвищує всі характеристики.",
+        "vi": "Tăng mọi chỉ số.",
         "zh-CN": "提高所有属性。",
         "zh-TW": "提高所有屬性。"
       },
@@ -4767,6 +4840,7 @@
         "ru": "Стрелы не расходуются\nи наносят больше урона.",
         "tl": "Hindi nauubos ang mga palaso\nat mas malakas ang pinsala.",
         "uk": "Стріли не витрачаються\nі завдають більше шкоди.",
+        "vi": "Không tiêu hao mũi tên\nvà gây thêm sát thương.",
         "zh-CN": "不消耗箭矢，\n且伤害提高。",
         "zh-TW": "不消耗箭矢，\n且傷害提高。"
       },
@@ -4801,6 +4875,7 @@
         "ru": "Вы ослеплены.\nСнижает шанс попадания.",
         "tl": "Nabulag ka.\nBumababa ang success rate ng pag-atake.",
         "uk": "Ви осліплені.\nЗнижує шанс влучання.",
+        "vi": "Bạn bị mù.\nGiảm tỷ lệ đánh trúng.",
         "zh-CN": "你被致盲了。\n攻击成功率降低。",
         "zh-TW": "你被致盲了。\n攻擊成功率降低。"
       },
@@ -4834,6 +4909,7 @@
         "ru": "Каждую секунду HP высасывается и переходит к цели.",
         "tl": "Sinisipsip ang HP bawat segundo at inililipat sa target.",
         "uk": "Щосекунди HP висмоктується й переходить до цілі.",
+        "vi": "Mỗi giây bị hút HP và chuyển cho mục tiêu.",
         "zh-CN": "每秒生命值被吸取并转移给对方。",
         "zh-TW": "每秒生命值被吸取並轉移給對方。"
       }
@@ -4867,6 +4943,7 @@
         "ru": "Заморожен: нельзя двигаться.",
         "tl": "Nagyelo: hindi makagalaw.",
         "uk": "Заморожено: неможливо рухатися.",
+        "vi": "Bị đóng băng: không thể di chuyển.",
         "zh-CN": "冰冻：无法移动。",
         "zh-TW": "冰凍：無法移動。"
       }
@@ -4918,6 +4995,7 @@
         "ru": "Повышает критический урон и шанс критического урона.",
         "tl": "Pinapataas ang critical damage at critical damage rate.",
         "uk": "Підвищує критичну шкоду та шанс критичної шкоди.",
+        "vi": "Tăng sát thương chí mạng và tỷ lệ sát thương chí mạng.",
         "zh-CN": "提高幸运一击伤害与幸运一击伤害几率。",
         "zh-TW": "提高暴擊傷害與暴擊傷害率。"
       },
@@ -4989,6 +5067,7 @@
         "ru": "Повышает критический урон, шанс критического урона\nи шанс отличного урона.",
         "tl": "Pinapataas ang critical damage, critical damage rate\nat excellent damage rate.",
         "uk": "Підвищує критичну шкоду, шанс критичної шкоди\nта шанс відмінної шкоди.",
+        "vi": "Tăng sát thương chí mạng, tỷ lệ sát thương chí mạng\nvà tỷ lệ sát thương hoàn hảo.",
         "zh-CN": "提高幸运一击伤害、幸运一击伤害几率\n以及卓越一击伤害几率。",
         "zh-TW": "提高暴擊傷害、暴擊傷害率\n以及卓越傷害率。"
       },
@@ -5020,6 +5099,7 @@
         "ru": "Проклятие, волшебство, сила атаки и макс. мана увеличиваются.\nЗащита и макс. жизнь снижаются.",
         "tl": "Tumataas ang curse, wizardry, lakas ng pag-atake at max na mana.\nBumababa ang depensa at max na buhay.",
         "uk": "Прокляття, магія, сила атаки та макс. мана збільшуються.\nЗахист і макс. життя знижуються.",
+        "vi": "Lời nguyền, phép thuật, sức tấn công và mana tối đa tăng.\nPhòng thủ và sinh lực tối đa giảm.",
         "zh-CN": "诅咒力、魔力、攻击力与最大魔法值提高。\n防御力与最大生命值降低。",
         "zh-TW": "詛咒、魔力、攻擊力與最大法力提高。\n防禦力與最大生命降低。"
       }
@@ -5049,6 +5129,7 @@
         "ru": "Проклятие, волшебство, сила атаки и макс. мана увеличиваются.\nЗащита и макс. жизнь снижаются.",
         "tl": "Tumataas ang curse, wizardry, lakas ng pag-atake at max na mana.\nBumababa ang depensa at max na buhay.",
         "uk": "Прокляття, магія, сила атаки та макс. мана збільшуються.\nЗахист і макс. життя знижуються.",
+        "vi": "Lời nguyền, phép thuật, sức tấn công và mana tối đa tăng.\nPhòng thủ và sinh lực tối đa giảm.",
         "zh-CN": "诅咒力、魔力、攻击力与最大魔法值提高。\n防御力与最大生命值降低。",
         "zh-TW": "詛咒、魔力、攻擊力與最大法力提高。\n防禦力與最大生命降低。"
       }
@@ -5078,6 +5159,7 @@
         "ru": "Проклятие, волшебство, сила атаки и макс. мана увеличиваются.\nЗащита и макс. жизнь снижаются.",
         "tl": "Tumataas ang curse, wizardry, lakas ng pag-atake at max na mana.\nBumababa ang depensa at max na buhay.",
         "uk": "Прокляття, магія, сила атаки та макс. мана збільшуються.\nЗахист і макс. життя знижуються.",
+        "vi": "Lời nguyền, phép thuật, sức tấn công và mana tối đa tăng.\nPhòng thủ và sinh lực tối đa giảm.",
         "zh-CN": "诅咒力、魔力、攻击力与最大魔法值提高。\n防御力与最大生命值降低。",
         "zh-TW": "詛咒、魔力、攻擊力與最大法力提高。\n防禦力與最大生命降低。"
       }
@@ -5112,6 +5194,7 @@
         "ru": "Повышает шанс успешной защиты.",
         "tl": "Pinapataas ang rate ng tagumpay sa pagtatanggol.",
         "uk": "Підвищує шанс успішного захисту.",
+        "vi": "Tăng tỷ lệ phòng thủ thành công.",
         "zh-CN": "提高防御成功率。",
         "zh-TW": "提高防禦成功率。"
       },
@@ -5178,6 +5261,7 @@
         "ru": "Повышает макс. защиту и шанс успешной защиты.",
         "tl": "Pinapataas ang max na depensa at rate ng tagumpay sa pagtatanggol.",
         "uk": "Підвищує макс. захист і шанс успішного захисту.",
+        "vi": "Tăng phòng thủ tối đa và tỷ lệ phòng thủ thành công.",
         "zh-CN": "提高最大防御力与防御成功率。",
         "zh-TW": "提高最大防禦力與防禦成功率。"
       },
@@ -5250,6 +5334,7 @@
         "ru": "Повышает HP.",
         "tl": "Pinapataas ang HP.",
         "uk": "Підвищує HP.",
+        "vi": "Tăng HP.",
         "zh-CN": "提高生命值。",
         "zh-TW": "提高生命值。"
       },
@@ -5310,6 +5395,7 @@
         "ru": "Повышает шанс игнорировать защиту врага.\nПри успехе враг может получить «Пробитие брони».",
         "tl": "Mas mataas na tsansang balewalain ang depensa ng kalaban.\nKapag nagtagumpay, maaaring tamaan ang kalaban ng Penetrate Armor.",
         "uk": "Підвищує шанс ігнорувати захист ворога.\nУ разі успіху ворог може отримати «Пробиття броні».",
+        "vi": "Tăng cơ hội bỏ qua phòng thủ địch.\nKhi thành công, địch có thể bị Penetrate Armor.",
         "zh-CN": "提高无视敌人防御的几率。\n成功时，敌人可能受到穿透护甲效果。",
         "zh-TW": "提高無視敵人防禦的機率。\n成功時，敵人可能受到穿透護甲效果。"
       }
@@ -5344,6 +5430,7 @@
         "ru": "Потеря HP каждую секунду от огня.",
         "tl": "Nababawasan ng HP bawat segundo dahil sa apoy.",
         "uk": "Втрата HP щосекунди від вогню.",
+        "vi": "Mất HP mỗi giây vì lửa.",
         "zh-CN": "每秒因火焰损失生命值。",
         "zh-TW": "每秒因火焰損失生命值。"
       }
@@ -5376,6 +5463,7 @@
         "ru": "Потеря HP каждую секунду от мороза.",
         "tl": "Nababawasan ng HP bawat segundo dahil sa frost.",
         "uk": "Втрата HP щосекунди від морозу.",
+        "vi": "Mất HP mỗi giây vì băng giá.",
         "zh-CN": "每秒因冰霜损失生命值。",
         "zh-TW": "每秒因冰霜損失生命值。"
       }
@@ -5410,6 +5498,7 @@
         "ru": "Потеря HP каждую секунду от яда.",
         "tl": "Nababawasan ng HP bawat segundo dahil sa lason.",
         "uk": "Втрата HP щосекунди від отрути.",
+        "vi": "Mất HP mỗi giây vì độc.",
         "zh-CN": "每秒因中毒损失生命值。",
         "zh-TW": "每秒因中毒損失生命值。"
       },
@@ -5445,6 +5534,7 @@
         "ru": "Потеря HP каждую секунду от яда.",
         "tl": "Nababawasan ng HP bawat segundo dahil sa lason.",
         "uk": "Втрата HP щосекунди від отрути.",
+        "vi": "Mất HP mỗi giây vì độc.",
         "zh-CN": "每秒因中毒损失生命值。",
         "zh-TW": "每秒因中毒損失生命值。"
       },
@@ -5478,6 +5568,7 @@
         "ru": "Повышает все характеристики.",
         "tl": "Pinapataas ang lahat ng stat.",
         "uk": "Підвищує всі характеристики.",
+        "vi": "Tăng mọi chỉ số.",
         "zh-CN": "提高所有属性。",
         "zh-TW": "提高所有屬性。"
       },
@@ -5511,6 +5602,7 @@
         "ru": "Снижает точность атаки.",
         "tl": "Binabawasan ang rate ng pag-atake.",
         "uk": "Знижує точність атаки.",
+        "vi": "Giảm tỷ lệ tấn công.",
         "zh-CN": "降低攻击率。",
         "zh-TW": "降低攻擊率。"
       }
@@ -5542,6 +5634,7 @@
         "ru": "Снижает уровень защиты.",
         "tl": "Binabawasan ang rate ng depensa.",
         "uk": "Знижує рівень захисту.",
+        "vi": "Giảm tỷ lệ phòng thủ.",
         "zh-CN": "降低防御率。",
         "zh-TW": "降低防禦率。"
       }
@@ -5576,6 +5669,7 @@
         "ru": "Снижает уровень защиты.",
         "tl": "Binabawasan ang rate ng depensa.",
         "uk": "Знижує рівень захисту.",
+        "vi": "Giảm tỷ lệ phòng thủ.",
         "zh-CN": "降低防御率。",
         "zh-TW": "降低防禦率。"
       }
@@ -5607,6 +5701,7 @@
         "ru": "Значительно повышает уровень защиты и HP.",
         "tl": "Malaking dagdag sa rate ng depensa at HP.",
         "uk": "Значно підвищує рівень захисту та HP.",
+        "vi": "Tăng mạnh tỷ lệ phòng thủ và HP.",
         "zh-CN": "大幅提高防御率与生命值。",
         "zh-TW": "大幅提高防禦率與生命值。"
       },
@@ -5640,6 +5735,7 @@
         "ru": "Потеря HP каждую секунду.",
         "tl": "Nababawasan ng HP bawat segundo.",
         "uk": "Втрата HP щосекунди.",
+        "vi": "Mất HP mỗi giây.",
         "zh-CN": "每秒损失生命值。",
         "zh-TW": "每秒損失生命值。"
       },
@@ -5672,6 +5768,7 @@
         "ru": "Потеря HP каждую секунду.",
         "tl": "Nababawasan ng HP bawat segundo.",
         "uk": "Втрата HP щосекунди.",
+        "vi": "Mất HP mỗi giây.",
         "zh-CN": "每秒损失生命值。",
         "zh-TW": "每秒損失生命值。"
       },
@@ -5707,6 +5804,7 @@
         "ru": "Снижает защиту и шанс успешной защиты.",
         "tl": "Binabawasan ang depensa at rate ng tagumpay sa pagtatanggol.",
         "uk": "Знижує захист і шанс успішного захисту.",
+        "vi": "Giảm phòng thủ và tỷ lệ phòng thủ thành công.",
         "zh-CN": "降低防御力与防御成功率。",
         "zh-TW": "降低防禦力與防禦成功率。"
       }

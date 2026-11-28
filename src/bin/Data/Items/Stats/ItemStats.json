@@ -4,118 +4,118 @@
   "tables": [
     {
       "name": "ammunitionDamageIncrease",
-      "caption": {"en": "Damage Increase in % (Arrows and Bolts)"},
+      "caption": {"en": "Damage Increase in % (Arrows and Bolts)", "vi": "Tăng sát thương % (Tên và Bolt)"},
       "values": 1,
       "perLevel": 2
     },
     {
       "name": "capeDamageAbsorb3rd",
-      "caption": {"en": "Damage Absorption in % (3rd Capes)"},
+      "caption": {"en": "Damage Absorption in % (3rd Capes)", "vi": "Hấp thụ sát thương % (Áo choàng cấp 3)"},
       "values": 24,
       "perLevel": 2
     },
     {
       "name": "capeDamageIncrease",
-      "caption": {"en": "Damage Increase in % (Capes of Fighter and Lord, Small Capes)"},
+      "caption": {"en": "Damage Increase in % (Capes of Fighter and Lord, Small Capes)", "vi": "Tăng sát thương % (Cape of Fighter và Lord, Áo choàng nhỏ)"},
       "values": 20,
       "perLevel": 2
     },
     {
       "name": "capeOfFighterDamageAbsorb",
-      "caption": {"en": "Damage Absorption in % (Cape of Fighter)"},
+      "caption": {"en": "Damage Absorption in % (Cape of Fighter)", "vi": "Hấp thụ sát thương % (Cape of Fighter)"},
       "values": 10,
       "perLevel": 2
     },
     {
       "name": "capeOfLordDamageAbsorb",
-      "caption": {"en": "Damage Absorption in % (Cape of Lord)"},
+      "caption": {"en": "Damage Absorption in % (Cape of Lord)", "vi": "Hấp thụ sát thương % (Cape of Lord)"},
       "values": 10,
       "perLevel": 1
     },
     {
       "name": "damageIncreaseWeapons",
-      "caption": {"en": "Damage Increase (Weapons)"},
+      "caption": {"en": "Damage Increase (Weapons)", "vi": "Tăng sát thương (Vũ khí)"},
       "values": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 31, 36, 42, 49, 57, 66]
     },
     {
       "name": "defenseBonus1stWings",
-      "caption": {"en": "Defense Bonus (1st Wings)"},
+      "caption": {"en": "Defense Bonus (1st Wings)", "vi": "Thưởng phòng thủ (Cánh cấp 1)"},
       "values": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 31, 36, 42, 49, 57, 66]
     },
     {
       "name": "defenseBonus2ndWings",
-      "caption": {"en": "Defense Bonus (2nd Wings and Capes)"},
+      "caption": {"en": "Defense Bonus (2nd Wings and Capes)", "vi": "Thưởng phòng thủ (Cánh cấp 2 và Áo choàng)"},
       "values": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 22, 27, 33, 40, 48, 57]
     },
     {
       "name": "defenseBonus3rdWings",
-      "caption": {"en": "Defense Bonus (3rd Wings)"},
+      "caption": {"en": "Defense Bonus (3rd Wings)", "vi": "Thưởng phòng thủ (Cánh cấp 3)"},
       "values": [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 41, 47, 54, 62, 71, 81]
     },
     {
       "name": "defenseIncreaseArmors",
-      "caption": {"en": "Defense Increase (Armors)"},
+      "caption": {"en": "Defense Increase (Armors)", "vi": "Tăng phòng thủ (Giáp)"},
       "values": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 31, 36, 42, 49, 57, 66]
     },
     {
       "name": "defenseIncreaseShields",
-      "caption": {"en": "Defense Increase (Shields)"},
+      "caption": {"en": "Defense Increase (Shields)", "vi": "Tăng phòng thủ (Khiên)"},
       "perLevel": 1
     },
     {
       "name": "defenseRateIncreaseShields",
-      "caption": {"en": "Defense Rate Increase (Shields)"},
+      "caption": {"en": "Defense Rate Increase (Shields)", "vi": "Tăng tỷ lệ phòng thủ (Khiên)"},
       "values": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 31, 36, 42, 49, 57, 66]
     },
     {
       "name": "magicDefenseIncrease",
-      "caption": {"en": "Magic Defense Increase"},
+      "caption": {"en": "Magic Defense Increase", "vi": "Tăng phòng thủ phép"},
       "values": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 31, 36, 42, 49, 57, 66]
     },
     {
       "name": "magicPowerIncrease",
-      "caption": {"en": "Magic Power Increase"},
+      "caption": {"en": "Magic Power Increase", "vi": "Tăng sức mạnh phép"},
       "values": [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 31, 36, 42, 49, 57, 66]
     },
     {
       "name": "smallCapeDamageAbsorb",
-      "caption": {"en": "Damage Absorption in % (Small Capes)"},
+      "caption": {"en": "Damage Absorption in % (Small Capes)", "vi": "Hấp thụ sát thương % (Áo choàng nhỏ)"},
       "values": 20,
       "perLevel": 2
     },
     {
       "name": "wingDamageAbsorb1st",
-      "caption": {"en": "Damage Absorption in % (1st and Small Wings)"},
+      "caption": {"en": "Damage Absorption in % (1st and Small Wings)", "vi": "Hấp thụ sát thương % (Cánh cấp 1 và Cánh nhỏ)"},
       "values": 12,
       "perLevel": 2
     },
     {
       "name": "wingDamageAbsorb2nd",
-      "caption": {"en": "Damage Absorption in % (2nd Wings)"},
+      "caption": {"en": "Damage Absorption in % (2nd Wings)", "vi": "Hấp thụ sát thương % (Cánh cấp 2)"},
       "values": 25,
       "perLevel": 2
     },
     {
       "name": "wingDamageAbsorb3rd",
-      "caption": {"en": "Damage Absorption in % (3rd Wings)"},
+      "caption": {"en": "Damage Absorption in % (3rd Wings)", "vi": "Hấp thụ sát thương % (Cánh cấp 3)"},
       "values": 39,
       "perLevel": 2
     },
     {
       "name": "wingDamageIncrease1st",
-      "caption": {"en": "Damage Increase in % (1st and Small Wings)"},
+      "caption": {"en": "Damage Increase in % (1st and Small Wings)", "vi": "Tăng sát thương % (Cánh cấp 1 và Cánh nhỏ)"},
       "values": 12,
       "perLevel": 2
     },
     {
       "name": "wingDamageIncrease2nd",
-      "caption": {"en": "Damage Increase in % (2nd Wings)"},
+      "caption": {"en": "Damage Increase in % (2nd Wings)", "vi": "Tăng sát thương % (Cánh cấp 2)"},
       "values": 32,
       "perLevel": 1
     },
     {
       "name": "wingDamageIncrease3rd",
-      "caption": {"en": "Damage Increase in % (3rd Wings and Capes)"},
+      "caption": {"en": "Damage Increase in % (3rd Wings and Capes)", "vi": "Tăng sát thương % (Cánh cấp 3 và Áo choàng)"},
       "values": 39,
       "perLevel": 2
     }

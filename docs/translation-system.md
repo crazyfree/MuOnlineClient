@@ -608,6 +608,16 @@ in chat.
 Add future translations to `Game.vi.resx` by screen or feature. Keep English
 resource keys, formatting arguments and command tokens unchanged.
 
+The item, buff and monster data have Vietnamese for their descriptions,
+option and tooltip lines, buff effects and NPC messages; names stay English.
+
+The texts the original client keeps in `Data/Local/<Language>` (quest
+dialogue and titles, the slide ticker, socket and Jewel of Harmony options,
+master skill tooltips) come in Vietnamese from a `Vie` data language that
+[`tools/LegacyLocale`](../tools/LegacyLocale/README.md) builds from `Eng` and
+`tools/LegacyLocale/vi.json`. Build it into the game's `Data` folder and set
+`Language=Vie` under `[LOGIN]` next to `Locale=vi`; the player release does both.
+
 ## Monster and NPC names
 
 Monster and NPC names are not in the `.resx` files either. They are in the
