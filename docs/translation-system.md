@@ -323,6 +323,13 @@ names stay English; items that teach a skill name it after a colon
    new language, add them to the item data, the monster list and the buffs;
    see [Item names](#item-names), [Monster and NPC names](#monster-and-npc-names)
    and [Buff names](#buff-names).
+6. Give the new language its own text in the item data for the descriptions
+   the item tests list (`The original items' tooltip texts are in their
+   descriptions` in `tests/data/test_item_database_files.cpp`). Where a
+   `Game` text you translate is also an item tooltip line in
+   `src/bin/Data/Items` (*Increase speed*, *Absorb {percent}% of Damage*,
+   *Can be equipped by {className}*), give that line the same translation:
+   the item tests compare the two in every language.
 
 ## Item names
 

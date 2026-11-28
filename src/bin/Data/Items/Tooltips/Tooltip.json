@@ -418,6 +418,7 @@
       "ru": "Увеличение урона на {percent}%",
       "tl": "Dagdagan ang Pinsala nang {percent}%",
       "uk": "Збільшення шкоди на {percent}%",
+      "vi": "Tăng {percent}% sát thương",
       "zh-CN": "伤害提高 {percent}%",
       "zh-TW": "增加 {percent}% 傷害"
     },
@@ -432,6 +433,7 @@
       "ru": "Поглощение {percent}% урона",
       "tl": "Isipsip ang {percent}% ng Pinsala",
       "uk": "Поглинання {percent}% шкоди",
+      "vi": "Hấp thụ {percent}% sát thương",
       "zh-CN": "伤害吸收 {percent}%",
       "zh-TW": "吸收{percent}%傷害"
     },
@@ -446,6 +448,7 @@
       "ru": "Увеличить скорость",
       "tl": "Dagdagan ang bilis",
       "uk": "Збільште швидкість",
+      "vi": "Tăng tốc độ",
       "zh-CN": "移动速度提高",
       "zh-TW": "提高速度"
     },
@@ -675,6 +678,7 @@
       "ru": "Используется для объединения предметов для приглашения на площадь Дьявола.",
       "tl": "Ito ay ginagamit upang pagsamahin ang mga item para sa isang Devil Square Invitation",
       "uk": "Він використовується для комбінування предметів для запрошення Devil Square",
+      "vi": "Dùng để kết hợp vật phẩm tạo Vé mời Devil Square",
       "zh-CN": "用于合成恶魔广场入场券",
       "zh-TW": "它用於組合惡魔廣場邀請函的項目"
     },
@@ -689,6 +693,7 @@
       "ru": "Самоцвет для усиления предмета",
       "tl": "Hiyas para sa pagpapatibay ng item",
       "uk": "Коштовність для посилення предметів",
+      "vi": "Ngọc dùng để cường hóa vật phẩm",
       "zh-CN": "用于强化道具的宝石",
       "zh-TW": "強化物品的寶石"
     },
@@ -703,6 +708,7 @@
       "ru": "Предоставьте реальную силу усиленному предмету.",
       "tl": "Bigyan ng aktwal na kapangyarihan ang reinforced item.",
       "uk": "Надати фактичну силу посиленому предмету.",
+      "vi": "Ban sức mạnh thực sự cho vật phẩm đã cường hóa.",
       "zh-CN": "用于提升道具的再生属性",
       "zh-TW": "賦予強化物品實際力量。"
     },
@@ -1265,6 +1271,7 @@
       "ru": "Может быть оснащен {className}.",
       "tl": "Maaaring gamitan ng {className}",
       "uk": "Може бути оснащений {className}",
+      "vi": "Lớp nhân vật trang bị được: {className}",
       "zh-TW": "可由{className}配備"
     },
     "increasesMovingSpeed": {
