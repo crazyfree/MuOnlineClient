@@ -76,8 +76,18 @@
   "groups": [
     {
       "id": 0,
-      "name": "Cuto Như Phích",
-      "channels": {"1": {"vip": "gold"}, "2": {"vip": "gold", "pvp": false}}
+      "name": "Valhalla",
+      "channels": {"1": {"vip": "gold", "pvp": false}, "2": {"vip": "gold", "pvp": false}, "3": {"vip": "gold", "pvp": false}, "4": {"vip": "gold", "pvp": false}, "5": {"vip": "gold"}, "6": {"pvp": false}, "7": {"pvp": false}, "8": {"pvp": false}}
+    },
+    {
+      "id": 1,
+      "name": "Helheim",
+      "channels": {"1": {"vip": "gold", "pvp": false}, "2": {"vip": "gold", "pvp": false}, "3": {"vip": "gold", "pvp": false}, "4": {"vip": "gold", "pvp": false}, "5": {"vip": "gold"}, "6": {"pvp": false}, "7": {"pvp": false}, "8": {"pvp": false}}
+    },
+    {
+      "id": 2,
+      "name": "Midgard",
+      "channels": {"1": {"vip": "gold", "pvp": false}, "2": {"vip": "gold", "pvp": false}, "3": {"vip": "gold", "pvp": false}, "4": {"vip": "gold", "pvp": false}, "5": {"vip": "gold"}, "6": {"pvp": false}, "7": {"pvp": false}, "8": {"pvp": false}}
     }
   ]
 }
