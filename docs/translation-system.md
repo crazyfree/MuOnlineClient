@@ -583,15 +583,15 @@ Missing translations intentionally use the existing English fallback.
 
 ## Vietnamese (`vi`)
 
-Vietnamese covers the same screens as Simplified Chinese so far: the Options
-window and graphics tuning, login, character selection, creation and deletion,
-the inventory and equipment tooltips, storage, trade, personal stores, NPC
-shops, the main HUD and the character information window. The NPC quest
-dialogs (`Dialog.vi.resx`) and the editor's item metadata
-(`Metadata.vi.resx`) are complete. Other texts fall back to English.
+The game texts (`Game.vi.resx`), the NPC quest dialogs (`Dialog.vi.resx`) and
+the editor's item metadata (`Metadata.vi.resx`) are translated. The editor's
+own texts (`Editor`) are not, as players never see them.
 
-Class names, skill, monster, map and event names stay English, as Vietnamese
-players know them. NPC dialogs keep item names English in quotes
+A few game texts stay English on purpose and have no Vietnamese entry:
+chat commands (`/party`, `/warp`, ...), the chat words that trigger emotes
+(*Hello*, *Hehe*, ...), server, map, item and skill names, and the original
+client's obsolete or garbled strings. Class names, skill, monster, map and
+event names stay English, as Vietnamese players know them. NPC dialogs keep item names English in quotes
 (*'Scroll of the Emperor'*), because the item data has no Vietnamese names yet:
 the dialog then names the item as the inventory shows it.
 
