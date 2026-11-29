@@ -6308,7 +6308,7 @@ void ReceiveGetItem(std::span<const BYTE> ReceiveBuffer)
 
             if (getGold > 0)
             {
-                mu_swprintf(szMessage, L"%d %ls %ls", getGold, I18N::Game::Zen, I18N::Game::Obtained);
+                mu_swprintf(szMessage, I18N::Game::DZenObtained, getGold);
                 UI::Chat::PostSystem(szMessage, mu::ui::window::TYPE_SYSTEM_MESSAGE);
                 // Zen picked up sounds like a picked-up item; the original
                 // played nothing (Q-SM12).
@@ -6358,7 +6358,7 @@ void ReceiveGetItem(std::span<const BYTE> ReceiveBuffer)
             GetItemName(pickedItem->Type, level, szItem);
 
             wchar_t szMessage[128];
-            mu_swprintf(szMessage, L"%ls %ls", szItem, I18N::Game::Obtained);
+            mu_swprintf(szMessage, I18N::Game::LsObtained, szItem);
             UI::Chat::PostSystem(szMessage, mu::ui::window::TYPE_SYSTEM_MESSAGE);
 
             int Type = pickedItem->Type;
@@ -7601,7 +7601,7 @@ void ReceivePartyGetItem(const BYTE* ReceiveBuffer)
     if ((Data->ItemInfo & 0x04000))
         wcscat(itemName, I18N::Game::Luck);
 
-    mu_swprintf(Text, L"%ls : %ls %ls", c->ID, itemName, I18N::Game::Obtained);
+    mu_swprintf(Text, I18N::Game::LsLsObtained, c->ID, itemName);
 
     UI::Chat::PostSystem(Text, mu::ui::window::TYPE_SYSTEM_MESSAGE);
 }

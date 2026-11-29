@@ -2901,6 +2901,15 @@ Fullscreen changes the monitor to the chosen resolution.</value>
   <data name="Obtained" xml:space="preserve">
     <value>Obtained</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>%d Zen Obtained</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>%ls Obtained</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : %ls Obtained</value>
+  </data>
   <data name="Slide Help" xml:space="preserve">
     <value>Slide Help</value>
   </data>

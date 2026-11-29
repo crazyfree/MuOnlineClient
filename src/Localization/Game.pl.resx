@@ -2789,6 +2789,15 @@ Pełny ekran przełącza monitor na wybraną rozdzielczość.</value>
   <data name="Obtained" xml:space="preserve">
     <value>Uzyskany</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>%d Zen Uzyskany</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>%ls Uzyskany</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : %ls Uzyskany</value>
+  </data>
   <data name="Slide Help" xml:space="preserve">
     <value>Przesuń Pomoc</value>
   </data>

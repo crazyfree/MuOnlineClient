@@ -2492,6 +2492,15 @@ Vollbild stellt den Monitor auf die gewählte Auflösung um.</value>
   <data name="Obtained" xml:space="preserve">
     <value>Erhalten</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>%d Zen Erhalten</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>%ls Erhalten</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : %ls Erhalten</value>
+  </data>
   <data name="Slide Help" xml:space="preserve">
     <value>Hilfe</value>
   </data>

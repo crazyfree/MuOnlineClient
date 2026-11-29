@@ -2993,6 +2993,15 @@ Toàn màn hình đổi màn hình sang độ phân giải đã chọn.</value>
   <data name="Obtained" xml:space="preserve">
     <value>Nhận được</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>Nhận được %d Zen</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>Nhận được %ls</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : nhận được %ls</value>
+  </data>
   <data name="4 shot skill (Mana: %d)" xml:space="preserve">
     <value>Kỹ năng bắn 4 tên (Mana: %d)</value>
   </data>
