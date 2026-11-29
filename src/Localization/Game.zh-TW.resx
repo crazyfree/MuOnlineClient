@@ -2455,6 +2455,15 @@
   <data name="Obtained" xml:space="preserve">
     <value>獲得</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>%d 禪 獲得</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>%ls 獲得</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : %ls 獲得</value>
+  </data>
   <data name="Slide Help" xml:space="preserve">
     <value>幻燈片幫助</value>
   </data>

@@ -1290,4 +1290,13 @@
   <data name="Warp resets %d" xml:space="preserve">
     <value>转生 %d</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>%d 金币 Obtained</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>%ls Obtained</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : %ls Obtained</value>
+  </data>
 </root>

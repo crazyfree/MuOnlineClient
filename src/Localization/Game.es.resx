@@ -2472,6 +2472,15 @@ Pantalla completa cambia el monitor a la resolución elegida.</value>
   <data name="Obtained" xml:space="preserve">
     <value>Obtenido</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>%d zen Obtenido</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>%ls Obtenido</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : %ls Obtenido</value>
+  </data>
   <data name="Slide Help" xml:space="preserve">
     <value>Ayuda de diapositiva</value>
   </data>
