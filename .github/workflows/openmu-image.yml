@@ -2,6 +2,8 @@
 # OpenMU's own src/Startup/Dockerfile and pushes it to this repository owner's GitHub container registry, for the
 # releases that have no image on Docker Hub. This fork's own workflow: started by hand ("Run workflow").
 #
+# A tag_suffix such as -vi builds ghcr.io/<owner>/openmu:0.11.0-vi and leaves :0.11.0 and :latest as they are.
+#
 # The image is ghcr.io/<owner>/openmu:<version> (and :latest), e.g. ghcr.io/crazyfree/openmu:0.11.0. GitHub creates
 # the package as private; make it public in its package settings, or log in on the server with a token that may read
 # packages.
@@ -18,6 +20,10 @@ on:
         description: OpenMU release tag to build, e.g. v0.11.0
         default: v0.11.0
         required: true
+      tag_suffix:
+        description: Appended to the image tag, e.g. -vi gives 0.11.0-vi. With a suffix, :latest isn't moved.
+        default: ''
+        required: false
 
 concurrency:
   group: openmu-image
@@ -38,15 +44,25 @@ jobs:
         id: inputs
         env:
           OPENMU_TAG: ${{ inputs.openmu_tag }}
+          TAG_SUFFIX: ${{ inputs.tag_suffix }}
           OWNER: ${{ github.repository_owner }}
         run: |
           if ! [[ "$OPENMU_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::openmu_tag must look like v0.11.0, not '$OPENMU_TAG'."
             exit 1
           fi
+          if ! [[ "$TAG_SUFFIX" =~ ^(-[a-z0-9]+)?$ ]]; then
+            echo "::error::tag_suffix must be empty or look like -vi, not '$TAG_SUFFIX'."
+            exit 1
+          fi
           # The registry needs a lower-case name.
           echo "image=ghcr.io/${OWNER,,}/openmu" >> "$GITHUB_OUTPUT"
-          echo "version=${OPENMU_TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "version=${OPENMU_TAG#v}${TAG_SUFFIX}" >> "$GITHUB_OUTPUT"
+          if [[ -z "$TAG_SUFFIX" ]]; then
+            echo "latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "latest=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Checkout OpenMU ${{ inputs.openmu_tag }}
         uses: actions/checkout@v7
@@ -84,7 +100,7 @@ jobs:
           push: true
           tags: |
             ${{ steps.inputs.outputs.image }}:${{ steps.inputs.outputs.version }}
-            ${{ steps.inputs.outputs.image }}:latest
+            ${{ steps.inputs.outputs.latest == 'true' && format('{0}:latest', steps.inputs.outputs.image) || '' }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.version=${{ steps.inputs.outputs.version }}
@@ -98,7 +114,7 @@ jobs:
           {
             echo "### OpenMU image"
             echo
-            echo "\`$IMAGE:$VERSION\` (also \`:latest\`)"
+            echo "\`$IMAGE:$VERSION\`"
             echo
             echo "In docker-compose.yml: \`image: $IMAGE:$VERSION\`"
           } >> "$GITHUB_STEP_SUMMARY"
