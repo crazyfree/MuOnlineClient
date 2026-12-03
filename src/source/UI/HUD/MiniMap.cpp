@@ -541,8 +541,10 @@ void mu::ui::window::CMiniMap::SyncHint()
     const int x = static_cast<int>(box[0] + ((box[2] / 2) - static_cast<float>(size.cx / 2)));
     const int y = static_cast<int>(box[1] - static_cast<float>(size.cy + 2));
     Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintText, "hint_text", StringUtils::WideToNarrow(name.c_str()));
-    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintLeft, "hint_left", UI::Scaling::PositionX(transform, static_cast<float>(x)));
-    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintTop, "hint_top", UI::Scaling::PositionY(transform, static_cast<float>(y)));
+    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintLeft, "hint_left",
+         UI::Scaling::PositionX(transform, static_cast<float>(x)));
+    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintTop, "hint_top",
+         UI::Scaling::PositionY(transform, static_cast<float>(y)));
     Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintWidth, "hint_width",
          UI::Scaling::SizeX(transform, static_cast<float>(size.cx + 6)));
     Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintHeight, "hint_height",

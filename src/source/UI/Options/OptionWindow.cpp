@@ -604,7 +604,8 @@ void mu::ui::window::COptionWindow::BindRmlModel(Rml::DataModelConstructor& c, O
     c.BindEventCallback("option_toggle_slide_help",
         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlToggleSlideHelp(); });
     c.BindEventCallback("option_toggle_show_player_names",
-        [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlToggleShowPlayerNames(); });
+                        [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
+                        { RmlToggleShowPlayerNames(); });
     c.BindEventCallback("option_toggle_render_all_effects",
                         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
                         { RmlToggleRenderAllEffects(); });
