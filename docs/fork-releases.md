@@ -43,6 +43,21 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 
 ## Release log
 
+### v1.51.0-cf.2
+
+Previous release: `v1.51.0-cf.1`. Built from `main` at `fbd5b1f8a`. Base: upstream `v1.51.0`, unchanged.
+
+**Features**
+- Party members on the map are orange diamonds, 13 px, named when pointed at anywhere on them (`017006918`).
+
+**Fixes**
+- Closing Jerint the Assistant's or the Illusion Temple entry window closes the NPC dialog on the server. Before,
+  a click on Jerint left every item use, potions included, refused until relog (`f671541b0`).
+
+**Other**
+- The player release notes list the changes since the previous release and no longer show the server's address
+  (`7b8f48e6c`).
+
 ### v1.51.0-cf.1
 
 Previous release: `client-v1.0.3` (`64802fbb4`, on upstream at `f1ea9866e`). Base: upstream `v1.51.0` (`87d5465d3`).
