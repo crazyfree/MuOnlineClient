@@ -27,7 +27,7 @@ struct MiniMapMarkerEntry
 struct MiniMapPartyMarkerEntry
 {
     bool lastKnown = false; // out of sight: where the last party list put them
-    float size = 9.f;       // the dot's side, physical px
+    float size = 13.f;      // the marker's side, physical px
     Rml::String transform;  // CSS matrix() placing the dot
 };
 
