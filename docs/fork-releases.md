@@ -17,8 +17,9 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 
 ## Branches
 
-- `cf/v<upstream version>`: the upstream tag plus every fork change, one commit each. Releases are built from it, and
-  it becomes `main` once it is green.
+- `main`: what players get. Every release is built from it.
+- `cf/v<upstream version>`: when the base moved to a new upstream tag, the tag plus every fork change, one commit each,
+  merged into `main` once it is green.
 - Fork changes go in through pull requests into `main`, so CI checks them (`ci.yml` runs on `main` only).
 - Fixes meant for upstream branch from `upstream/main` and are proposed there on their own.
 
@@ -31,8 +32,9 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 ## Releasing
 
 1. CI green on the commit to release.
-2. Actions > Player Release > Run workflow: ref `main` (or the release branch), version `<upstream>-cf.<n>`, and the
-   server, locale and data language of the last release.
+2. Actions > Player Release > Run workflow, from `main`: version `<upstream>-cf.<n>`, and the server, locale and data
+   language of the last release. It always builds `main`, the commit the run was started on, and refuses to run from
+   another branch.
 3. The workflow writes the notes: how to install, the commit it was built from, and every change since the previous
    release (`.github/player-release/release_changes.py`): each commit under Features (`feat`), Fixes (`fix`) or Other,
    with its link, and the upstream tag's new commits as one counted line. The notes never name the server's address
