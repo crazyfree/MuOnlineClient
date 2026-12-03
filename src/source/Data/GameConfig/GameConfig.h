@@ -88,6 +88,13 @@ public:
     }
     void SetTranslateItemNames(bool translate);
 
+    // Whether the names of the players in sight stand over their heads (Options > Gameplay, F7).
+    bool GetShowPlayerNames() const
+    {
+        return m_showPlayerNames;
+    }
+    void SetShowPlayerNames(bool show);
+
     // UI font family name (GDI face name). Empty = platform default.
     std::wstring GetFontSelection() const { return m_fontSelection; }
     void SetFontSelection(const std::wstring& font);
@@ -276,6 +283,7 @@ private:
 
     std::wstring m_uiLocale;
     bool m_translateItemNames;
+    bool m_showPlayerNames;
     std::wstring m_fontSelection;
     std::wstring m_rmlTheme;
     int m_uiScalePercent;

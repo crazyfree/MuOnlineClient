@@ -20,6 +20,7 @@
 #include "World/GameMaps/GMHellas.h"
 #include "World/GameMaps/GM_Kanturu_3rd.h"
 #include "Render/Text/CUIRenderText.h"
+#include "Data/GameConfig/GameConfig.h"
 
 // DevEditor forward declarations (must be at global scope)
 #ifdef _EDITOR
@@ -73,6 +74,35 @@ void DrawHealthBar(int centerX, int topY, float health, int steps, float scale)
             0xFFFA0A00u);
     }
     DisableAlphaBlend();
+}
+
+// Keeps a name tag over every player in sight; the hero's own only when includeHero.
+void TagPlayersInSight(bool includeHero)
+{
+    for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
+    {
+        CHARACTER* c = &CharactersClient[i];
+        if (!c->Object.Live || c->Object.Kind != KIND_PLAYER || IsShopTitleVisible(c))
+            continue;
+        if (c == Hero && !includeHero)
+            continue;
+
+        UI::Chat::CreateChat(c->ID, L"", c);
+    }
+}
+
+// The players' names in sight, as the Options > Gameplay checkbox and F7 choose; Chaos Castle keeps
+// its players nameless.
+bool ShowsPlayerNames()
+{
+    return GameConfig::GetInstance().GetShowPlayerNames() && !gMapManager.InChaosCastle();
+}
+
+void ToggleShowPlayerNames()
+{
+    GameConfig& config = GameConfig::GetInstance();
+    config.SetShowPlayerNames(!config.GetShowPlayerNames());
+    config.Save();
 }
 }
 
@@ -138,6 +168,11 @@ bool mu::ui::window::CNameWindow::UpdateKeyEvent()
         m_bShowMonsterHealthBar = !m_bShowMonsterHealthBar;
     }
 
+    if (mu::ui::window::IsPress(VK_F7) == true)
+    {
+        ToggleShowPlayerNames();
+    }
+
     return true;
 }
 
@@ -147,19 +182,17 @@ bool mu::ui::window::CNameWindow::Update()
     return true;
 }
 
-// The chat shows the selected NPC's or player's name (every player's, for a GM observing) while this keeps its tag.
+// The chat shows the selected NPC's or player's name (every player's, for a GM observing or with the
+// player names option on) while this keeps its tag.
 void mu::ui::window::CNameWindow::RefreshNameTags()
 {
     if (g_bGMObservation == true)
     {
-        for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
-        {
-            CHARACTER* c = &CharactersClient[i];
-            if (c->Object.Live && c->Object.Kind == KIND_PLAYER && IsShopTitleVisible(c) == false)
-            {
-                UI::Chat::CreateChat(c->ID, L"", c);
-            }
-        }
+        TagPlayersInSight(true);
+    }
+    else if (ShowsPlayerNames())
+    {
+        TagPlayersInSight(false);
     }
 
 #ifndef GUILD_WAR_EVENT
