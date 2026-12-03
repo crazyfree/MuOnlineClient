@@ -43,8 +43,9 @@ constexpr int kMapAreaHeight = 430;
 // Marker sizes, physical px (the original never scaled them).
 constexpr float kNpcSize = 15.f;
 constexpr float kPortalSize = 30.f;
-// A party member's dot, physical px.
-constexpr float kPartyMemberSize = 9.f;
+// A party member's marker: a diamond (a square turned 45 degrees), physical px.
+constexpr float kPartyMemberSize = 13.f;
+constexpr float kPartyMemberRotation = 45.f;
 // The side border tiles: 35 x 6 reference units, 20 down each side, turned a quarter.
 constexpr float kTileWidth = 35.f;
 constexpr float kTileHeight = 6.f;
@@ -89,6 +90,19 @@ UI::MiniMap::Screen CurrentScreen()
 
 // The marker the original drew: Kind 1 an NPC (hidden in Crywolf while it is occupied, but the
 // one at 228/48), Kind 2 a gate.
+// The name hint's box of a party member's marker, reference units: the marker's own square around its centre, not
+// the original NPC box hanging off a corner.
+std::array<float, 4> CentredHitBox(const UI::MiniMap::Screen& screen, const UI::MiniMap::Quad& quad, float size)
+{
+    // The quad's diagonal runs from its top-right to its bottom-left corner.
+    const float centreX = (quad.topRight.x + quad.bottomLeft.x) * 0.5f;
+    const float centreY = (quad.topRight.y + quad.bottomLeft.y) * 0.5f;
+    const float width = size / screen.scaleX;
+    const float height = size / screen.scaleY;
+    return {(centreX - screen.offsetX) / screen.scaleX - width * 0.5f,
+            (centreY - screen.offsetY) / screen.scaleY - height * 0.5f, width, height};
+}
+
 bool MarkerDrawn(const MINI_MAP& data)
 {
     if (data.Kind == 2)
@@ -473,11 +487,12 @@ void mu::ui::window::CMiniMap::SyncPartyMarkers(const UI::MiniMap::Screen& scree
         // As the NPC markers: the map's x runs along the tile's y.
         const float pointY = (static_cast<float>(position.x) / 256.f) * length;
         const float pointX = (static_cast<float>(position.y) / 256.f) * length;
-        const UI::MiniMap::Marker marker = UI::MiniMap::MarkerQuad(
-            screen, heroX, heroY, pointX, pointY, kPartyMemberSize, 0.f, length, UI::MiniMap::MapRotation, false);
+        const UI::MiniMap::Marker marker =
+            UI::MiniMap::MarkerQuad(screen, heroX, heroY, pointX, pointY, kPartyMemberSize, kPartyMemberRotation,
+                                    length, UI::MiniMap::MapRotation, false);
         markers.push_back({position.lastKnown, kPartyMemberSize,
                            MatrixText(UI::MiniMap::ElementToQuad(marker.quad, kPartyMemberSize, kPartyMemberSize))});
-        m_PartyHits.push_back({marker.hitBox, Party[i].Name});
+        m_PartyHits.push_back({CentredHitBox(screen, marker.quad, kPartyMemberSize), Party[i].Name});
     }
 
     MiniMapRmlModel& model = m_RmlView.GetModel();
