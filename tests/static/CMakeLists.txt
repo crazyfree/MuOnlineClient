@@ -34,6 +34,10 @@ add_test(
     COMMAND "${Python3_EXECUTABLE}" "${MU_TESTS}/test_ci_apt_cache.py"
 )
 add_test(
+    NAME release_changes
+    COMMAND "${Python3_EXECUTABLE}" "${MU_TESTS}/test_release_changes.py"
+)
+add_test(
     NAME stamp_release_version
     COMMAND "${Python3_EXECUTABLE}" "${MU_TESTS}/test_stamp_release_version.py"
 )

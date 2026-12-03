@@ -33,8 +33,11 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 1. CI green on the commit to release.
 2. Actions > Player Release > Run workflow: ref `main` (or the release branch), version `<upstream>-cf.<n>`, and the
    server, locale and data language of the last release.
-3. Add the list of changes since the previous release to the release notes and below: every change, grouped as
-   Features, Fixes and Other, each with its commit; an upstream move as one line with its commit count.
+3. The workflow writes the notes: how to install, the commit it was built from, and every change since the previous
+   release (`.github/player-release/release_changes.py`): each commit under Features (`feat`), Fixes (`fix`) or Other,
+   with its link, and the upstream tag's new commits as one counted line. The notes never name the server's address
+   or port; the installer carries them.
+4. Add the release to the log below, in plain words for players.
 
 ## Release log
 
@@ -43,7 +46,7 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 Previous release: `client-v1.0.3` (`64802fbb4`, on upstream at `f1ea9866e`). Base: upstream `v1.51.0` (`87d5465d3`).
 
 **Upstream**
-- Upstream from `f1ea9866e` to `v1.51.0`: 123 commits, 48 pull requests. Among them: rendering and post-processing
+- Upstream from `f1ea9866e` to `v1.51.0`: 66 commits (123 with merges), 48 pull requests. Among them: rendering and post-processing
   fixes and extension points, camera zoom options (longer zoom-out, Ctrl + wheel), gamble shop fixes, `/dance`,
   keypad Enter, buff and inventory fixes.
 
