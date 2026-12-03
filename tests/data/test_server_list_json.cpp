@@ -92,7 +92,7 @@ ChannelSettings Channel(bool pvp, const std::string& vip)
 }
 
 // The game's languages.
-constexpr std::array<const char*, 13> GameLocales = {"en", "de", "es", "id", "ja", "pl",   "pt",
+constexpr std::array<const char*, 13> GameLocales = {"en", "de", "es", "id", "ja",    "pl",   "pt",
                                                      "ru", "tl", "uk", "vi", "zh-CN", "zh-TW"};
 
 const std::string ValidFile = R"({
