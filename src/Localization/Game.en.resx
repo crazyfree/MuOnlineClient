@@ -2904,6 +2904,9 @@ Fullscreen changes the monitor to the chosen resolution.</value>
   <data name="Slide Help" xml:space="preserve">
     <value>Slide Help</value>
   </data>
+  <data name="Show Player Names (F7)" xml:space="preserve">
+    <value>Show Player Names (F7)</value>
+  </data>
   <data name="4 shot skill (Mana: %d)" xml:space="preserve">
     <value>4 shot skill (Mana: %d)</value>
   </data>

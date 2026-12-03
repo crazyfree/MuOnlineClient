@@ -68,7 +68,7 @@ The window has five tabs:
 | Display | Resolution, display mode, VSync, FPS limit, UI scale |
 | Graphics | Quality: Enhanced graphics, Enhanced movement, anti-aliasing, anisotropic filtering, render level. Effects: the effect toggles. Shadows: the shadow toggles |
 | Audio | Sound and music volume, whisper sound |
-| Gameplay | Auto attack, slide help |
+| Gameplay | Auto attack, slide help, show player names |
 | Interface | Language, translate item names, font, UI theme, S6 player models, FPS counter, debug info |
 
 Each setting is a row with its name on the left and its control on the
@@ -163,6 +163,11 @@ window writes to these sections:
   English while the rest of the UI is in the chosen language. Monster and NPC
   names follow the language either way; only the monster in a transformation
   ring's name follows the checkbox.
+  `ShowPlayerNames` (default `0`): the Gameplay tab's "Show Player Names (F7)"
+  checkbox, applied at once. Ticked, every player in sight has their name (and
+  guild) over their head, not only the one under the cursor; your own
+  character's stays hidden, and Chaos Castle keeps its players nameless. **F7**
+  in game toggles the same setting, and the checkbox follows it.
   `EnableAnimationTaskPool` (`0`/`1`, set by hand only, like the
   `--enable-taskpool` command-line flag) animates characters on worker
   threads.

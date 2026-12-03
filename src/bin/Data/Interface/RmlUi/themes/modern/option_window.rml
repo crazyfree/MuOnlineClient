@@ -504,6 +504,10 @@
 						<span class="opt-label">{{slide_help_label}}</span>
 						<div class="opt-control"><div class="opt-toggle" data-class-checked="slide_help"><div class="opt-toggle-knob"></div></div></div>
 					</div>
+					<div class="opt-row opt-toggle-row" data-event-click="option_toggle_show_player_names">
+						<span class="opt-label">{{show_player_names_label}}</span>
+						<div class="opt-control"><div class="opt-toggle" data-class-checked="show_player_names"><div class="opt-toggle-knob"></div></div></div>
+					</div>
 				</div>
 
 				<div class="opt-page" data-class-hidden="active_tab != 4">

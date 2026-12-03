@@ -126,6 +126,7 @@ void GameConfig::Load()
 
     m_uiLocale = ReadString(CfgSectionUI, CfgKeyUILocale, CfgDefaultUILocale);
     m_translateItemNames = ReadBool(CfgSectionUI, CfgKeyTranslateItemNames, CfgDefaultTranslateItemNames);
+    m_showPlayerNames = ReadBool(CfgSectionUI, CfgKeyShowPlayerNames, CfgDefaultShowPlayerNames);
     m_fontSelection = ReadString(CfgSectionUI, CfgKeyFont, CfgDefaultFont);
     m_rmlTheme = ReadString(CfgSectionUI, CfgKeyRmlTheme, CfgDefaultRmlTheme);
     m_uiScalePercent = std::clamp(ReadInt(CfgSectionUI, CfgKeyUIScalePercent, CfgDefaultUIScalePercent),
@@ -180,6 +181,7 @@ void GameConfig::Save()
 
     WriteString(CfgSectionUI, CfgKeyUILocale, m_uiLocale);
     WriteBool(CfgSectionUI, CfgKeyTranslateItemNames, m_translateItemNames);
+    WriteBool(CfgSectionUI, CfgKeyShowPlayerNames, m_showPlayerNames);
     WriteString(CfgSectionUI, CfgKeyFont, m_fontSelection);
     WriteString(CfgSectionUI, CfgKeyRmlTheme, m_rmlTheme);
     WriteInt(CfgSectionUI, CfgKeyUIScalePercent, m_uiScalePercent);
@@ -437,6 +439,11 @@ void GameConfig::SetUILocale(const std::wstring& locale)
 void GameConfig::SetTranslateItemNames(bool translate)
 {
     m_translateItemNames = translate;
+}
+
+void GameConfig::SetShowPlayerNames(bool show)
+{
+    m_showPlayerNames = show;
 }
 
 void GameConfig::SetFontSelection(const std::wstring& font)
