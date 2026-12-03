@@ -85,6 +85,19 @@ The generator takes two flags:
   `char*`. Today: `Game,Dialog`. Add a new group here if it needs wide chars
   (most do; the `Editor` group is the only narrow one).
 
+## Overriding texts without editing these files
+
+A distribution or a fork can keep its own wording, or add texts of a locale, outside `src/Localization`:
+put `.resx` files with the same names in a folder and configure with
+`-DMU_LOCALIZATION_OVERLAY_DIR=<folder>`. Each file holds only the entries it changes or adds:
+
+- an entry with a key of the file of the same name replaces that text;
+- a locale file the input folder doesn't have adds the locale to the group;
+- a key the default locale doesn't have is warned about and skipped, as in the input files;
+- a group the input folder doesn't have is an error.
+
+The same checks as for the other files apply to the merged texts.
+
 ## Generated C++ API
 
 ### Per-group accessors
@@ -323,6 +336,13 @@ names stay English; items that teach a skill name it after a colon
    new language, add them to the item data, the monster list and the buffs;
    see [Item names](#item-names), [Monster and NPC names](#monster-and-npc-names)
    and [Buff names](#buff-names).
+6. Give the new language its own text in the item data for the descriptions
+   the item tests list (`The original items' tooltip texts are in their
+   descriptions` in `tests/data/test_item_database_files.cpp`). Where a
+   `Game` text you translate is also an item tooltip line in
+   `src/bin/Data/Items` (*Increase speed*, *Absorb {percent}% of Damage*,
+   *Can be equipped by {className}*), give that line the same translation:
+   the item tests compare the two in every language.
 
 ## Item names
 
@@ -407,7 +427,7 @@ name the item; hover it for the list.
 ### Translating items into a language the game already has
 
 The game's UI languages are `en`, `de`, `es`, `id`, `ja`, `pl`, `pt`, `ru`,
-`tl`, `uk`, `zh-CN` and `zh-TW`. Items currently have German (`de`), Portuguese (`pt`)
+`tl`, `uk`, `vi`, `zh-CN` and `zh-TW`. Items currently have German (`de`), Portuguese (`pt`)
 and Spanish (`es`) names. To translate items into another of these languages,
 add names with that code (by hand or in the Item Translations window); nothing else is
 needed. The names show as soon as a player picks that language.
@@ -573,6 +593,43 @@ pet and master-skill controls.
 Add future translations to `Game.zh-CN.resx` by screen or feature. Keep English
 resource keys, formatting arguments and command tokens unchanged.
 Missing translations intentionally use the existing English fallback.
+
+## Vietnamese (`vi`)
+
+The game texts (`Game.vi.resx`), the NPC quest dialogs (`Dialog.vi.resx`) and
+the editor's item metadata (`Metadata.vi.resx`) are translated. The editor's
+own texts (`Editor`) are not, as players never see them.
+
+A few game texts stay English on purpose and have no Vietnamese entry:
+chat commands (`/party`, `/warp`, ...), the chat words that trigger emotes
+(*Hello*, *Hehe*, ...), server, map, item and skill names, and the original
+client's obsolete or garbled strings. Class names, skill, monster, map and
+event names stay English, as Vietnamese players know them. NPC dialogs keep item names English in quotes
+(*'Scroll of the Emperor'*), because the item data has no Vietnamese names yet:
+the dialog then names the item as the inventory shows it.
+
+The bundled Liberation Sans, DejaVu Sans and Noto fonts have every Vietnamese
+letter. The map-name font (`MuMapName-Italic.otf`) and Cousine have none, so
+map names drawn in them show English or missing glyphs.
+
+Rebuild the client, then select **Tiếng Việt** in the Options language
+dropdown, or set `Locale=vi` under `[UI]` in `config.ini`. Check that the
+stacked tone marks (*ố*, *ặ*, *ữ*) are not clipped in buttons and labels at
+75% and 150% UI scale, and that Vietnamese typing tools (Unikey, EVKey) work
+in chat.
+
+Add future translations to `Game.vi.resx` by screen or feature. Keep English
+resource keys, formatting arguments and command tokens unchanged.
+
+The item, buff and monster data have Vietnamese for their descriptions,
+option and tooltip lines, buff effects and NPC messages; names stay English.
+
+The texts the original client keeps in `Data/Local/<Language>` (quest
+dialogue and titles, the slide ticker, socket and Jewel of Harmony options,
+master skill tooltips) come in Vietnamese from a `Vie` data language that
+[`tools/LegacyLocale`](../tools/LegacyLocale/README.md) builds from `Eng` and
+`tools/LegacyLocale/vi.json`. Build it into the game's `Data` folder and set
+`Language=Vie` under `[LOGIN]` next to `Locale=vi`; the player release does both.
 
 ## Monster and NPC names
 

@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Text_0" xml:space="preserve">
+    <value>Này! Ngươi có cần gì không?</value>
+  </data>
+  <data name="Text_1" xml:space="preserve">
+    <value>Xin chào! Ta là Pháp sư Pasi. Hahaha! Hừm... Sự chuyển động của các vì sao có vẻ không ổn lắm. Tương lai của ngươi... Hừm... Ta cũng không thể nhìn thấy tương lai của ngươi... Tại sao vậy nhỉ...?</value>
+  </data>
+  <data name="Text_2" xml:space="preserve">
+    <value>Xin chào! Tôi là Baz, người giữ kho. Dù bạn đi đâu tôi cũng có thể giúp bạn. Đừng ngại gửi đồ đạc của bạn cho tôi.</value>
+  </data>
+  <data name="Text_3" xml:space="preserve">
+    <value>Nhiều nhà thám hiểm nói với tôi rằng tiếng đàn hạc giúp xoa dịu và xua tan mệt mỏi của họ. Bạn có cần tôi giúp không?</value>
+  </data>
+  <data name="Text_4" xml:space="preserve">
+    <value>Xin chào! Tôi là Baz, người giữ kho. Dù bạn đi đâu tôi cũng có thể giúp bạn. Đừng ngại gửi đồ đạc của bạn cho tôi.</value>
+  </data>
+  <data name="Text_5" xml:space="preserve">
+    <value>Ngươi có mang đủ tiền không? Không có tiền thì ta không thể kết hợp vật phẩm, vì ta cần tiền để tiếp tục nghiên cứu. Hiểu chứ? Ngươi có muốn biết cần bao nhiêu tiền không?</value>
+  </data>
+  <data name="Text_6" xml:space="preserve">
+    <value>Chào mừng đến với MU! Nhấn phím F1 nếu bạn cần trợ giúp trong khi du hành trên lục địa MU.</value>
+  </data>
+  <data name="Text_7" xml:space="preserve">
+    <value>Đây là lần đầu bạn đến Lorencia phải không? Hãy đi ra lối ra phía đông nam trước đài phun nước và thử săn Budge Dragon hoặc Spider. Bọn Skeleton ở phía tây bắc quá nguy hiểm.</value>
+  </data>
+  <data name="Text_8" xml:space="preserve">
+    <value>Chào mừng đến với Noria. Nếu đây là lần đầu bạn đến, hãy đi qua người giữ kho và ra lối ra phía nam. Hãy thử săn những quái vật cấp thấp như Scorpion hoặc Goblin.</value>
+  </data>
+  <data name="Text_9" xml:space="preserve">
+    <value>Nếu bạn cần hướng dẫn chi tiết về lục địa MU, hãy xem http://muonline.webzen.net</value>
+  </data>
+  <data name="Text_50" xml:space="preserve">
+    <value>Người ta nói rằng 'Scroll of the Emperor', cuộn giấy kể về Muren, vị hoàng đế đầu tiên của MU, đã được nhìn thấy quanh Lost Tower, Atlans và Dungeon.</value>
+  </data>
+  <data name="Answer_50_Slot_0" xml:space="preserve">
+    <value>Tôi không biết có thứ như vậy tồn tại...</value>
+  </data>
+  <data name="Text_51" xml:space="preserve">
+    <value>Lễ vật dâng lên Thần linh của ngươi chưa đủ. Ta sẽ nói cho ngươi về lời sấm truyền nếu ngươi dâng 1.000.000 Zen.</value>
+  </data>
+  <data name="Answer_51_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại với 1.000.000 Zen.</value>
+  </data>
+  <data name="Text_52" xml:space="preserve">
+    <value>Người ta nói rằng 'Scroll of the Emperor', cuộn giấy kể về Muren, vị hoàng đế đầu tiên thống nhất MU, đã được nhìn thấy quanh Lost Tower, Atlans và Dungeon.</value>
+  </data>
+  <data name="Answer_52_Slot_0" xml:space="preserve">
+    <value>Hãy kể thêm cho tôi.</value>
+  </data>
+  <data name="Text_53" xml:space="preserve">
+    <value>'Scroll of the Emperor' được bao bọc bởi một sức mạnh to lớn. Bất kỳ ai đọc nó sẽ được ban phước bằng sức mạnh đó.</value>
+  </data>
+  <data name="Answer_53_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể lại câu chuyện.</value>
+  </data>
+  <data name="Answer_53_Slot_1" xml:space="preserve">
+    <value>Tôi sẽ đi tìm nó.</value>
+  </data>
+  <data name="Answer_53_Slot_2" xml:space="preserve">
+    <value>Tôi không quan tâm.</value>
+  </data>
+  <data name="Text_54" xml:space="preserve">
+    <value>Hãy đi tìm 'Scroll of the Emperor'. Khi đọc nó, ngươi sẽ được ban cho sức mạnh to lớn.</value>
+  </data>
+  <data name="Answer_54_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ đi tìm nó.</value>
+  </data>
+  <data name="Text_55" xml:space="preserve">
+    <value>Ngươi đã tìm thấy 'Scroll of the Emperor'! Ngươi thấy đấy, lễ kỷ niệm sự thống nhất của Muren, hoàng đế đầu tiên của Đế chế Mu, đã được ghi lại ở đây bằng sức mạnh phép thuật. Người sở hữu 'Scroll of the Emperor' sẽ được ban cho sức mạnh to lớn.</value>
+  </data>
+  <data name="Answer_55_Slot_0" xml:space="preserve">
+    <value>Hãy kể cho tôi về ghi chép đó.</value>
+  </data>
+  <data name="Text_56" xml:space="preserve">
+    <value>Ghi chép lịch sử về hoàng đế đầu tiên Muren kể về lễ kỷ niệm hòa bình sau chiến thắng của Muren trước tất cả các lãnh chúa, nhờ đó thống nhất lục địa thành Đế chế MU.</value>
+  </data>
+  <data name="Answer_56_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể tiếp.</value>
+  </data>
+  <data name="Text_57" xml:space="preserve">
+    <value>Muren là một trong ba người anh hùng đã chấm dứt sự hỗn loạn mà cuộc xâm lược của Sekneum gây ra cho mọi người.</value>
+  </data>
+  <data name="Answer_57_Slot_0" xml:space="preserve">
+    <value>Hãy kể lại chuyện trước đó.</value>
+  </data>
+  <data name="Answer_57_Slot_1" xml:space="preserve">
+    <value>Xin hãy kể tiếp.</value>
+  </data>
+  <data name="Text_58" xml:space="preserve">
+    <value>Có thể tìm thấy những bảo vật phép thuật mang tên 'Broken Sword', 'Tear of Elf' và 'Soul of Wizard'. 'Broken Sword' được các dark knight dâng lên như biểu tượng của lòng dũng cảm, sự trung thành và ước nguyện thịnh vượng của họ.</value>
+  </data>
+  <data name="Answer_58_Slot_0" xml:space="preserve">
+    <value>Hãy kể lại chuyện trước đó.</value>
+  </data>
+  <data name="Answer_58_Slot_1" xml:space="preserve">
+    <value>Xin hãy kể tiếp.</value>
+  </data>
+  <data name="Text_59" xml:space="preserve">
+    <value>'Soul of Wizard' được các dark wizard dâng lên như biểu tượng cho lời thề dùng sức mạnh của họ vì hòa bình và tự do của đế chế. Năm Mu thứ 10, trích ghi chép về lễ kỷ niệm hòa bình...</value>
+  </data>
+  <data name="Answer_59_Slot_0" xml:space="preserve">
+    <value>Hãy kể lại chuyện trước đó.</value>
+  </data>
+  <data name="Answer_59_Slot_1" xml:space="preserve">
+    <value>Thì ra là vậy...</value>
+  </data>
+  <data name="Text_60" xml:space="preserve">
+    <value>Nếu ngươi đã đọc 'Scroll of the Emperor', hãy đi tìm 'Broken Sword' mà các dark knight thời xưa đã dùng trong lễ kỷ niệm hòa bình. Theo những gì ta nghe được, vài dark knight đã tìm thấy nó ở Atlans, Lost Tower và Tarkan.</value>
+  </data>
+  <data name="Answer_60_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ tìm ra nó.</value>
+  </data>
+  <data name="Answer_60_Slot_1" xml:space="preserve">
+    <value>Tôi bỏ cuộc.</value>
+  </data>
+  <data name="Text_61" xml:space="preserve">
+    <value>Nguy hiểm rình rập ở khắp nơi trong những vùng đó và 'Broken Sword' không dễ tìm thấy. Nhưng nếu ngươi tìm được, sức mạnh mới sẽ được ban cho ngươi! Hãy quay lại gặp ta khi ngươi tìm thấy 'Broken Sword'.</value>
+  </data>
+  <data name="Answer_61_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ tìm và mang nó về.</value>
+  </data>
+  <data name="Text_62" xml:space="preserve">
+    <value>Dark knight dũng cảm, ngươi đã tìm thấy 'Broken Sword'! Sau khi thống nhất lục địa Mu, hoàng đế đầu tiên Muren đã bẻ gãy thanh kiếm 'Apocalypse' của mình như biểu tượng cho ước nguyện chiến tranh sẽ không bao giờ nổ ra nữa.</value>
+  </data>
+  <data name="Answer_62_Slot_0" xml:space="preserve">
+    <value>Hãy kể thêm cho tôi.</value>
+  </data>
+  <data name="Text_63" xml:space="preserve">
+    <value>Sau chiến tranh, những dark knight muốn trở thành blade knight bắt đầu tìm kiếm 'Broken Sword' cổ xưa để chứng tỏ lòng dũng cảm của mình.</value>
+  </data>
+  <data name="Answer_63_Slot_0" xml:space="preserve">
+    <value>Thì ra là vậy!</value>
+  </data>
+  <data name="Text_64" xml:space="preserve">
+    <value>Ngươi đã đọc 'Scroll of the Emperor' rồi phải không. Vậy hẳn ngươi biết về 3 báu vật được ghi trong 'Scroll of the Emperor'. Hãy đi tìm viên pha lê 'Tear of Elf' do các elf thời xưa tạo ra bằng sức mạnh của linh hồn.</value>
+  </data>
+  <data name="Answer_64_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể thêm cho tôi.</value>
+  </data>
+  <data name="Text_65" xml:space="preserve">
+    <value>Nơi đó vô cùng nguy hiểm và 'Tear of Elf' cực kỳ khó tìm. Nhưng nếu ngươi tìm được 'Tear of Elf', sức mạnh mới sẽ được ban cho ngươi. Giờ hãy đi tìm 'Tear of Elf' và quay lại gặp ta.</value>
+  </data>
+  <data name="Answer_65_Slot_0" xml:space="preserve">
+    <value> Tôi sẽ đi tìm '{item:14,25}'!</value>
+  </data>
+  <data name="Text_66" xml:space="preserve">
+    <value>Ngươi đã tìm thấy 'Tear of Elf'! Sau chiến tranh, nữ hoàng elf Lunedil đã tạo ra viên đá nước mắt bằng cách yểm phép lên viên đá linh hồn để các elf có thể khẩn cầu sức mạnh của nữ thần và tăng cường sức mạnh của mình.</value>
+  </data>
+  <data name="Answer_66_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể tiếp.</value>
+  </data>
+  <data name="Text_67" xml:space="preserve">
+    <value>Ngươi đã đọc 'Scroll of the Emperor' rồi phải không. Vậy hẳn ngươi biết về 3 báu vật được ghi trong đó.</value>
+  </data>
+  <data name="Answer_67_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể tiếp.</value>
+  </data>
+  <data name="Text_68" xml:space="preserve">
+    <value>Với sức mạnh của ngươi, ta chắc rằng ngươi sẽ tìm được 'Soul of Wizard'. Giờ hãy đi tìm 'Soul of Wizard' và quay lại gặp ta khi đã tìm thấy.</value>
+  </data>
+  <data name="Answer_68_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ đi tìm 'Soul of Wizard'.</value>
+  </data>
+  <data name="Text_69" xml:space="preserve">
+    <value>Ta biết ngươi sẽ tìm được 'Soul of Wizard' mà! Etramu, pháp sư vĩ đại nhất của Arka, lo rằng những dark knight yếu ớt có thể gục ngã trước đòn tấn công của Kundun, nên đã tạo ra viên đá phép bảo vệ linh hồn.</value>
+  </data>
+  <data name="Answer_69_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể thêm cho tôi.</value>
+  </data>
+  <data name="Text_70" xml:space="preserve">
+    <value>Một dark wizard có viên đá phép này sẽ trở thành soul master.</value>
+  </data>
+  <data name="Answer_70_Slot_0" xml:space="preserve">
+    <value>Giờ tôi đã là soul master!</value>
+  </data>
+  <data name="Text_71" xml:space="preserve">
+    <value>Lễ vật dâng lên Thần linh của ngươi chưa đủ. Ta sẽ nói cho ngươi về lời sấm truyền nếu ngươi dâng 2.000.000 Zen.</value>
+  </data>
+  <data name="Answer_71_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại với 2.000.000 Zen.</value>
+  </data>
+  <data name="Text_72" xml:space="preserve">
+    <value>Nhờ ý chí và sức mạnh mạnh mẽ của ngươi, sức mạnh mới đã được ban cho ngươi. Cầu mong ân điển của Lugard luôn ở bên ngươi.</value>
+  </data>
+  <data name="Answer_72_Slot_0" xml:space="preserve">
+    <value>Cầu mong ân điển của Thần linh ở bên ngài...</value>
+  </data>
+  <data name="Text_73" xml:space="preserve">
+    <value>Ngươi đã sở hữu sức mạnh to lớn rồi. Ta không có lời sấm truyền nào cho ngươi.</value>
+  </data>
+  <data name="Answer_73_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại sau.</value>
+  </data>
+  <data name="Text_74" xml:space="preserve">
+    <value>Hãy quay lại khi ngươi đã mạnh hơn.</value>
+  </data>
+  <data name="Answer_74_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã mạnh hơn.</value>
+  </data>
+  <data name="Text_75" xml:space="preserve">
+    <value>Nếu ngươi đã trở thành một chiến binh mạnh mẽ, ngươi sẽ có thể tìm thấy nó.</value>
+  </data>
+  <data name="Answer_75_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể tiếp.</value>
+  </data>
+  <data name="Text_76" xml:space="preserve">
+    <value>Từ đó trở đi, một phong tục ra đời: những dark knight muốn trở thành blade knight sẽ bẻ gãy kiếm của mình như biểu tượng cho lời thề không bao giờ vung kiếm một cách bất chính.</value>
+  </data>
+  <data name="Answer_76_Slot_0" xml:space="preserve">
+    <value>Hãy kể thêm cho tôi.</value>
+  </data>
+  <data name="Text_77" xml:space="preserve">
+    <value>Một vài elf ưa phiêu lưu nói rằng chúng đã được nhìn thấy ở Lost Tower, Atlans và Tarkan.</value>
+  </data>
+  <data name="Answer_77_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ đi tìm nó!</value>
+  </data>
+  <data name="Answer_77_Slot_1" xml:space="preserve">
+    <value>Tôi không muốn đến một nơi như vậy.</value>
+  </data>
+  <data name="Text_78" xml:space="preserve">
+    <value>Đây được gọi là 'Tear of Elf', và elf nào tìm thấy viên đá này sẽ trở thành muse elf, có thể triệu gọi sức mạnh của các Nữ thần elf.</value>
+  </data>
+  <data name="Answer_78_Slot_0" xml:space="preserve">
+    <value>Tôi đã trở thành muse elf!</value>
+  </data>
+  <data name="Text_79" xml:space="preserve">
+    <value>Vì ngươi đã tìm thấy cả 'Scroll of the Emperor' lẫn 'Broken Sword', từ nay ngươi sẽ được gọi là blade knight.</value>
+  </data>
+  <data name="Answer_79_Slot_0" xml:space="preserve">
+    <value>Tôi đã trở thành Blade Knight!</value>
+  </data>
+  <data name="Text_80" xml:space="preserve">
+    <value>Sau khi đế chế được thống nhất, mọi người đã thề trung thành với hoàng đế. Một số báu vật được dâng lên làm biểu tượng cho lòng trung thành của họ như sau.</value>
+  </data>
+  <data name="Answer_80_Slot_0" xml:space="preserve">
+    <value>Hãy kể lại chuyện trước đó.</value>
+  </data>
+  <data name="Answer_80_Slot_1" xml:space="preserve">
+    <value>Xin hãy kể tiếp.</value>
+  </data>
+  <data name="Text_81" xml:space="preserve">
+    <value>'Tear of Elf' được các elf dâng lên như tín vật cho lời thề củng cố sức mạnh của elf và loài người.</value>
+  </data>
+  <data name="Answer_81_Slot_0" xml:space="preserve">
+    <value>Hãy kể lại chuyện trước đó.</value>
+  </data>
+  <data name="Answer_81_Slot_1" xml:space="preserve">
+    <value>Xin hãy kể tiếp.</value>
+  </data>
+  <data name="Text_82" xml:space="preserve">
+    <value>Hãy đi tìm 'Soul of Wizard'. Theo các dark wizard thời xưa, nó được nhìn thấy lần cuối quanh Lost Tower, Atlans và Tarkan.</value>
+  </data>
+  <data name="Answer_82_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ đi tìm nó</value>
+  </data>
+  <data name="Answer_82_Slot_1" xml:space="preserve">
+    <value>Tôi sẽ quay lại sau.</value>
+  </data>
+  <data name="Text_90" xml:space="preserve">
+    <value>Ngươi đã đọc xong 'Decree of the Emperor'. Nhưng ngươi có biết về giao ước bí mật giữa Muren và Semeden, thủ lĩnh của các summoner không? Đổi lại việc giao Elbe cho đế chế cai quản, Muren đã được hứa hẹn một điều.</value>
+  </data>
+  <data name="Answer_90_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_91" xml:space="preserve">
+    <value>Lục địa MU có cánh cổng dẫn tới một chiều không gian của thế giới, do các summoner trông coi. Và Semeden đã trao Abyss of Eye làm tín vật cho lời hứa. Hãy đi và mang Abyss of Eye về đây.</value>
+  </data>
+  <data name="Answer_91_Slot_0" xml:space="preserve">
+    <value>Nhận lời nhờ cậy</value>
+  </data>
+  <data name="Answer_91_Slot_1" xml:space="preserve">
+    <value>Từ chối lời nhờ cậy</value>
+  </data>
+  <data name="Text_92" xml:space="preserve">
+    <value>Ta nghe nói Abyss of Eye đã được tìm thấy quanh Atlans, Lost Tower và Tarkan. Hãy mang Abyss of Eye về ngay khi ngươi tìm thấy nó.</value>
+  </data>
+  <data name="Answer_92_Slot_0" xml:space="preserve">
+    <value>Kết thúc câu chuyện</value>
+  </data>
+  <data name="Text_93" xml:space="preserve">
+    <value>Ngươi đã tìm thấy Abyss of Eye. Vật này được biết đến là được cấu tạo từ một nguyên tố không tồn tại trong thế giới thực. Nó mang theo dấu vết của thế giới trước thời hiện tại, và ký ức cũng theo nó trở về.</value>
+  </data>
+  <data name="Answer_93_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_94" xml:space="preserve">
+    <value>Abyss of Eye có ý nghĩa đặc biệt với ta, vì ta trông coi và giao tiếp qua các chiều không gian của thế giới này. Nếu ngươi mang Abyss of Eye về, ta sẽ trao cho ngươi danh hiệu Blood Summoner thay cho Semeden, người trông coi chiều không gian của ngươi.</value>
+  </data>
+  <data name="Answer_94_Slot_0" xml:space="preserve">
+    <value>Nhận danh hiệu Blood Summoner</value>
+  </data>
+  <data name="Text_100" xml:space="preserve">
+    <value>Cần có báu vật huyền thoại mang tên 'Ring of Glory' để nhận được phước lành và sức mạnh của Muren. Nó đã một lần nữa xuất hiện trên vùng đất của chúng ta. Nhưng ngươi chưa sẵn sàng. Hãy đợi đến khi ngươi có thêm kinh nghiệm.</value>
+  </data>
+  <data name="Answer_100_Slot_0" xml:space="preserve">
+    <value>Vậy tôi cần làm gì?</value>
+  </data>
+  <data name="Text_101" xml:space="preserve">
+    <value>Cần thêm kinh nghiệm để vượt qua nhiệm vụ này. Hãy quay lại khi ngươi đạt tới cấp 220 theo thử thách của đế chế đã mất.</value>
+  </data>
+  <data name="Answer_101_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đến lúc.</value>
+  </data>
+  <data name="Text_102" xml:space="preserve">
+    <value>Cần có báu vật huyền thoại mang tên 'Ring of Glory' để nhận được phước lành và sức mạnh của Muren. Nó đã một lần nữa xuất hiện trên vùng đất của chúng ta.</value>
+  </data>
+  <data name="Answer_102_Slot_0" xml:space="preserve">
+    <value>Tôi muốn nghe thêm.</value>
+  </data>
+  <data name="Text_103" xml:space="preserve">
+    <value>Bất kỳ ai sở hữu 'Ring of Glory' sẽ nhận được phước lành của Muren. Người ta nói có thể tìm thấy nó ở những sa mạc bên kia biển.</value>
+  </data>
+  <data name="Answer_103_Slot_0" xml:space="preserve">
+    <value>Tại sao vậy?</value>
+  </data>
+  <data name="Text_104" xml:space="preserve">
+    <value>Quái vật ở đó khá mạnh. Chúng đang giữ chiếc nhẫn.</value>
+  </data>
+  <data name="Answer_104_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể lại câu chuyện.</value>
+  </data>
+  <data name="Answer_104_Slot_1" xml:space="preserve">
+    <value>Tôi sẽ thử.</value>
+  </data>
+  <data name="Answer_104_Slot_2" xml:space="preserve">
+    <value>Tôi chưa sẵn sàng.</value>
+  </data>
+  <data name="Text_105" xml:space="preserve">
+    <value>'Ring of Glory' có thể ở một nơi gần hơn ngươi nghĩ. Khi có được nó, chắc chắn ngươi sẽ cảm nhận được sự thay đổi trong sức mạnh của mình. Nhưng đó sẽ không phải là việc dễ dàng.</value>
+  </data>
+  <data name="Answer_105_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại cùng với nó.</value>
+  </data>
+  <data name="Text_108" xml:space="preserve">
+    <value>Đây đúng là 'Ring of Glory'. Nó tỏa ra một hào quang huyền bí, hơn cả những gì ta tưởng tượng. Chiếc nhẫn này mang một truyền thuyết mà ngươi không thể hình dung nổi. Có nó trong tay đúng là một phước lành.</value>
+  </data>
+  <data name="Answer_108_Slot_0" xml:space="preserve">
+    <value>Tôi hiểu rồi.</value>
+  </data>
+  <data name="Text_109" xml:space="preserve">
+    <value>Người ta nói chiếc nhẫn này có thể hồi sinh sự sống và ban tuổi trẻ vĩnh cửu. Nhưng nó chỉ có tác dụng với những anh hùng có đủ sức mạnh để điều khiển nó.</value>
+  </data>
+  <data name="Answer_109_Slot_0" xml:space="preserve">
+    <value>Tại sao vậy?</value>
+  </data>
+  <data name="Text_110" xml:space="preserve">
+    <value>Đó là vì Etramu, pháp sư của Arka, đã yểm phép để ngăn cái ác lợi dụng nó. Nhưng chiếc nhẫn cho thấy ngươi xứng đáng với nó.</value>
+  </data>
+  <data name="Answer_110_Slot_0" xml:space="preserve">
+    <value>Vậy sao?</value>
+  </data>
+  <data name="Text_111" xml:space="preserve">
+    <value>'Ring of Glory' được tạo ra từ một loại kim loại bất hoại vào lúc lời tiên tri Secromicon ra đời. Cả hai được xem là thiêng liêng, nhưng tung tích của chúng trở nên không rõ sau khi bị lấy đi trong cuộc nổi loạn của phó chỉ huy Gaion.</value>
+  </data>
+  <data name="Answer_111_Slot_0" xml:space="preserve">
+    <value>Vậy sao?!</value>
+  </data>
+  <data name="Text_112" xml:space="preserve">
+    <value>Giờ khi đã tìm thấy 'Ring of Glory', ngươi sẽ có thể phát triển hơn nữa trên con đường chiến binh.</value>
+  </data>
+  <data name="Answer_112_Slot_0" xml:space="preserve">
+    <value>Tôi cảm thấy năng lực của mình đang tăng lên!</value>
+  </data>
+  <data name="Text_113" xml:space="preserve">
+    <value>Ngươi sẽ trở nên vĩ đại hơn trước rất nhiều. Hãy dùng sức mạnh của ngươi vì hòa bình của đế chế chúng ta.</value>
+  </data>
+  <data name="Answer_113_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ làm vậy.</value>
+  </data>
+  <data name="Text_114" xml:space="preserve">
+    <value>Ngươi đã sở hữu sức mạnh thiêng liêng rồi.</value>
+  </data>
+  <data name="Answer_114_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại sau.</value>
+  </data>
+  <data name="Text_115" xml:space="preserve">
+    <value>'Dark Stone', viên đá được cho là ban sức mạnh mới cho các chiến binh, đã được tìm thấy trên lục địa Mu. Tuy nhiên, ngươi chưa sẵn sàng để sử dụng sức mạnh đó. Hãy đợi đến khi ngươi sẵn sàng.</value>
+  </data>
+  <data name="Answer_115_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã sẵn sàng.</value>
+  </data>
+  <data name="Text_116" xml:space="preserve">
+    <value>Để có được toàn bộ sức mạnh, ngươi cần chuẩn bị cùng với 'Scroll of the Emperor', cuộn giấy ghi chép lịch sử của hoàng đế Muren. Hãy đến gặp 'Sevina' ở Devias.</value>
+  </data>
+  <data name="Answer_116_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã sẵn sàng.</value>
+  </data>
+  <data name="Text_117" xml:space="preserve">
+    <value>Ngươi chưa trở thành Blade Knight. Hãy quay lại sau khi đã có được sức mạnh mới nhờ 'Ring of Glory'.</value>
+  </data>
+  <data name="Answer_117_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã sẵn sàng.</value>
+  </data>
+  <data name="Text_118" xml:space="preserve">
+    <value>Ngươi phải dâng 3.000.000 zen lên các vị Thần để thánh hóa nhiệm vụ này. Ngươi không đủ zen</value>
+  </data>
+  <data name="Answer_118_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại với 3.000.000 Zen.</value>
+  </data>
+  <data name="Text_119" xml:space="preserve">
+    <value>Lễ vật dâng lên Thần linh của ngươi chưa đủ. Ta sẽ nói cho ngươi về lời sấm truyền nếu ngươi dâng 2.000.000 Zen.</value>
+  </data>
+  <data name="Answer_119_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại với 2.000.000 Zen</value>
+  </data>
+  <data name="Text_130" xml:space="preserve">
+    <value>Đây đúng là 'Ring of Glory'. Hãy nhìn xem nó tỏa sáng thế nào. Chiếc nhẫn này chứa đựng thời gian và truyền thuyết mà ngươi không thể bắt đầu hình dung nổi. Ngươi tìm được nó quả là một phước lành!</value>
+  </data>
+  <data name="Answer_130_Slot_0" xml:space="preserve">
+    <value>Tôi rất ngạc nhiên khi nghe điều đó!</value>
+  </data>
+  <data name="Text_131" xml:space="preserve">
+    <value>Đúng vậy, người ta nói chiếc nhẫn có sức mạnh mang sự sống trở lại cho người chết và ban tuổi trẻ vĩnh cửu. Nó chỉ phát huy tốt nhất khi ở trong tay một anh hùng thực sự có thể điều khiển sức mạnh của nó.</value>
+  </data>
+  <data name="Answer_131_Slot_0" xml:space="preserve">
+    <value>Tại sao lại như vậy?</value>
+  </data>
+  <data name="Text_132" xml:space="preserve">
+    <value>Đó là vì Etramu, pháp sư của Arka, đã yểm phép lên nó để nó không rơi vào tay kẻ xấu. Nhưng có vẻ ngươi chính là người phù hợp!</value>
+  </data>
+  <data name="Answer_132_Slot_0" xml:space="preserve">
+    <value>Thì ra là vậy!</value>
+  </data>
+  <data name="Text_133" xml:space="preserve">
+    <value>'Ring of Glory' được tạo ra từ một loại kim loại bất hoại vào lúc lời tiên tri Secromicon ra đời. Cả hai được xem là thiêng liêng, nhưng tung tích của chúng trở nên không rõ sau khi bị lấy đi trong cuộc nổi loạn của phó chỉ huy Gaion.</value>
+  </data>
+  <data name="Answer_133_Slot_0" xml:space="preserve">
+    <value>Thì ra là vậy!</value>
+  </data>
+  <data name="Text_134" xml:space="preserve">
+    <value>Giờ khi đã tìm thấy 'Ring of Glory', ngươi sẽ có thể phát triển hơn nữa trên con đường chiến binh.</value>
+  </data>
+  <data name="Answer_134_Slot_0" xml:space="preserve">
+    <value>Tôi cảm thấy năng lực của mình đang tăng lên!</value>
+  </data>
+  <data name="Text_135" xml:space="preserve">
+    <value>Nếu ngươi muốn có được sức mạnh mới, hãy nghe ta nói thật kỹ. 'Dark Stone', viên đá được cho là ban sức mạnh mới cho các chiến binh, đã được tìm thấy trên lục địa Mu.</value>
+  </data>
+  <data name="Answer_135_Slot_0" xml:space="preserve">
+    <value>Tôi muốn nghe thêm.</value>
+  </data>
+  <data name="Text_136" xml:space="preserve">
+    <value>Với 'Dark Stone', ngươi có thể làm chủ một năng lực mới. Đó sẽ không phải là việc dễ dàng, nhưng vì ngươi đã có được 'Ring of Glory' nên có lẽ ngươi làm được.</value>
+  </data>
+  <data name="Answer_136_Slot_0" xml:space="preserve">
+    <value>Tôi cần phải làm gì?</value>
+  </data>
+  <data name="Text_137" xml:space="preserve">
+    <value>Có lời đồn rằng ngươi có thể tìm thấy viên đá ở Tarkan và Icarus. Hãy cẩn thận với quái vật. Những quái vật giữ viên đá chỉ phản ứng với người có năng lực đặc biệt.</value>
+  </data>
+  <data name="Answer_137_Slot_0" xml:space="preserve">
+    <value>Xin hãy kể lại câu chuyện một lần nữa.</value>
+  </data>
+  <data name="Answer_137_Slot_1" xml:space="preserve">
+    <value>Vậy tôi sẽ thử!</value>
+  </data>
+  <data name="Answer_137_Slot_2" xml:space="preserve">
+    <value>Tôi chưa đủ tự tin.</value>
+  </data>
+  <data name="Text_138" xml:space="preserve">
+    <value>'Dark Stone' đang gọi ngươi ngay lúc này. Có nó trong tay, chắc chắn ngươi sẽ có được sức mạnh chưa từng cảm nhận, nhưng nhiều chiến binh khác cũng đang ráo riết tìm kiếm viên đá.</value>
+  </data>
+  <data name="Answer_138_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại với 'Dark Stone'.</value>
+  </data>
+  <data name="Text_139" xml:space="preserve">
+    <value>Vậy là ngươi đã tìm thấy 'Dark Stone'. Có ghi chép rằng viên đá này là máu khô của anh hùng 'Benelope', người đã chiến đấu trong Cuộc chiến giữa các vị Thần và Satan.</value>
+  </data>
+  <data name="Answer_139_Slot_0" xml:space="preserve">
+    <value>Hãy kể thêm cho tôi.</value>
+  </data>
+  <data name="Text_140" xml:space="preserve">
+    <value>Benelope có dòng dõi hiệp sĩ. Sau thất bại trong cuộc chiến, ông đã rèn luyện phép thuật và kỹ năng chiến đấu mới. Những kỹ năng này đã được âm thầm truyền lại cho các chiến binh mang dòng máu hiệp sĩ để chống lại thế lực hùng mạnh của Kundun.</value>
+  </data>
+  <data name="Answer_140_Slot_0" xml:space="preserve">
+    <value>Vậy thì...</value>
+  </data>
+  <data name="Text_141" xml:space="preserve">
+    <value>Đúng vậy, dòng máu chiến binh đang chảy trong ngươi. Vì thế, sức mạnh của Benelope sẽ được ban cho ngươi thông qua Dark Stone.</value>
+  </data>
+  <data name="Answer_141_Slot_0" xml:space="preserve">
+    <value>Tôi đã được ban sức mạnh mới!</value>
+  </data>
+  <data name="Text_142" xml:space="preserve">
+    <value>Ngươi đã có được sức mạnh mới nhờ 'Ring of Glory'. Nhưng có một điều ngươi chưa biết.</value>
+  </data>
+  <data name="Answer_142_Slot_0" xml:space="preserve">
+    <value>Đó là gì?</value>
+  </data>
+  <data name="Text_143" xml:space="preserve">
+    <value>Có thể ngươi sẽ có được sức mạnh mới. Báu vật huyền thoại mang tên 'Dark Stone', vốn được xem là thiêng liêng cùng với 'Ring of Glory', đang gọi ngươi.</value>
+  </data>
+  <data name="Answer_143_Slot_0" xml:space="preserve">
+    <value>Thật khó tin!</value>
+  </data>
+  <data name="Text_144" xml:space="preserve">
+    <value>Lugard, Thần Ánh sáng, có việc muốn nhờ ngươi. Tuy nhiên, ngươi vẫn chưa đủ tư cách. Ta khuyên ngươi hãy quay lại khi đã mạnh hơn.</value>
+  </data>
+  <data name="Answer_144_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã mạnh hơn.</value>
+  </data>
+  <data name="Text_145" xml:space="preserve">
+    <value> Lugard, Thần Ánh sáng, có việc muốn nhờ ngươi. Tuy nhiên, ngươi vẫn chưa đủ tư cách. Hãy quay lại khi ngươi đã hoàn thành nhiệm vụ trước.</value>
+  </data>
+  <data name="Answer_145_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã hoàn thành.</value>
+  </data>
+  <data name="Text_146" xml:space="preserve">
+    <value>Ngươi không đủ Zen. Ngươi có thể nhận nhiệm vụ này bằng cách dâng 5.000.000 Zen cho Lugard.</value>
+  </data>
+  <data name="Answer_146_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã sẵn sàng.</value>
+  </data>
+  <data name="Text_147" xml:space="preserve">
+    <value> Lugard, Thần Ánh sáng, có việc muốn nhờ ngươi.</value>
+  </data>
+  <data name="Answer_147_Slot_0" xml:space="preserve">
+    <value>Đó là việc gì?</value>
+  </data>
+  <data name="Text_148" xml:space="preserve">
+    <value> Lugard đã nhờ ngươi tìm kiếm những anh hùng để chống lại mối đe dọa mới của Balgass đối với MU.</value>
+  </data>
+  <data name="Answer_148_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_149" xml:space="preserve">
+    <value>Chúng ta biết rằng quân đội của Balgass đang tiến đánh lục địa MU qua Pháo đài Cry Wolf, nhưng vẫn chưa có lời giải thích chính xác về toàn bộ câu chuyện.</value>
+  </data>
+  <data name="Answer_149_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_150" xml:space="preserve">
+    <value>Chúng ta đang cố gắng hiểu ý nghĩa sự tin tưởng mà Lugard dành cho chúng ta, nhưng vẫn gặp khó khăn vì năng lực còn hạn chế.</value>
+  </data>
+  <data name="Answer_150_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_151" xml:space="preserve">
+    <value>Ta tin các ngươi chính là những người có thể giúp chúng ta. Ngươi có muốn hợp tác với chúng ta không?</value>
+  </data>
+  <data name="Answer_151_Slot_0" xml:space="preserve">
+    <value>Nghe lại.</value>
+  </data>
+  <data name="Answer_151_Slot_1" xml:space="preserve">
+    <value>Nhận lời nhờ cậy</value>
+  </data>
+  <data name="Answer_151_Slot_2" xml:space="preserve">
+    <value>Từ chối lời nhờ cậy</value>
+  </data>
+  <data name="Text_152" xml:space="preserve">
+    <value>Để giúp chúng ta, ngươi phải chống lại quân đội của Balgass. Trước khi bắt đầu, ta cần kiểm tra xem ngươi có đủ sức mạnh cho nhiệm vụ này không.</value>
+  </data>
+  <data name="Answer_152_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_153" xml:space="preserve">
+    <value>Hãy tiêu diệt các quái vật Death Beam, Hellmaine và Dark Phoenix đang thống trị Tarkan, Aida và Icarus, rồi mang về 3 bằng chứng tương ứng.</value>
+  </data>
+  <data name="Answer_153_Slot_0" xml:space="preserve">
+    <value>Kết thúc câu chuyện</value>
+  </data>
+  <data name="Text_154" xml:space="preserve">
+    <value>Chúc mừng, ngươi đã hoàn thành nhiệm vụ. Đây là một chút quà cho công sức của ngươi.</value>
+  </data>
+  <data name="Answer_154_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_155" xml:space="preserve">
+    <value>Balgass là một mối đe dọa lớn vì hắn đã liên minh với Eresia, Nữ hoàng Phù thủy, và mang hiểm họa như vậy đến thế giới này</value>
+  </data>
+  <data name="Answer_155_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_156" xml:space="preserve">
+    <value>Chúng ta dự đoán Balgass đang âm mưu một mối đe dọa mới với lục địa MU bằng đội quân tà thuật của hắn.</value>
+  </data>
+  <data name="Answer_156_Slot_0" xml:space="preserve">
+    <value>Kết thúc câu chuyện</value>
+  </data>
+  <data name="Text_157" xml:space="preserve">
+    <value>Ngươi không đủ tiền. Hãy dâng 7.000.000 Zen cho Lugard để nhận nhiệm vụ này.</value>
+  </data>
+  <data name="Answer_157_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã sẵn sàng.</value>
+  </data>
+  <data name="Text_158" xml:space="preserve">
+    <value>Chào mừng, giờ ngươi đã thực sự sẵn sàng giúp chúng ta.</value>
+  </data>
+  <data name="Answer_158_Slot_0" xml:space="preserve">
+    <value>Các người cần giúp việc gì?</value>
+  </data>
+  <data name="Text_159" xml:space="preserve">
+    <value>Theo thông tin của chúng ta, Balgass đã lập ra một nơi gọi là Barracks. 12 sứ đồ của Lugard tin rằng đây là mối đe dọa mới từ Balgass.</value>
+  </data>
+  <data name="Answer_159_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_160" xml:space="preserve">
+    <value>Để có thông tin chính xác về 'Barrack', cần có người tiến vào khu vực Barrack để ngăn chặn mối đe dọa từ việc quân đội Balgass tiếp tục phát triển.</value>
+  </data>
+  <data name="Answer_160_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_161" xml:space="preserve">
+    <value>May mắn thay, sự bảo hộ của Lugard đã giúp tìm ra đường vào Barrack của Balgass. Hãy tiến vào khu vực đó, tiêu diệt binh lính và thu thập thông tin chính xác. Ngươi sẽ mang về những thông tin cần thiết chứ?</value>
+  </data>
+  <data name="Answer_161_Slot_0" xml:space="preserve">
+    <value>Nghe lại.</value>
+  </data>
+  <data name="Answer_161_Slot_1" xml:space="preserve">
+    <value>Nhận lời nhờ cậy</value>
+  </data>
+  <data name="Answer_161_Slot_2" xml:space="preserve">
+    <value>Từ chối lời nhờ cậy</value>
+  </data>
+  <data name="Text_162" xml:space="preserve">
+    <value>Hãy đến nghĩa địa phía bắc khu vực Cry Wolf và tìm người lính đã trốn khỏi Barrack của Balgass. Phước lành của Lugard đã giúp hắn có được trí khôn. Hắn tự gọi mình là Werewolf Guardsman.</value>
+  </data>
+  <data name="Answer_162_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_163" xml:space="preserve">
+    <value>Hắn sẽ dẫn ngươi đến Barrack của Balgass. Hãy tiến vào khu vực đó và tiêu diệt ít nhất 10 quái vật trong Barrack.</value>
+  </data>
+  <data name="Answer_163_Slot_0" xml:space="preserve">
+    <value>Kết thúc câu chuyện</value>
+  </data>
+  <data name="Text_164" xml:space="preserve">
+    <value>Ngươi đã hoàn thành nhiệm vụ an toàn. Ta rất cảm kích công sức và ý chí mạnh mẽ của ngươi.</value>
+  </data>
+  <data name="Answer_164_Slot_0" xml:space="preserve">
+    <value>Tiếp tục trò chuyện.</value>
+  </data>
+  <data name="Text_165" xml:space="preserve">
+    <value>Với thông tin thu được và những quái vật đã bị tiêu diệt, ngươi đã giúp ích rất nhiều cho việc xây dựng hòa bình ở lục địa MU và Cry Wolf.</value>
+  </data>
+  <data name="Answer_165_Slot_0" xml:space="preserve">
+    <value>Kết thúc câu chuyện</value>
+  </data>
+  <data name="Text_166" xml:space="preserve">
+    <value>Ngươi chưa đủ tư cách. Hãy đến gặp Lính gác Mallon và quay lại khi ngươi đã đủ tư cách cho nhiệm vụ này.</value>
+  </data>
+  <data name="Answer_166_Slot_0" xml:space="preserve">
+    <value>Kết thúc câu chuyện.</value>
+  </data>
+  <data name="Text_167" xml:space="preserve">
+    <value>Ngươi không đủ tiền. Hãy dâng 10.000.000 Zen cho Lugard để nhận nhiệm vụ này.</value>
+  </data>
+  <data name="Answer_167_Slot_0" xml:space="preserve">
+    <value>Tôi sẽ quay lại khi đã sẵn sàng.</value>
+  </data>
+  <data name="Text_168" xml:space="preserve">
+    <value>Lòng dũng cảm tiên phong của ngươi đã mang lại niềm hy vọng lớn cho tất cả chúng ta.</value>
+  </data>
+  <data name="Answer_168_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_169" xml:space="preserve">
+    <value>Balgass đã ẩn mình ở một nơi riêng biệt để hồi phục cơ thể mệt mỏi của hắn.</value>
+  </data>
+  <data name="Answer_169_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_170" xml:space="preserve">
+    <value>Để thực hiện nhiệm vụ Lugard giao phó, phải tìm ra vị trí chính xác của Balgass và tiêu diệt đội quân đang luyện tập.</value>
+  </data>
+  <data name="Answer_170_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_171" xml:space="preserve">
+    <value>Nhiệm vụ cuối cùng theo sứ mệnh của Lugard là một thử thách to lớn và khó khăn. Ngươi vẫn muốn tham gia chứ?</value>
+  </data>
+  <data name="Answer_171_Slot_0" xml:space="preserve">
+    <value>Nghe lại.</value>
+  </data>
+  <data name="Answer_171_Slot_1" xml:space="preserve">
+    <value>Nhận lời nhờ cậy</value>
+  </data>
+  <data name="Answer_171_Slot_2" xml:space="preserve">
+    <value>Từ chối lời nhờ cậy</value>
+  </data>
+  <data name="Text_172" xml:space="preserve">
+    <value>Hãy đi vào qua cánh cửa ở rìa phía bắc Barrack của Balgass; chúng ta sẽ chuẩn bị sẵn nơi đó từ trước.</value>
+  </data>
+  <data name="Answer_172_Slot_0" xml:space="preserve">
+    <value>Kết thúc câu chuyện</value>
+  </data>
+  <data name="Text_173" xml:space="preserve">
+    <value>Chúc mừng, ngươi đã vượt qua thử thách cuối cùng của Lugard. Từ giờ phước lành của ngài sẽ ở bên ngươi dù ngươi đi đến đâu.</value>
+  </data>
+  <data name="Answer_173_Slot_0" xml:space="preserve">
+    <value>Tiếp tục lắng nghe.</value>
+  </data>
+  <data name="Text_174" xml:space="preserve">
+    <value>Công sức của ngươi đã giúp giữ gìn hòa bình cho lục địa MU và Cry Wolf trước mối đe dọa mới của Balgass. Ta vô cùng cảm kích sự giúp đỡ của ngươi.</value>
+  </data>
+  <data name="Answer_174_Slot_0" xml:space="preserve">
+    <value>Kết thúc câu chuyện</value>
+  </data>
+</root>

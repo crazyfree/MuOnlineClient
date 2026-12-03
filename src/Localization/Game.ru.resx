@@ -2472,6 +2472,15 @@
   <data name="Obtained" xml:space="preserve">
     <value>Полученный</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>%d Дзен Полученный</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>%ls Полученный</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : %ls Полученный</value>
+  </data>
   <data name="Slide Help" xml:space="preserve">
     <value>Слайд-помощь</value>
   </data>

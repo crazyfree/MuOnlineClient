@@ -12,6 +12,7 @@
       "ru": "Дополнительное заклинание проклятия +{value}",
       "tl": "Karagdagang Curse Spell +{value}",
       "uk": "Додаткове закляття +{value}",
+      "vi": "Phép lời nguyền cộng thêm +{value}",
       "zh-TW": "附加詛咒法術+{value}"
     },
     "additionalDamage": {
@@ -25,6 +26,7 @@
       "ru": "Дополнительный урон +{value}",
       "tl": "Karagdagang Dmg +{value}",
       "uk": "Додатковий Dmg +{value}",
+      "vi": "Sát thương cộng thêm +{value}",
       "zh-TW": "附加傷害+{value}"
     },
     "additionalDefense": {
@@ -38,6 +40,7 @@
       "ru": "Дополнительная защита +{value}",
       "tl": "Karagdagang depensa +{value}",
       "uk": "Додатковий захист +{value}",
+      "vi": "Phòng thủ cộng thêm +{value}",
       "zh-TW": "附加防禦+{value}"
     },
     "additionalDefenseRate": {
@@ -51,6 +54,7 @@
       "ru": "Дополнительный коэффициент защиты +{value}",
       "tl": "Karagdagang antas ng pagtatanggol +{value}",
       "uk": "Швидкість додаткового захисту +{value}",
+      "vi": "Tỷ lệ phòng thủ cộng thêm +{value}",
       "zh-TW": "附加防禦率+{value}"
     },
     "additionalWizardryDamage": {
@@ -64,6 +68,7 @@
       "ru": "Дополнительный магический урон +{value}",
       "tl": "Karagdagang Wizardry Dmg +{value}",
       "uk": "Додатковий Wizardry Dmg +{value}",
+      "vi": "Sát thương phép cộng thêm +{value}",
       "zh-TW": "額外魔法傷害+{value}"
     },
     "automaticHpRecovery": {
@@ -77,6 +82,7 @@
       "ru": "Автоматическое восстановление HP {value}%",
       "tl": "Awtomatikong pagbawi ng HP {value}%",
       "uk": "Автоматичне відновлення HP {value}%",
+      "vi": "Tự động hồi HP {value}%",
       "zh-TW": "HP自動恢復 {value}%"
     },
     "damageDecrease": {
@@ -90,6 +96,7 @@
       "ru": "Уменьшение урона +{value}%",
       "tl": "Pagbawas ng Pinsala +{value}%",
       "uk": "Зменшення шкоди +{value}%",
+      "vi": "Giảm sát thương +{value}%",
       "zh-TW": "傷害減少 +{value}%"
     },
     "defenseSuccessRate": {
@@ -103,6 +110,7 @@
       "ru": "Вероятность успеха защиты +{value}%",
       "tl": "Rate ng tagumpay sa pagtatanggol +{value}%",
       "uk": "Відсоток успішного захисту +{value}%",
+      "vi": "Tỷ lệ phòng thủ thành công +{value}%",
       "zh-TW": "防禦成功率+{value}%"
     },
     "excellentDamageRate": {
@@ -116,6 +124,7 @@
       "ru": "Отличный урон +{value}%",
       "tl": "Napakahusay na Damage rate +{value}%",
       "uk": "Відмінний рівень шкоди +{value}%",
+      "vi": "Tỷ lệ sát thương hoàn hảo +{value}%",
       "zh-TW": "優 破損率+{value}%"
     },
     "fullLifeRecovery": {
@@ -129,6 +138,7 @@
       "ru": "Полное восстановление жизни при скорости {value}%",
       "tl": "Kumpletong pagbawi ng buhay sa {value}% rate",
       "uk": "Повне відновлення життя зі швидкістю {value}%.",
+      "vi": "{value}% cơ hội hồi đầy sinh lực",
       "zh-TW": "{value}% 率完全恢復生命"
     },
     "fullManaRecovery": {
@@ -142,6 +152,7 @@
       "ru": "Полное восстановление маны со скоростью {value}%.",
       "tl": "Kumpletuhin ang pagbawi ng Mana sa {value}% rate",
       "uk": "Повне відновлення мани зі швидкістю {value}%.",
+      "vi": "{value}% cơ hội hồi đầy Mana",
       "zh-TW": "以 {value}% 率完全恢復法力"
     },
     "ignoreDefense": {
@@ -155,6 +166,7 @@
       "ru": "Игнорировать защитную силу противника с помощью {value}%",
       "tl": "Huwag pansinin ang defensive power ng kalaban sa pamamagitan ng {value}%",
       "uk": "Ігнорувати оборонну силу супротивника на {value}%",
+      "vi": "Bỏ qua {value}% sức phòng thủ của đối thủ",
       "zh-TW": "無視對手防禦力 {value}%"
     },
     "increaseAgility": {
@@ -168,6 +180,7 @@
       "ru": "Увеличение ловкости +{value}",
       "tl": "Dagdagan ang liksi +{value}",
       "uk": "Збільшення спритності +{value}",
+      "vi": "Tăng nhanh nhẹn +{value}",
       "zh-TW": "增加敏捷性+{value}"
     },
     "increaseAttackSpeed": {
@@ -181,6 +194,7 @@
       "ru": "Увеличение скорости атаки (волшебства) +{value}",
       "tl": "Dagdagan ang bilis ng Pag-atake(Wizardry) +{value}",
       "uk": "Збільшити швидкість атаки (чарівництво) +{value}",
+      "vi": "Tăng tốc độ tấn công (phép) +{value}",
       "zh-TW": "增加攻擊（魔法）速度+{value}"
     },
     "increaseCommand": {
@@ -194,6 +208,7 @@
       "ru": "Команда увеличения +{value}",
       "tl": "Dagdagan ang command +{value}",
       "uk": "Збільшити команду +{value}",
+      "vi": "Tăng mệnh lệnh +{value}",
       "zh-TW": "增加指令+{value}"
     },
     "increaseDamageLevel20": {
@@ -207,6 +222,7 @@
       "ru": "Увеличение урона +уровень/{divisor}",
       "tl": "Taasan ang Damage +level/{divisor}",
       "uk": "Збільшення шкоди + рівень/{divisor}",
+      "vi": "Tăng sát thương +cấp/{divisor}",
       "zh-TW": "傷害增加+level/{divisor}"
     },
     "increaseDamagePercent": {
@@ -220,6 +236,7 @@
       "ru": "Увеличение урона +{value}%",
       "tl": "Palakihin ang Pinsala +{value}%",
       "uk": "Збільшення шкоди +{value}%",
+      "vi": "Tăng sát thương +{value}%",
       "zh-TW": "增加傷害+{value}%"
     },
     "increaseEnergy": {
@@ -233,6 +250,7 @@
       "ru": "Увеличение энергии +{value}",
       "tl": "Dagdagan ang enerhiya +{value}",
       "uk": "Збільшити енергію +{value}",
+      "vi": "Tăng năng lượng +{value}",
       "zh-TW": "增加能量+{value}"
     },
     "increaseMaxHp": {
@@ -246,6 +264,7 @@
       "ru": "Увеличение максимального запаса здоровья +{value}%",
       "tl": "Taasan ang Max HP +{value}%",
       "uk": "Збільшити макс. HP +{value}%",
+      "vi": "Tăng HP tối đa +{value}%",
       "zh-TW": "最大生命值增加+{value}%"
     },
     "increaseMaxMana": {
@@ -259,6 +278,7 @@
       "ru": "Увеличение максимального запаса маны +{value}%",
       "tl": "Taasan ang Max Mana +{value}%",
       "uk": "Збільшення максимальної мани +{value}%",
+      "vi": "Tăng Mana tối đa +{value}%",
       "zh-TW": "增加最大法力 +{value}%"
     },
     "increaseStrength": {
@@ -272,6 +292,7 @@
       "ru": "Увеличение силы +{value}",
       "tl": "Dagdagan ang lakas +{value}",
       "uk": "Збільшити силу +{value}",
+      "vi": "Tăng sức mạnh +{value}",
       "zh-TW": "增加強度+{value}"
     },
     "increaseVitality": {
@@ -285,6 +306,7 @@
       "ru": "Увеличение выносливости +{value}",
       "tl": "Dagdagan ang tibay +{value}",
       "uk": "Підвищення витривалості +{value}",
+      "vi": "Tăng thể lực +{value}",
       "zh-TW": "增加體力+{value}"
     },
     "increaseWizardryLevel20": {
@@ -298,6 +320,7 @@
       "ru": "Увеличение магического урона +уровень/{divisor}",
       "tl": "Taasan ang Wizardry Dmg +level/{divisor}",
       "uk": "Збільшити Wizardry Dmg +level/{divisor}",
+      "vi": "Tăng sát thương phép +cấp/{divisor}",
       "zh-TW": "增加魔法傷害+level/{divisor}"
     },
     "increaseWizardryPercent": {
@@ -311,6 +334,7 @@
       "ru": "Увеличение урона от волшебства +{value}%",
       "tl": "Dagdagan ang Wizardry Dmg +{value}%",
       "uk": "Збільшити шкоду магії +{value}%",
+      "vi": "Tăng sát thương phép +{value}%",
       "zh-TW": "增加魔法傷害+{value}%"
     },
     "lifeAfterKill": {
@@ -324,6 +348,7 @@
       "ru": "Увеличивает скорость получения жизни после охоты на монстров +жизнь/{value}.",
       "tl": "Pinapataas ang rate ng pagkuha ng Buhay pagkatapos manghuli ng mga halimaw +buhay/{value}",
       "uk": "Збільшує швидкість отримання життя після полювання на монстрів + життя/{value}",
+      "vi": "Tăng lượng sinh lực nhận được sau khi diệt quái +sinh lực/{value}",
       "zh-TW": "狩獵怪物後生命獲得率增加+life/{value}"
     },
     "luckCriticalDamage": {
@@ -337,6 +362,7 @@
       "ru": "Удача (коэффициент критического урона +{value}%)",
       "tl": "Swerte (critical damage rate +{value}%)",
       "uk": "Удача (рівень критичної шкоди +{value}%)",
+      "vi": "May mắn (tỷ lệ sát thương chí mạng +{value}%)",
       "zh-TW": "幸運（暴擊傷害率+{value}%）"
     },
     "luckJewelOfSoul": {
@@ -350,6 +376,7 @@
       "ru": "Удача (шанс успеха «Драгоценности души» +25%)",
       "tl": "Suwerte (rate ng tagumpay ng Jewel of Soul +25%)",
       "uk": "Удача (швидкість успіху Jewel of Soul +25%)",
+      "vi": "May mắn (tỷ lệ thành công của Jewel of Soul +25%)",
       "zh-TW": "幸運（靈魂寶石成功率+25%）"
     },
     "manaAfterKill": {
@@ -363,6 +390,7 @@
       "ru": "Увеличивает скорость получения маны после охоты на монстров +Мана/{value}.",
       "tl": "Pinapataas ang rate ng pagkuha ng Mana pagkatapos manghuli ng mga halimaw +Mana/{value}",
       "uk": "Збільшує швидкість отримання мани після полювання на монстрів +Мана/{value}",
+      "vi": "Tăng lượng Mana nhận được sau khi diệt quái +Mana/{value}",
       "zh-TW": "狩獵怪物後魔力獲取率增加+魔力/{value}"
     },
     "maxAgIncrease": {
@@ -376,6 +404,7 @@
       "ru": "Макс. AG увеличен на {value}%",
       "tl": "Ang Max AG ay tumaas ng {value}%",
       "uk": "Макс. AG збільшено на {value}%",
+      "vi": "AG tối đa tăng {value}%",
       "zh-TW": "最大 AG 增加 {value}%"
     },
     "maxManaIncrease": {
@@ -389,6 +418,7 @@
       "ru": "Максимальное количество маны увеличено на {value}%",
       "tl": "Ang max mana ay tumaas ng {value}%",
       "uk": "Макс мани збільшено на {value}%",
+      "vi": "Mana tối đa tăng {value}%",
       "zh-TW": "最大法力值增加 {value}%"
     },
     "reflectDamage": {
@@ -402,6 +432,7 @@
       "ru": "Отражение урона +{value}%",
       "tl": "Sumasalamin sa Pinsala +{value}%",
       "uk": "Відбитий збиток +{value}%",
+      "vi": "Phản sát thương +{value}%",
       "zh-TW": "反射傷害+{value}%"
     },
     "returnAttackPower": {
@@ -415,6 +446,7 @@
       "ru": "Возвращает силу атаки врага в {value}%.",
       "tl": "Ibalik ang lakas ng pag-atake ng kalaban sa {value}%",
       "uk": "Повертайте силу атаки ворога в {value}%",
+      "vi": "Trả lại {value}% sức tấn công của địch",
       "zh-TW": "返回敵人的攻擊力 {value}%"
     },
     "wingMaxAg": {
@@ -428,6 +460,7 @@
       "ru": "Макс. AG +{value} увеличен",
       "tl": "Tumaas ang Max AG +{value}",
       "uk": "Макс. AG +{value} збільшено",
+      "vi": "Tăng AG tối đa +{value}",
       "zh-TW": "最大 AG +{value} 增加"
     },
     "wingMaxHp": {
@@ -441,6 +474,7 @@
       "ru": "HP +{value} увеличено.",
       "tl": "Tumaas ang HP +{value}",
       "uk": "HP +{value} збільшено",
+      "vi": "Tăng HP +{value}",
       "zh-TW": "HP +{value} 增加"
     },
     "wingMaxMana": {
@@ -454,6 +488,7 @@
       "ru": "Мана +{value} увеличена.",
       "tl": "Tumaas ang Mana +{value}",
       "uk": "Мана +{value} збільшена",
+      "vi": "Tăng Mana +{value}",
       "zh-TW": "法力+{value}增加"
     },
     "zenAfterKill": {
@@ -467,6 +502,7 @@
       "ru": "Увеличивает скорость получения Дзен после охоты на монстров +{value}%",
       "tl": "Pinapataas ang rate ng pagkuha ng Zen pagkatapos ng pangangaso ng mga halimaw +{value}%",
       "uk": "Збільшує швидкість отримання Дзен після полювання на монстрів +{value}%",
+      "vi": "Tăng lượng Zen nhận được sau khi diệt quái +{value}%",
       "zh-TW": "狩獵怪物後禪的獲得率增加+{value}%"
     }
   }

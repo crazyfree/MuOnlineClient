@@ -15,10 +15,10 @@ on:
     inputs:
       ref:
         description: Branch, tag or commit to build
-        default: feat/vietnamese-locale
+        default: main
         required: true
       version:
-        description: Release version, e.g. 1.0.0 (the tag is client-v<version>)
+        description: Release version, the upstream version it is built on and this fork's release number on it, e.g. 1.51.0-cf.1 (the tag is v<version>)
         required: true
       server_host:
         description: Connect server host name or IP
@@ -65,15 +65,16 @@ jobs:
           LOCALE: ${{ inputs.locale }}
           DATA_LANGUAGE: ${{ inputs.data_language }}
         run: |
-          if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 1.0.0." }
+          # Always with -cf.<n>: a bare 1.51.0 would be upstream's own tag.
+          if ($env:VERSION -notmatch '^\d+\.\d+\.\d+-cf\.\d+$') { throw "Version must look like 1.51.0-cf.1." }
           if ($env:SERVER_HOST -notmatch '^[A-Za-z0-9.-]+$') {
             throw "Server host must be a host name or IP without a scheme (mucuto.com, not https://mucuto.com)."
           }
           if ($env:SERVER_PORT -notmatch '^\d{1,5}$' -or [int]$env:SERVER_PORT -gt 65535) { throw "Bad port." }
           if ($env:LOCALE -notmatch '^[A-Za-z]{2}(-[A-Za-z]{2})?$') { throw "Bad locale." }
           if ($env:DATA_LANGUAGE -notmatch '^[A-Z][a-z]{2}$') { throw "Data language must look like Eng or Vie." }
-          if (gh release view "client-v$env:VERSION" -R "$env:GITHUB_REPOSITORY" 2>$null) {
-            throw "Release client-v$env:VERSION exists already."
+          if (gh release view "v$env:VERSION" -R "$env:GITHUB_REPOSITORY" 2>$null) {
+            throw "Release v$env:VERSION exists already."
           }
           exit 0
 
@@ -297,7 +298,7 @@ jobs:
 
           Windows may warn that the installer is from an unknown publisher: choose **More info**, then **Run anyway**.
           "@
-          gh release create "client-v$env:VERSION" "$env:SETUP" `
+          gh release create "v$env:VERSION" "$env:SETUP" `
             -R "$env:GITHUB_REPOSITORY" `
             --target "$commit" `
             --title "$env:APP_NAME $env:VERSION" `

@@ -733,6 +733,7 @@
             "ru": "Используется для объединения предметов Хаоса.",
             "tl": "Ito ay ginagamit upang pagsamahin ang Chaos item",
             "uk": "Використовується для комбінування предметів Хаосу",
+            "vi": "Dùng để kết hợp vật phẩm Chaos",
             "zh-CN": "玛雅合成时使用",
             "zh-TW": "它用於組合混沌物品"
           }
@@ -977,6 +978,7 @@
             "ru": "{bundleCount} Драгоценный камень благословения комбинированный",
             "tl": "{bundleCount} Hiyas ng Pagpapala ay pinagsama-sama",
             "uk": "{bundleCount} Jewel of Bless комбінований",
+            "vi": "Đã gộp {bundleCount} Jewel of Bless",
             "zh-TW": "{bundleCount} 祝福寶石 組合"
           }
         },
@@ -1030,6 +1032,7 @@
             "ru": "{bundleCount} Драгоценность души комбинированный",
             "tl": "{bundleCount} Hiyas ng Kaluluwa ay pinagsama-sama",
             "uk": "{bundleCount} Перлина душі комбінований",
+            "vi": "Đã gộp {bundleCount} Jewel of Soul",
             "zh-TW": "{bundleCount} 靈魂寶石 組合"
           }
         },
@@ -1761,6 +1764,7 @@
         "pl": "Kryształ: Destruction",
         "pt": "Cristal da destruição"
       },
+      "tags": ["needsHeroStatusQuest"],
       "width": 1,
       "height": 1,
       "level": 100,
@@ -1781,6 +1785,7 @@
         "pl": "Kryształ: Multi-Shot",
         "pt": "Cristal de multidisparo"
       },
+      "tags": ["needsHeroStatusQuest"],
       "width": 1,
       "height": 1,
       "level": 100,
@@ -1801,6 +1806,7 @@
         "pl": "Kryształ: Recovery",
         "pt": "Cristal da recuperação"
       },
+      "tags": ["needsHeroStatusQuest"],
       "width": 1,
       "height": 1,
       "statProfile": "orb",
@@ -3474,6 +3480,7 @@
             "ru": "{bundleCount} Жемчужина жизни комбинированный",
             "tl": "{bundleCount} Hiyas ng Buhay ay pinagsama-sama",
             "uk": "{bundleCount} Перлина життя комбінований",
+            "vi": "Đã gộp {bundleCount} Jewel of Life",
             "zh-TW": "{bundleCount} 生命寶石 組合"
           }
         },
@@ -3527,6 +3534,7 @@
             "ru": "{bundleCount} Драгоценность творения комбинированный",
             "tl": "{bundleCount} Hiyas ng Paglikha ay pinagsama-sama",
             "uk": "{bundleCount} Перлина Творіння комбінований",
+            "vi": "Đã gộp {bundleCount} Jewel of Creation",
             "zh-TW": "{bundleCount} 創造寶石 組合"
           }
         },
@@ -3580,6 +3588,7 @@
             "ru": "{bundleCount} Сокровище Хранителя комбинированный",
             "tl": "{bundleCount} Hiyas ng Tagapangalaga ay pinagsama-sama",
             "uk": "{bundleCount} Jewel of Guardian комбінований",
+            "vi": "Đã gộp {bundleCount} Jewel of Guardian",
             "zh-TW": "{bundleCount} 守護者寶石 組合"
           }
         },
@@ -3633,6 +3642,7 @@
             "ru": "{bundleCount} Драгоценный камень комбинированный",
             "tl": "{bundleCount} Bato ng hiyas ay pinagsama-sama",
             "uk": "{bundleCount} Коштовний камінь комбінований",
+            "vi": "Đã gộp {bundleCount} Jewel stone",
             "zh-TW": "{bundleCount} 寶石石 組合"
           }
         },
@@ -3686,6 +3696,7 @@
             "ru": "{bundleCount} Жемчужина гармонии комбинированный",
             "tl": "{bundleCount} Jewel of Harmony ay pinagsama-sama",
             "uk": "{bundleCount} Перлина гармонії комбінований",
+            "vi": "Đã gộp {bundleCount} Jewel of Harmony",
             "zh-TW": "{bundleCount} 和諧寶石 組合"
           }
         },
@@ -3739,6 +3750,7 @@
             "ru": "{bundleCount} Жемчужина хаоса комбинированный",
             "tl": "{bundleCount} Hiyas ng Chaos ay pinagsama-sama",
             "uk": "{bundleCount} Перлина Хаосу комбінований",
+            "vi": "Đã gộp {bundleCount} Jewel of Chaos",
             "zh-TW": "{bundleCount} 混沌寶石 組合"
           }
         },
@@ -3792,6 +3804,7 @@
             "ru": "{bundleCount} Нижний очищающий камень комбинированный",
             "tl": "{bundleCount} Lower Refining Stone ay pinagsama-sama",
             "uk": "{bundleCount} Нижній очисний камінь комбінований",
+            "vi": "Đã gộp {bundleCount} Lower Refining Stone",
             "zh-TW": "{bundleCount} 下層精煉石 組合"
           }
         },
@@ -3845,6 +3858,7 @@
             "ru": "{bundleCount} Камень высшей очистки комбинированный",
             "tl": "{bundleCount} Higher Refining Stone ay pinagsama-sama",
             "uk": "{bundleCount} Вищий очисний камінь комбінований",
+            "vi": "Đã gộp {bundleCount} Higher Refining Stone",
             "zh-TW": "{bundleCount} 高等精煉石 組合"
           }
         },

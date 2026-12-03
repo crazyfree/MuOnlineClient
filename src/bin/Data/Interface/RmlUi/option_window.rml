@@ -522,6 +522,12 @@
 				<div class="checkbox-tick"></div>
 			</div>
 		</div>
+		<div class="option-row option-checkbox-row" data-event-click="option_toggle_show_player_names">
+			<span class="option-row-label">{{show_player_names_label}}</span>
+			<div class="checkbox-box" data-class-checked="show_player_names">
+				<div class="checkbox-tick"></div>
+			</div>
+		</div>
 	</div>
 
 	<div class="option-tab-panel" data-class-hidden="active_tab != 4">

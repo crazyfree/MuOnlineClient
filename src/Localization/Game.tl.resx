@@ -2455,6 +2455,15 @@
   <data name="Obtained" xml:space="preserve">
     <value>Nakuha</value>
   </data>
+  <data name="%d Zen Obtained" xml:space="preserve">
+    <value>%d Zen Nakuha</value>
+  </data>
+  <data name="%ls Obtained" xml:space="preserve">
+    <value>%ls Nakuha</value>
+  </data>
+  <data name="%ls : %ls Obtained" xml:space="preserve">
+    <value>%ls : %ls Nakuha</value>
+  </data>
   <data name="Slide Help" xml:space="preserve">
     <value>Slide Help</value>
   </data>

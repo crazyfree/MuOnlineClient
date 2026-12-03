@@ -63,6 +63,19 @@ body { pointer-events: none; }
 }
 .marker.portal { decorator: image(mm-portal); }
 
+/* A party member's dot: green, dimmed while it is only where the last party list put them. */
+.party-marker {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform-origin: left top;
+	background-color: #3ce03c;
+	border: 1px #0a2a0a;
+	border-radius: 4px;
+	pointer-events: none;
+}
+.party-marker.last-known { opacity: 0.45; }
+
 /* RenderImage(cha, 325, 230, 12, 12). */
 .hero { position: absolute; left: 325px; top: 230px; width: 12px; height: 12px; decorator: image(mm-hero); }
 

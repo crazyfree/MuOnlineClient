@@ -4,6 +4,7 @@
 #include "Render/Models/ZzzBMD.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzInventory.h"
+#include "World/MapInfra/MapManager.h"
 
 using namespace SEASON3B;
 using namespace mu::ui::window;
@@ -120,4 +121,21 @@ CHARACTER* CPartyManager::GetPartyMemberChar(PARTY_t* pMember)
     }
 
     return FindCharacterByID(pMember->Name);
+}
+
+bool CPartyManager::FindMemberOnMap(PARTY_t& member, PartyMemberMapPosition& position)
+{
+    if (member.Name[0] == L'\0' || wcscmp(member.Name, Hero->ID) == 0)
+        return false;
+
+    if (const CHARACTER* c = GetPartyMemberChar(&member); c != nullptr && c->Object.Kind == KIND_PLAYER)
+    {
+        position = {c->PositionX, c->PositionY, false};
+        return true;
+    }
+
+    if (member.Map != gMapManager.GetServerMap())
+        return false;
+    position = {member.x, member.y, true};
+    return true;
 }

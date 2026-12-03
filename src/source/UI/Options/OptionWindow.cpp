@@ -177,6 +177,7 @@ static const struct { const char* code; const wchar_t* label; } s_Languages[] = 
     { "ru",    L"Русский" },                   // Русский
     { "tl",    L"Tagalog" },
     { "uk",    L"Українська" }, // Українська
+    { "vi",    L"Tiếng Việt" },
     { "zh-CN", L"简体中文" },
     { "zh-TW", L"繁體中文" },                                      // 繁體中文
 };
@@ -451,6 +452,8 @@ void mu::ui::window::COptionWindow::BindRmlModel(Rml::DataModelConstructor& c, O
     c.Bind("whisper_sound_label", &model.whisperSoundLabel);
     c.Bind("slide_help", &model.slideHelp);
     c.Bind("slide_help_label", &model.slideHelpLabel);
+    c.Bind("show_player_names", &model.showPlayerNames);
+    c.Bind("show_player_names_label", &model.showPlayerNamesLabel);
     c.Bind("render_all_effects", &model.renderAllEffects);
     c.Bind("render_all_effects_label", &model.renderAllEffectsLabel);
 
@@ -601,6 +604,9 @@ void mu::ui::window::COptionWindow::BindRmlModel(Rml::DataModelConstructor& c, O
         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlToggleWhisperSound(); });
     c.BindEventCallback("option_toggle_slide_help",
         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlToggleSlideHelp(); });
+    c.BindEventCallback("option_toggle_show_player_names",
+                        [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
+                        { RmlToggleShowPlayerNames(); });
     c.BindEventCallback("option_toggle_render_all_effects",
                         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
                         { RmlToggleRenderAllEffects(); });
@@ -1001,6 +1007,13 @@ void mu::ui::window::COptionWindow::RmlToggleSlideHelp()
     // The server keeps it with the key configuration: saved as it changes, so a crash or a disconnect
     // doesn't lose it.
     SaveOptionsIfInGame();
+}
+
+void mu::ui::window::COptionWindow::RmlToggleShowPlayerNames()
+{
+    GameConfig& config = GameConfig::GetInstance();
+    config.SetShowPlayerNames(!config.GetShowPlayerNames());
+    config.Save();
 }
 
 void mu::ui::window::COptionWindow::RmlToggleRenderAllEffects()
@@ -1982,6 +1995,7 @@ void mu::ui::window::COptionWindow::SyncRmlModel()
     SyncLabel(model.autoAttackLabel, "auto_attack_label", I18N::Game::AutomaticAttack);
     SyncLabel(model.whisperSoundLabel, "whisper_sound_label", I18N::Game::BeepSoundForWhispering);
     SyncLabel(model.slideHelpLabel, "slide_help_label", I18N::Game::SlideHelp);
+    SyncLabel(model.showPlayerNamesLabel, "show_player_names_label", I18N::Game::ShowPlayerNamesF7);
     SyncLabel(model.renderAllEffectsLabel, "render_all_effects_label", I18N::Game::RenderFullEffects);
     SyncLabel(model.windowModeRowLabel, "window_mode_row_label", I18N::Game::DisplayMode);
     SyncLabel(model.windowModeTooltip, "window_mode_tooltip", I18N::Game::DisplayModeTooltip);
@@ -2031,6 +2045,13 @@ void mu::ui::window::COptionWindow::SyncRmlModel()
     if (model.autoAttack != m_bAutoAttack) { model.autoAttack = m_bAutoAttack; m_RmlView.MarkDirty("auto_attack"); }
     if (model.whisperSound != m_bWhisperSound) { model.whisperSound = m_bWhisperSound; m_RmlView.MarkDirty("whisper_sound"); }
     if (model.slideHelp != m_bSlideHelp) { model.slideHelp = m_bSlideHelp; m_RmlView.MarkDirty("slide_help"); }
+    // Read live: F7 toggles it too.
+    const bool showPlayerNames = GameConfig::GetInstance().GetShowPlayerNames();
+    if (model.showPlayerNames != showPlayerNames)
+    {
+        model.showPlayerNames = showPlayerNames;
+        m_RmlView.MarkDirty("show_player_names");
+    }
     if (model.renderAllEffects != m_bRenderAllEffects)
     {
         model.renderAllEffects = m_bRenderAllEffects;

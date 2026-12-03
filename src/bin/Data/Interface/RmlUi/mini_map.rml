@@ -31,6 +31,10 @@
 			<div class="marker" data-for="marker : markers" data-class-portal="marker.portal"
 			     data-style-width="marker.size + 'px'" data-style-height="marker.size + 'px'"
 			     data-style-transform="marker.transform"></div>
+			<!-- The party members on this map: in sight where they are, else where the last party list put them. -->
+			<div class="party-marker" data-for="member : party_markers" data-class-last-known="member.last_known"
+			     data-style-width="member.size + 'px'" data-style-height="member.size + 'px'"
+			     data-style-transform="member.transform"></div>
 			<div class="screen">
 				<div class="hero"></div>
 				<!-- The top and bottom edge tiling: 25 fixed 35-unit tiles each, which the theme

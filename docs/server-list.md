@@ -204,10 +204,10 @@ emoji count as two characters, as the client stores them on Windows.
 ### Texts in several languages
 
 Each text in `names`, each VIP type's `name` and each load text holds one text per language
-code: `en`, `de`, `es`, `id`, `ja`, `pl`, `pt`, `ru`, `tl`, `uk`, `zh-CN` and
-`zh-TW`. The game uses the text of its language; a language that is missing
+code: `en`, `de`, `es`, `id`, `ja`, `pl`, `pt`, `ru`, `tl`, `uk`, `vi`, `zh-CN`
+and `zh-TW`. The game uses the text of its language; a language that is missing
 uses `en`, and a text without `en` uses the built-in English one. The bundled
-file carries the translations of all twelve languages.
+file carries the translations of all thirteen languages.
 
 ### Templates
 

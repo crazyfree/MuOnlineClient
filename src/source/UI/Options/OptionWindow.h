@@ -166,6 +166,8 @@ namespace mu::ui::window
         void RmlToggleAutoAttack();
         void RmlToggleWhisperSound();
         void RmlToggleSlideHelp();
+        // [UI] ShowPlayerNames, read live from GameConfig as F7 changes it too.
+        void RmlToggleShowPlayerNames();
         void RmlToggleRenderAllEffects();
         void RmlSoundVolumeChanged(int value);
         void RmlMusicVolumeChanged(int value);
@@ -298,6 +300,8 @@ namespace mu::ui::window
             Rml::String whisperSoundLabel;
             bool slideHelp = true;
             Rml::String slideHelpLabel;
+            bool showPlayerNames = false;
+            Rml::String showPlayerNamesLabel;
             bool renderAllEffects = true;
             Rml::String renderAllEffectsLabel;
 

@@ -313,7 +313,8 @@
       "name": "secondTierWing",
       "type": "wing",
       "displayName": {
-        "en": "Second tier wing options"
+        "en": "Second tier wing options",
+        "vi": "Tùy chọn cánh cấp 2"
       },
       "openMu": {"id": "00000083-0065-0000-0000-000000000000", "name": "2nd Wing Options"},
       "server": {"addsRandomly": true, "addChance": 0.1, "maximumOptionsPerItem": 1},
@@ -329,7 +330,8 @@
       "name": "capeOfFighterWing",
       "type": "wing",
       "displayName": {
-        "en": "Cape of Fighter wing options"
+        "en": "Cape of Fighter wing options",
+        "vi": "Tùy chọn của Cape of Fighter"
       },
       "openMu": {"id": "00000083-0065-0000-0000-000000000000", "name": "2nd Wing Options"},
       "server": {"addsRandomly": true, "addChance": 0.1, "maximumOptionsPerItem": 1},
@@ -343,7 +345,8 @@
       "name": "capeOfLord",
       "type": "wing",
       "displayName": {
-        "en": "Cape of Lord wing options"
+        "en": "Cape of Lord wing options",
+        "vi": "Tùy chọn của Cape of Lord"
       },
       "openMu": {"id": "00000083-0066-0000-0000-000000000000", "name": "Cape of Lord Options"},
       "server": {"addsRandomly": true, "addChance": 0.1, "maximumOptionsPerItem": 1},
@@ -358,7 +361,8 @@
       "name": "thirdTierWing",
       "type": "wing",
       "displayName": {
-        "en": "Third tier wing options"
+        "en": "Third tier wing options",
+        "vi": "Tùy chọn cánh cấp 3"
       },
       "openMu": {"id": "00000083-0067-0000-0000-000000000000", "name": "3rd Wing Options"},
       "server": {"addsRandomly": true, "addChance": 0.1, "maximumOptionsPerItem": 1},

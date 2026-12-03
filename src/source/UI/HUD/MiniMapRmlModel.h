@@ -23,6 +23,14 @@ struct MiniMapMarkerEntry
     Rml::String transform; // CSS matrix() placing the icon element
 };
 
+// A party member's dot (CMiniMap::SyncPartyMarkers()).
+struct MiniMapPartyMarkerEntry
+{
+    bool lastKnown = false; // out of sight: where the last party list put them
+    float size = 9.f;       // the dot's side, physical px
+    Rml::String transform;  // CSS matrix() placing the dot
+};
+
 struct MiniMapRmlModel
 {
     float textPx = 0.f; // native text size in physical px (RmlNativeTextSize.h)
@@ -32,6 +40,7 @@ struct MiniMapRmlModel
     Rml::String mapSource;    // the world's mini_map texture, relative to the document
     Rml::String mapTransform; // CSS matrix() placing the 800x800 map element
     std::vector<MiniMapMarkerEntry> markers;
+    std::vector<MiniMapPartyMarkerEntry> partyMarkers;
     std::vector<Rml::String> sideLines; // CSS matrix() of each left/right border tile
     Rml::String closeHint;
 
