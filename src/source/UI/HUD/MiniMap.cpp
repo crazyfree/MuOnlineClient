@@ -15,6 +15,8 @@
 #include "UI/Inventory/MyInventory.h"
 #include "GameLogic/Items/CSItemOption.h"
 #include "World/MapInfra/MapManager.h"
+#include "GameLogic/Social/PartyManager.h"
+#include "Engine/Object/ZzzInventory.h"
 
 #include "Core/Utilities/StringUtils.h"
 #include "Render/RmlUi/RmlUiRuntime.h"
@@ -41,6 +43,8 @@ constexpr int kMapAreaHeight = 430;
 // Marker sizes, physical px (the original never scaled them).
 constexpr float kNpcSize = 15.f;
 constexpr float kPortalSize = 30.f;
+// A party member's dot, physical px.
+constexpr float kPartyMemberSize = 9.f;
 // The side border tiles: 35 x 6 reference units, 20 down each side, turned a quarter.
 constexpr float kTileWidth = 35.f;
 constexpr float kTileHeight = 6.f;
@@ -135,6 +139,10 @@ float mu::ui::window::CMiniMap::GetLayerDepth()
 void mu::ui::window::CMiniMap::OpenningProcess()
 {
     m_PendingClose = false;
+    // The party list carries where each member stands; ask for it once, as the party window does when it opens, so
+    // the members out of sight are placed where they are now. Those in sight follow live (SyncPartyMarkers()).
+    if (PartyNumber > 0)
+        SocketClient->ToGameServer()->SendPartyListRequest();
 }
 
 void mu::ui::window::CMiniMap::Release()
@@ -290,6 +298,13 @@ void mu::ui::window::CMiniMap::BindRmlModel(Rml::DataModelConstructor& c, MiniMa
     c.RegisterArray<std::vector<MiniMapMarkerEntry>>();
     c.Bind("markers", &model.markers);
 
+    auto partyMarker = c.RegisterStruct<MiniMapPartyMarkerEntry>();
+    partyMarker.RegisterMember("last_known", &MiniMapPartyMarkerEntry::lastKnown);
+    partyMarker.RegisterMember("size", &MiniMapPartyMarkerEntry::size);
+    partyMarker.RegisterMember("transform", &MiniMapPartyMarkerEntry::transform);
+    c.RegisterArray<std::vector<MiniMapPartyMarkerEntry>>();
+    c.Bind("party_markers", &model.partyMarkers);
+
     c.RegisterArray<std::vector<Rml::String>>();
     c.Bind("side_lines", &model.sideLines);
     c.RegisterArray<std::vector<float>>();
@@ -440,48 +455,96 @@ void mu::ui::window::CMiniMap::SyncMap()
         model.markers = std::move(markers);
         m_RmlView.MarkDirty("markers");
     }
+
+    SyncPartyMarkers(screen, heroX, heroY);
+}
+
+void mu::ui::window::CMiniMap::SyncPartyMarkers(const UI::MiniMap::Screen& screen, float heroX, float heroY)
+{
+    const float length = UI::MiniMap::MapLength;
+    std::vector<MiniMapPartyMarkerEntry> markers;
+    m_PartyHits.clear();
+    for (int i = 0; i < PartyNumber; ++i)
+    {
+        PartyMemberMapPosition position;
+        if (!g_pPartyManager->FindMemberOnMap(Party[i], position))
+            continue;
+
+        // As the NPC markers: the map's x runs along the tile's y.
+        const float pointY = (static_cast<float>(position.x) / 256.f) * length;
+        const float pointX = (static_cast<float>(position.y) / 256.f) * length;
+        const UI::MiniMap::Marker marker = UI::MiniMap::MarkerQuad(
+            screen, heroX, heroY, pointX, pointY, kPartyMemberSize, 0.f, length, UI::MiniMap::MapRotation, false);
+        markers.push_back({position.lastKnown, kPartyMemberSize,
+                           MatrixText(UI::MiniMap::ElementToQuad(marker.quad, kPartyMemberSize, kPartyMemberSize))});
+        m_PartyHits.push_back({marker.hitBox, Party[i].Name});
+    }
+
+    MiniMapRmlModel& model = m_RmlView.GetModel();
+    const bool same = model.partyMarkers.size() == markers.size() &&
+                      std::equal(markers.begin(), markers.end(), model.partyMarkers.begin(),
+                                 [](const MiniMapPartyMarkerEntry& a, const MiniMapPartyMarkerEntry& b)
+                                 { return a.lastKnown == b.lastKnown && a.transform == b.transform; });
+    if (same)
+        return;
+    model.partyMarkers = std::move(markers);
+    m_RmlView.MarkDirty("party_markers");
+}
+
+const float* mu::ui::window::CMiniMap::FindHoveredMarker(float pointerX, float pointerY, std::wstring& name) const
+{
+    const auto holdsPointer = [pointerX, pointerY](const float* box)
+    { return pointerX > box[0] && pointerX < (box[0] + box[2]) && pointerY > box[1] && pointerY < (box[1] + box[3]); };
+
+    for (int i = 0; i < MAX_MINI_MAP_DATA; i++)
+    {
+        if (m_Mini_Map_Data[i].Kind <= 0)
+            break;
+        if (holdsPointer(m_Btn_Loc[i]))
+        {
+            name = m_Mini_Map_Data[i].Name;
+            return m_Btn_Loc[i];
+        }
+    }
+    for (const PartyMarkerHit& hit : m_PartyHits)
+    {
+        if (holdsPointer(hit.box.data()))
+        {
+            name = hit.name;
+            return hit.box.data();
+        }
+    }
+    return nullptr;
 }
 
 void mu::ui::window::CMiniMap::SyncHint()
 {
     // Check_Btn(): the first marker whose stored box holds the pointer shows its name above that
     // box, white on RGBA(0, 0, 0, 180), in a box 6 units wider than the text, starting where the
-    // text would be centred on the box (so the text sits 3 units right of centre).
-    bool found = false;
-    std::wstring name;
-    float left = 0.f, top = 0.f, width = 0.f, height = 0.f;
+    // text would be centred on the box (so the text sits 3 units right of centre). A party
+    // member's dot shows its name the same way.
     const UI::Scaling::Transform transform = OverlayTransform();
     // The names are measured in that stretch too.
     const UI::Scaling::ScopedScreenStretch screen(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
     const float pointerX = UI::Scaling::LogicalX(transform, g_fWindowMouseX);
     const float pointerY = UI::Scaling::LogicalY(transform, g_fWindowMouseY);
-    for (int i = 0; i < MAX_MINI_MAP_DATA && !found; i++)
-    {
-        if (m_Mini_Map_Data[i].Kind <= 0)
-            break;
-        const float* box = m_Btn_Loc[i];
-        if (pointerX > box[0] && pointerX < (box[0] + box[2]) && pointerY > box[1] && pointerY < (box[1] + box[3]))
-        {
-            found = true;
-            name = m_Mini_Map_Data[i].Name;
-            g_pRenderText->SetFont(g_hFont);
-            const SIZE size = g_pRenderText->MeasureText(name.c_str(), static_cast<int>(name.size()));
-            // The original's int / float mix: the text half-width in whole units.
-            const int x = static_cast<int>(box[0] + ((box[2] / 2) - static_cast<float>(size.cx / 2)));
-            const int y = static_cast<int>(box[1] - static_cast<float>(size.cy + 2));
-            left = UI::Scaling::PositionX(transform, static_cast<float>(x));
-            top = UI::Scaling::PositionY(transform, static_cast<float>(y));
-            width = UI::Scaling::SizeX(transform, static_cast<float>(size.cx + 6));
-            height = UI::Scaling::SizeY(transform, static_cast<float>(size.cy));
-        }
-    }
 
-    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintVisible, "hint_visible", found);
-    if (!found)
+    std::wstring name;
+    const float* box = FindHoveredMarker(pointerX, pointerY, name);
+    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintVisible, "hint_visible", box != nullptr);
+    if (box == nullptr)
         return;
+
+    g_pRenderText->SetFont(g_hFont);
+    const SIZE size = g_pRenderText->MeasureText(name.c_str(), static_cast<int>(name.size()));
+    // The original's int / float mix: the text half-width in whole units.
+    const int x = static_cast<int>(box[0] + ((box[2] / 2) - static_cast<float>(size.cx / 2)));
+    const int y = static_cast<int>(box[1] - static_cast<float>(size.cy + 2));
     Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintText, "hint_text", StringUtils::WideToNarrow(name.c_str()));
-    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintLeft, "hint_left", left);
-    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintTop, "hint_top", top);
-    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintWidth, "hint_width", width);
-    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintHeight, "hint_height", height);
+    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintLeft, "hint_left", UI::Scaling::PositionX(transform, static_cast<float>(x)));
+    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintTop, "hint_top", UI::Scaling::PositionY(transform, static_cast<float>(y)));
+    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintWidth, "hint_width",
+         UI::Scaling::SizeX(transform, static_cast<float>(size.cx + 6)));
+    Sync(m_RmlView.Binder(), &MiniMapRmlModel::hintHeight, "hint_height",
+         UI::Scaling::SizeY(transform, static_cast<float>(size.cy)));
 }

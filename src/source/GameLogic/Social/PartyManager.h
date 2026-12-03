@@ -9,6 +9,15 @@
 
 namespace SEASON3B
 {
+// Where a party member stands on the hero's map, in tiles.
+struct PartyMemberMapPosition
+{
+    int x = 0;
+    int y = 0;
+    // True when the member is out of sight: the position the last party list sent, not where they are now.
+    bool lastKnown = false;
+};
+
 class CPartyManager
 {
 protected:
@@ -32,6 +41,9 @@ public:
     bool IsPartyMember(int index);
     bool IsPartyMemberChar(CHARACTER* c);
     CHARACTER* GetPartyMemberChar(PARTY_t* pMember);
+    // A member other than the hero on the hero's map: where they stand when in sight, else where the last party
+    // list put them. False for the hero and for a member on another map.
+    bool FindMemberOnMap(PARTY_t& member, PartyMemberMapPosition& position);
 
 public:
     static CPartyManager* GetInstance();

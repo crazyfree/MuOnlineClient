@@ -9,7 +9,9 @@
 #include "UI/HUD/MiniMapRmlModel.h"
 #include "UI/RmlBridge/RmlThemedView.h"
 
+#include <array>
 #include <string>
+#include <vector>
 
 namespace Rml
 {
@@ -52,12 +54,24 @@ private:
     void SyncRmlModel();
     void SyncScreen();
     void SyncMap();
+    void SyncPartyMarkers(const UI::MiniMap::Screen& screen, float heroX, float heroY);
     void SyncHint();
+    // The hint box (reference units) of the marker under the pointer, NPCs and gates before party members, and its
+    // name; nullptr when there is none.
+    const float* FindHoveredMarker(float pointerX, float pointerY, std::wstring& name) const;
     void SyncClips();
 
     CManager* m_pNewUIMng;
     MINI_MAP m_Mini_Map_Data[MAX_MINI_MAP_DATA];
     float m_Btn_Loc[MAX_MINI_MAP_DATA][4];
+
+    // A party member's dot as SyncPartyMarkers() drew it last: the name hint's box (reference units) and the name.
+    struct PartyMarkerHit
+    {
+        std::array<float, 4> box{};
+        std::wstring name;
+    };
+    std::vector<PartyMarkerHit> m_PartyHits;
 
     // The world folder (e.g. L"World1") whose mini_map texture the document shows.
     std::wstring m_WorldName;
