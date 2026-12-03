@@ -82,6 +82,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
+          # The whole history and the tags: the notes list every commit since the previous release.
+          fetch-depth: 0
 
       - name: Checkout this workflow's release files
         uses: actions/checkout@v7
@@ -276,31 +278,52 @@ jobs:
           Write-Host ("Installer: {0:N0} MB" -f ((Get-Item $setup).Length / 1MB))
           "SETUP=$setup" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
+      - name: List the changes since the previous release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          # The newest published release is the previous one: this one isn't published yet.
+          $previous = gh release list -R "$env:GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 1 `
+            --json tagName --jq '.[0].tagName'
+          if ($LASTEXITCODE -ne 0 -or -not $previous) { throw "No previous release to list the changes from." }
+          # The upstream tag this release is built on (1.52.0-cf.1 -> v1.52.0): its commits are one line, not listed.
+          $upstream = "v" + ($env:VERSION -replace '-cf\.\d+$', '')
+          git fetch --quiet --no-tags https://github.com/sven-n/MuMain.git "refs/tags/${upstream}:refs/tags/${upstream}"
+          if ($LASTEXITCODE -ne 0) { Write-Host "::warning::Upstream tag $upstream not found; its commits are listed one by one."; $upstream = "" }
+          $changes = Join-Path $env:RUNNER_TEMP "changes.md"
+          python _release/.github/player-release/release_changes.py --previous $previous --upstream $upstream `
+            --commit-url "https://github.com/$env:GITHUB_REPOSITORY/commit" --out $changes
+          if ($LASTEXITCODE -ne 0) { throw "Listing the changes failed." }
+          Get-Content -Raw -Encoding utf8 $changes
+          "CHANGES=$changes" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - name: Publish the release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
           REF: ${{ inputs.ref }}
-          SERVER_HOST: ${{ inputs.server_host }}
-          SERVER_PORT: ${{ inputs.server_port }}
         run: |
           $commit = git rev-parse HEAD
+          # No server address in the notes: the installer carries it, a public page doesn't need it.
           $notes = @"
           ## $env:APP_NAME $env:VERSION (Windows)
 
           Download **$env:APP_NAME-Setup-$env:VERSION.exe** below and run it. It installs the game, its data and fonts, and adds a Start menu shortcut.
 
-          - Server: ``$env:SERVER_HOST`` port $env:SERVER_PORT
           - Built from ``$env:REF`` ($commit)
 
           **Sound and music** are not included. To hear them, copy the ``Data\Sound`` and ``Data\Music`` folders from your own MU Online client into the ``Data`` folder of the install (by default ``C:\Program Files\$env:APP_NAME\Data``).
 
           Windows may warn that the installer is from an unknown publisher: choose **More info**, then **Run anyway**.
           "@
+          $notesFile = Join-Path $env:RUNNER_TEMP "notes.md"
+          ($notes + "`n`n" + (Get-Content -Raw -Encoding utf8 $env:CHANGES)) | Set-Content -Path $notesFile -Encoding utf8NoBOM
           gh release create "v$env:VERSION" "$env:SETUP" `
             -R "$env:GITHUB_REPOSITORY" `
             --target "$commit" `
             --title "$env:APP_NAME $env:VERSION" `
-            --notes "$notes"
+            --notes-file $notesFile
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed." }
