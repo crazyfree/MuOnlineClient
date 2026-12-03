@@ -1,0 +1,68 @@
+# Fork Releases (MuCuto)
+
+This fork (`crazyfree/MuOnlineClient`) builds the MuCuto client on top of tagged upstream releases of
+[sven-n/MuMain](https://github.com/sven-n/MuMain), like the OpenMU server fork.
+
+## Versions
+
+`v<upstream version>-cf.<n>`, for example `v1.51.0-cf.1`:
+
+- `<upstream version>` is the upstream tag the release is built on.
+- `cf.<n>` counts this fork's releases on that base, from 1. It goes back to 1 when the base moves to a newer
+  upstream tag.
+
+Player Release refuses a version without `-cf.<n>`, so a fork release never takes the name of an upstream tag.
+
+The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built from `feat/vietnamese-locale`.
+
+## Branches
+
+- `cf/v<upstream version>`: the upstream tag plus every fork change, one commit each. Releases are built from it, and
+  it becomes `main` once it is green.
+- Fork changes go in through pull requests into `main`, so CI checks them (`ci.yml` runs on `main` only).
+- Fixes meant for upstream branch from `upstream/main` and are proposed there on their own.
+
+## Moving to a newer upstream tag
+
+1. `git fetch upstream --tags`
+2. Merge the tag into `main` in a pull request (`git merge v1.52.0`), resolving conflicts once, there.
+3. When CI is green, release `v1.52.0-cf.1`.
+
+## Releasing
+
+1. CI green on the commit to release.
+2. Actions > Player Release > Run workflow: ref `main` (or the release branch), version `<upstream>-cf.<n>`, and the
+   server, locale and data language of the last release.
+3. Add the list of changes since the previous release to the release notes and below: every change, grouped as
+   Features, Fixes and Other, each with its commit; an upstream move as one line with its commit count.
+
+## Release log
+
+### v1.51.0-cf.1
+
+Previous release: `client-v1.0.3` (`64802fbb4`, on upstream at `f1ea9866e`). Base: upstream `v1.51.0` (`87d5465d3`).
+
+**Upstream**
+- Upstream from `f1ea9866e` to `v1.51.0`: 123 commits, 48 pull requests. Among them: rendering and post-processing
+  fixes and extension points, camera zoom options (longer zoom-out, Ctrl + wheel), gamble shop fixes, `/dance`,
+  keypad Enter, buff and inventory fixes.
+
+**Features**
+- Show the names of the players in sight: Options > Gameplay > Show Player Names (F7), and F7 in game (`62f46f446`).
+- Party members on the map (Tab): a green dot each, live in sight, dimmed at the last known position out of sight
+  (`ae2fd2708`).
+
+**Fixes**
+- The party members' HP bars show over their heads again (`50fb17159`).
+
+**Other**
+- Formatting of the party changes (`16729cac8`).
+- Player Release: versions `<upstream>-cf.<n>`, tagged `v<version>`, built from `main` by default.
+- OpenMU server image: Vietnamese server messages (`7f858b925`), new characters start with 100,000 Zen
+  (`197877e88`). Server only; not in the client.
+
+**Carried over from client-v1.0.3, rebuilt on v1.51.0**
+- Vietnamese UI language, data language and texts (`d67df85b0`, `ef171a677`, `c5518eeaa`, `b508d78e1`, `88f805f97`,
+  `841d8aedf`, `8e5df634f`, `204bc6242`, `ea653484a`).
+- Player Release workflow, with this server's list and the Vie data language (`095e4305a`, `afe1d67ac`, `df4999803`);
+  OpenMU server image build (`157924a66`).
