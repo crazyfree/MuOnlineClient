@@ -397,10 +397,10 @@ namespace MUHelper
         return iClosestMonsterId;
     }
 
-    int CMuHelper::GetFarthestAttackingTarget()
+    int CMuHelper::GetNearestAttackingTarget()
     {
-        int iFarthestMonsterId = -1;
-        int iMaxDistance = -1;
+        int iClosestMonsterId = -1;
+        int iMinDistance = -1;
 
         std::set<int> setTargets;
         {
@@ -420,14 +420,14 @@ namespace MUHelper
             }
 
             int iDistance = ComputeDistanceFromTarget(pTarget);
-            if (iDistance > iMaxDistance)
+            if (iMinDistance == -1 || iDistance < iMinDistance)
             {
-                iMaxDistance = iDistance;
-                iFarthestMonsterId = iMonsterId;
+                iMinDistance = iDistance;
+                iClosestMonsterId = iMonsterId;
             }
         }
 
-        return iFarthestMonsterId;
+        return iClosestMonsterId;
     }
 
     void CMuHelper::CleanupTargets()
@@ -837,10 +837,11 @@ namespace MUHelper
             else
                 m_iCurrentTarget = -1; // Still tracked, but no longer chased out of hunting range.
         }
-        if (m_config.bLongRangeCounterAttack)
-            m_iCurrentTarget = GetFarthestAttackingTarget();
-        if (m_iCurrentTarget == -1)
-            m_iCurrentTarget = GetNearestTarget();
+        // A monster in hunting range comes first; the counterattack only reaches out when there is none, and then
+        // to the nearest attacker. Going for the farthest one left a surrounded hero walking instead of fighting.
+        m_iCurrentTarget = GetNearestTarget();
+        if (m_iCurrentTarget == -1 && m_config.bLongRangeCounterAttack)
+            m_iCurrentTarget = GetNearestAttackingTarget();
         return m_iCurrentTarget != -1;
     }
 
