@@ -71,7 +71,6 @@ private:
     int RepairEquipments();
     int Regroup();
     ActionSkillType SelectAttackSkill();
-    int SimulateAttack(ActionSkillType iSkill);
     int SimulateSkill(ActionSkillType iSkill, bool bTargetRequired, int iTarget);
     int SimulateSupportSkill(ActionSkillType iSkill, bool bTargetRequired, int iTarget);
     int SimulateBasicAttack(int iTarget);
@@ -109,7 +108,7 @@ private:
     int m_iCurrentBuffIndex;
     int m_iCurrentBuffPartyIndex;
     int m_iCurrentHealPartyIndex;
-    int m_iComboState;
+    GameLogic::Automation::ComboSequence m_combo;
     ActionSkillType m_iCurrentSkill;
     int m_iHuntingDistance;
     int m_iObtainingDistance;

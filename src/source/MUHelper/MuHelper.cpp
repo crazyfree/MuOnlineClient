@@ -117,7 +117,7 @@ namespace MUHelper
 
         m_attackSkills.Reset();
         m_iTotalCost = 0;
-        m_iComboState = 0;
+        m_combo.Reset();
         m_iCurrentBuffIndex = 0;
         m_iCurrentBuffPartyIndex = 0;
         m_iCurrentHealPartyIndex = 0;
@@ -597,7 +597,7 @@ namespace MUHelper
         case AT_SKILL_SWELL_LIFE:
         case AT_SKILL_SWELL_LIFE_STR:
         case AT_SKILL_SWELL_LIFE_PROFICIENCY:
-            if (m_iComboState == 2)
+            if (m_combo.Step() == 2)
             {
                 return 1;
             }
@@ -850,7 +850,7 @@ namespace MUHelper
         if (!SelectAttackTarget())
         {
             if (m_setTargets.empty())
-                m_iComboState = 0;
+                m_combo.Reset();
             return 0;
         }
 
@@ -902,17 +902,9 @@ namespace MUHelper
             }
         }
 
-        if (SimulateAttack((ActionSkillType)m_config.aiSkill[m_iComboState]))
-        {
-            m_iComboState = (m_iComboState + 1) % 3;
-        }
+        m_combo.Complete(CastSkill((ActionSkillType)m_config.aiSkill[m_combo.Step()], true, m_iCurrentTarget));
 
         return 1;
-    }
-
-    int CMuHelper::SimulateAttack(ActionSkillType iSkill)
-    {
-        return SimulateSkill(iSkill, true, m_iCurrentTarget);
     }
 
     int CMuHelper::SimulateSkill(ActionSkillType iSkill, bool bTargetRequired, int iTarget)
@@ -982,7 +974,7 @@ namespace MUHelper
             return 1;
 
         m_iSecondsAway = 0;
-        m_iComboState = 0;
+        m_combo.Reset();
         m_iCurrentTarget = -1;
 
         return 1;
