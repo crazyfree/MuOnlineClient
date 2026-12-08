@@ -587,6 +587,7 @@ namespace MUHelper
         {
         case AT_SKILL_ATTACK:
         case AT_SKILL_ATTACK_STR:
+        case AT_SKILL_ATTACK_MASTERY:
             return CastIfMissing(g_isCharacterBuff(obj, eBuff_Attack), true, true);
 
         case AT_SKILL_DEFENSE:

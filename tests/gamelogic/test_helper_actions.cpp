@@ -268,6 +268,17 @@ TEST_CASE("The helper casts Berserker Proficiency as a buff [helper_actions]")
     CHECK(submittedCasts[0].first == AT_SKILL_BerserkerProficiency);
 }
 
+TEST_CASE("The helper casts Attack Increase Mastery as a buff [helper_actions]")
+{
+    HelperActionFixture fixture;
+    auto config = MUHelper::g_MuHelper.GetConfig();
+    config.aiBuff = {AT_SKILL_ATTACK_MASTERY, 0, 0};
+    MUHelper::g_MuHelper.Load(config);
+    fixture.Tick();
+    REQUIRE_FALSE(submittedCasts.empty());
+    CHECK(submittedCasts[0].first == AT_SKILL_ATTACK_MASTERY);
+}
+
 TEST_CASE("Starting the helper finds monsters that were already in view [helper_actions]")
 {
     HelperActionFixture fixture;
