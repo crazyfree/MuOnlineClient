@@ -52,6 +52,11 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME friend_request_tests
+    SOURCES test_friend_request.cpp
+)
+
+mu_add_test(
     NAME rml_image_crop_tests
     SOURCES test_rml_image_crop.cpp
     LINK_LIBS RmlUi::Core
