@@ -65,6 +65,11 @@ public:
     // Connection
     std::wstring GetServerIP() const { return m_serverIP; }
     int GetServerPort() const { return m_serverPort; }
+    // The port of the chat server the friend window's chat rooms connect to.
+    int GetChatServerPort() const
+    {
+        return m_chatServerPort;
+    }
     // The WebSocket relay every connection goes through, or empty for plain TCP.
     std::wstring GetRelay() const
     {
@@ -279,6 +284,7 @@ private:
 
     std::wstring m_serverIP;
     int m_serverPort;
+    int m_chatServerPort;
     std::wstring m_relay;
 
     std::wstring m_uiLocale;
