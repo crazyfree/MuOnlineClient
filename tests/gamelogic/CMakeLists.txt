@@ -256,3 +256,8 @@ mu_add_test(
     SOURCES
         test_teleport_state.cpp
 )
+
+mu_add_test(
+    NAME friend_request_tests
+    SOURCES test_friend_request.cpp
+)

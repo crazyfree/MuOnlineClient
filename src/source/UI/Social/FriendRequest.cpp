@@ -3,23 +3,13 @@
 #include "UI/Social/FriendRequest.h"
 
 #include "Engine/Object/ZzzCharacter.h"
+#include "GameLogic/Social/FriendRequest.h"
 #include "I18N/All.h"
-#include "Network/Server/WSclient.h"
 #include "UI/Social/SocialUpdates.h"
-
-#include <string>
 
 void UI::Social::RequestFriend(std::wstring_view name)
 {
-    if (name.empty())
-        return;
-
-    if (Hero != nullptr && IsOwnName(name, Hero->ID))
-    {
+    const std::wstring_view heroName = Hero != nullptr ? std::wstring_view(Hero->ID) : std::wstring_view();
+    if (GameLogic::Social::RequestFriend(name, heroName) == GameLogic::Social::FriendRequestResult::OwnName)
         ShowNotice(I18N::Game::YouCannotRegisterYourOwnID);
-        return;
-    }
-
-    const std::wstring friendName(name);
-    SocketClient->ToGameServer()->SendFriendAddRequest(MU_C16(friendName.c_str()));
 }
