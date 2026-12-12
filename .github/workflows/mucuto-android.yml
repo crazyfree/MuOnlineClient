@@ -1,0 +1,329 @@
+# Builds the signed Android APK of MU Cuto from the private code repository crazyfree/muonline-mono and publishes it
+# here as a public release. The code stays private; only the APK, its checksum and the release notes are public.
+# The build runs in this public repository, so its Actions minutes are free.
+#
+# Secrets of this repository (the build fails without them):
+#   CODE_REPO_TOKEN                                  fine-grained token, Contents read-only on crazyfree/muonline-mono
+#   MU_CONNECT_SERVER_HOST, MU_CONNECT_SERVER_PORT    connect server of the 2.04d client
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD    signing key (keep the same key forever,
+#                                                     or installed apps can't be updated)
+# Optional repository variables: ANDROID_APP_ID, ANDROID_APP_NAME, ANDROID_KEY_ALIAS, MU_CLIENT_VERSION,
+# MU_CLIENT_SERIAL.
+#
+# It only runs by hand (Actions > MU Cuto Android > Run workflow, or
+#   gh workflow run mucuto-android.yml -R crazyfree/MuOnlineClient -f ref=v1.0.3 -f release=true),
+# never on pushes or pull requests, so nobody else can start it and see the secrets.
+#   ref       tag, branch or commit of crazyfree/muonline-mono to build
+#   release   false: a test build, named test-<commit>, attached to the run (Artifacts, kept 30 days).
+#             true: ref must be a release tag v<major>.<minor>.<patch>; publishes the release android-v<version>
+#             here, with notes that list every change since the previous release tag
+#             (.github/scripts/release-notes.sh of the code repository). Android releases are not marked Latest,
+#             so the Latest release stays the Windows client.
+# The server address is never printed, and never in the release notes.
+name: MU Cuto Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag, branch or commit of crazyfree/muonline-mono to build (a release needs a tag like v1.0.3)
+        default: main
+        required: true
+      release:
+        description: Publish a public release (ref must be a tag v<major>.<minor>.<patch>)
+        type: boolean
+        default: false
+
+# A release is never cancelled; a second build of the same ref waits for the first.
+concurrency:
+  group: mucuto-android-${{ inputs.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CODE_REPO: crazyfree/muonline-mono
+
+jobs:
+  apk:
+    outputs:
+      version: ${{ steps.version.outputs.name }}
+      version-code: ${{ steps.version.outputs.code }}
+      commit: ${{ steps.version.outputs.commit }}
+      artifact: mucuto-${{ steps.version.outputs.name }}
+      apk-sha256: ${{ steps.check.outputs.sha256 }}
+      certificate-sha256: ${{ steps.check.outputs.certificate }}
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+      NUGET_XMLDOC_MODE: skip
+      MSBUILDDISABLENODEREUSE: 1
+      NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+      PROJECT: MuAndroid/MuAndroid.csproj
+      RID: android-arm64
+      OUTPUT: artifacts/apk
+      APP_ID: ${{ vars.ANDROID_APP_ID || 'com.mucuto.client' }}
+      APP_NAME: ${{ vars.ANDROID_APP_NAME || 'MU Cuto' }}
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+
+      - name: Set the version
+        id: version
+        env:
+          REF: ${{ inputs.ref }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          # The version code must grow with every build, or Android refuses to install the update. The releases
+          # built in crazyfree/muonline-mono went up to 27, and this repository counts its runs from 1.
+          code=$((100 + GITHUB_RUN_NUMBER))
+          echo "VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$RELEASE" != "true" ]; then
+            name="test-${commit::7}"
+          else
+            # The release tag names the version: v1.2.3 is 1.2.3.
+            if ! [[ "$REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || [ "$(git rev-parse "refs/tags/$REF^{commit}" 2>/dev/null)" != "$commit" ]; then
+              echo "::error::A release needs a tag like v1.2.3 of $CODE_REPO, not '$REF'."
+              exit 1
+            fi
+            name=${REF#v}
+          fi
+          echo "VERSION_NAME=$name" >> "$GITHUB_ENV"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Building $CODE_REPO $REF (${commit::9}) as $name, version code $code" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up the Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 11076708
+          # One line: on some runners, sdkmanager gets a multi-line list as a single package name.
+          packages: platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.2.12479018
+          accept-android-sdk-licenses: true
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: .nuget/packages
+          key: android-nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Build.props', 'MuAndroid/**/*.csproj', 'Client.Main/**/*.csproj', 'Client.Data/**/*.csproj', 'Client.Telemetry/**/*.csproj') }}
+          restore-keys: |
+            android-nuget-${{ runner.os }}-
+
+      - name: Point the client at our server
+        env:
+          HOST: ${{ secrets.MU_CONNECT_SERVER_HOST }}
+          PORT: ${{ secrets.MU_CONNECT_SERVER_PORT }}
+          CLIENT_VERSION: ${{ vars.MU_CLIENT_VERSION || '2.04d' }}
+          CLIENT_SERIAL: ${{ vars.MU_CLIENT_SERIAL || 'k1Pk2jcET48mxL3b' }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$PORT" ]; then
+            echo "::error::The secrets MU_CONNECT_SERVER_HOST and MU_CONNECT_SERVER_PORT are required."
+            exit 1
+          fi
+          python - <<'PY'
+          import json, os
+          path = "Client.Main/appsettings.json"
+          with open(path, encoding="utf-8-sig") as f:
+              settings = json.load(f)
+          mu = settings["MuOnlineSettings"]
+          mu["ConnectServerHost"] = os.environ["HOST"]
+          mu["ConnectServerPort"] = int(os.environ["PORT"])
+          # Players don't see or change the server address: no connection screen before the login.
+          mu["AskForConnectServer"] = False
+          # Start in the Classic interface: it has the touch controls (joystick, attack and skill buttons).
+          # A player who picks another style in the settings keeps it (appsettings.local.json).
+          mu.setdefault("Ui", {})["Theme"] = "Classic"
+          # Vietnamese interface; a player can switch to English in the settings (kept in appsettings.local.json).
+          mu["Ui"]["Language"] = "vi"
+          mu["ProtocolVersion"] = "Season6"
+          mu["ClientVersion"] = os.environ["CLIENT_VERSION"]
+          mu["ClientSerial"] = os.environ["CLIENT_SERIAL"]
+          # Our server list, as the 2.04d client's ServerList.json names it (openmu-client). The protocol carries
+          # only the server ids, so the client gets the names here. The UI fonts include the Vietnamese letters;
+          # they are written as \u escapes so the script stays ASCII on the Windows runner.
+          mu["ServerList"] = {
+              "GroupName": "Cuto Nh\u01b0 Ph\u00edch",
+              "EventGroupName": "",
+              "Names": {
+                  "0": "Cuto Nh\u01b0 Ph\u00edch-1 (PvP)",
+                  "1": "Cuto Nh\u01b0 Ph\u00edch-2 (Non-PvP)",
+              },
+          }
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(settings, f, indent=2, ensure_ascii=False)
+          PY
+
+      - name: Set the app name
+        run: |
+          name=$(printf '%s' "$APP_NAME" | sed -e 's/[&/\]/\\&/g')
+          sed -i "s/<string name=\"app_name\">[^<]*</<string name=\"app_name\">$name</" MuAndroid/Resources/Values/Strings.xml
+          sed -i "s/android:label=\"[^\"]*\"/android:label=\"$name\"/" MuAndroid/AndroidManifest.xml
+
+      - name: Write the signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::The secret ANDROID_KEYSTORE_BASE64 is required."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
+      - name: Restore the Android workload and MonoGame tools
+        run: |
+          dotnet workload restore "$PROJECT" --skip-manifest-update
+          dotnet tool restore --tool-manifest MuAndroid/.config/dotnet-tools.json
+
+      - name: Build the APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS || 'muonline' }}
+        run: |
+          # The same build options as upstream's scripts/publish/android-performance.ps1 (FullAot, LLVM, apk).
+          common=(
+            -p:AndroidPerformanceRelease=true
+            -p:AndroidFullAot=true
+            -p:AndroidUseLlvm=true
+            -p:AndroidPackageFormats=apk
+            -p:RestoreMonoGameTools=false
+            -p:AcceptAndroidSdkLicenses=true
+            -p:ContinuousIntegrationBuild=true
+            -p:AndroidSdkDirectory="$ANDROID_SDK_ROOT"
+            -p:JavaSdkDirectory="$JAVA_HOME"
+          )
+          dotnet build "$PROJECT" -t:InstallAndroidDependencies -f net10.0-android \
+            -p:AcceptAndroidSdkLicenses=true -p:AndroidSdkDirectory="$ANDROID_SDK_ROOT" -p:JavaSdkDirectory="$JAVA_HOME"
+          dotnet restore "$PROJECT" -r "$RID" --disable-parallel "${common[@]}"
+          # The passwords are passed by the name of their environment variable, so they aren't on the command line.
+          dotnet publish "$PROJECT" -c Release -f net10.0-android -r "$RID" -o "$OUTPUT" \
+            --no-restore --disable-build-servers -m:1 "${common[@]}" \
+            -p:ApplicationId="$APP_ID" \
+            -p:ApplicationVersion="$VERSION_CODE" \
+            -p:ApplicationDisplayVersion="$VERSION_NAME" \
+            -p:AndroidKeyStore=true \
+            -p:AndroidSigningKeyStore="$RUNNER_TEMP/release.keystore" \
+            -p:AndroidSigningStorePass=env:ANDROID_KEYSTORE_PASSWORD \
+            -p:AndroidSigningKeyAlias="$ANDROID_KEY_ALIAS" \
+            -p:AndroidSigningKeyPass=env:ANDROID_KEYSTORE_PASSWORD
+
+      - name: Check the APK
+        id: check
+        env:
+          PORT: ${{ secrets.MU_CONNECT_SERVER_PORT }}
+        run: |
+          apks=$(find "$OUTPUT" -name '*-Signed.apk')
+          if [ "$(echo "$apks" | grep -c .)" -ne 1 ]; then
+            echo "::error::Expected one signed APK, found: $(find "$OUTPUT" -name '*.apk' -printf '%f ')"
+            exit 1
+          fi
+          apk=$apks
+          certs=$(java -jar "$ANDROID_SDK_ROOT/build-tools/36.0.0/lib/apksigner.jar" verify --print-certs "$apk")
+          echo "$certs" | grep -E 'Signer #1 certificate (DN|SHA-256)'
+          echo "certificate=$(echo "$certs" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | tr -d '\r')" >> "$GITHUB_OUTPUT"
+          # The packed settings point at our server (the host itself isn't printed).
+          python -c 'import json, sys, zipfile; s = json.loads(zipfile.ZipFile(sys.argv[1]).read("assets/appsettings.json").decode("utf-8-sig"))["MuOnlineSettings"]; sys.exit(0 if s["ConnectServerPort"] == int(sys.argv[2]) and s["ConnectServerHost"] else 1)' "$apk" "$PORT"
+          final="$OUTPUT/mucuto-$VERSION_NAME.apk"
+          mv "$apk" "$final"
+          (cd "$OUTPUT" && sha256sum "$(basename "$final")" > SHA256SUMS.txt)
+          echo "sha256=$(cut -d' ' -f1 "$OUTPUT/SHA256SUMS.txt")" >> "$GITHUB_OUTPUT"
+          echo "APK=$final" >> "$GITHUB_ENV"
+          echo "Built $(basename "$final"): $(du -h "$final" | cut -f1), app id $APP_ID, version code $VERSION_CODE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mucuto-${{ env.VERSION_NAME }}
+          path: |
+            ${{ env.APK }}
+            ${{ env.OUTPUT }}/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    name: Publish the release
+    needs: apk
+    # Test builds stop at the APK artifact.
+    if: inputs.release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+          fetch-depth: 0
+
+      - name: Fetch upstream
+        run: git fetch --no-tags https://github.com/xulek/muonline.git main:refs/remotes/upstream/main
+
+      - name: Download the APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.apk.outputs.artifact }}
+          path: release
+
+      - name: Write the release notes
+        env:
+          REF: ${{ inputs.ref }}
+          VERSION: ${{ needs.apk.outputs.version }}
+          VERSION_CODE: ${{ needs.apk.outputs.version-code }}
+          APK_SHA256: ${{ needs.apk.outputs.apk-sha256 }}
+          CERTIFICATE_SHA256: ${{ needs.apk.outputs.certificate-sha256 }}
+          HOST: ${{ secrets.MU_CONNECT_SERVER_HOST }}
+          PORT: ${{ secrets.MU_CONNECT_SERVER_PORT }}
+        run: |
+          {
+            echo "MU Cuto for Android, version $VERSION (version code $VERSION_CODE)."
+            echo
+            echo "**Install:** open \`mucuto-$VERSION.apk\` on an Android 10 or newer phone and allow installing apps"
+            echo "from this source. On its first start the game downloads its data, several GB: use Wi-Fi."
+            echo
+            echo "**Check the download:** SHA-256 \`$APK_SHA256\`; signed with the certificate SHA-256"
+            echo "\`$CERTIFICATE_SHA256\`. Every MU Cuto release is signed with this certificate."
+            echo
+            echo "Built from the private code repository; its commit links open only for its owner."
+            echo
+            .github/scripts/release-notes.sh "$REF" "$CODE_REPO"
+          } > notes.md
+          # The server address is only in the secrets and in the APK, never on the release page.
+          if grep -qF "$HOST" notes.md || grep -qwF "$PORT" notes.md; then
+            echo "::error::The release notes contain the server address."
+            exit 1
+          fi
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.apk.outputs.version }}
+        run: |
+          gh release create "android-v$VERSION" release/*.apk release/SHA256SUMS.txt \
+            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "MU Cuto Android $VERSION" --notes-file notes.md
