@@ -154,9 +154,9 @@ jobs:
           mu["ConnectServerPort"] = int(os.environ["PORT"])
           # Players don't see or change the server address: no connection screen before the login.
           mu["AskForConnectServer"] = False
-          # Start in the Classic interface: it has the touch controls (joystick, attack and skill buttons).
+          # Start in the Touch interface: Classic with the phone layout (avatar, tabs, touch controls).
           # A player who picks another style in the settings keeps it (appsettings.local.json).
-          mu.setdefault("Ui", {})["Theme"] = "Classic"
+          mu.setdefault("Ui", {})["Theme"] = "Touch"
           # Vietnamese interface; a player can switch to English in the settings (kept in appsettings.local.json).
           mu["Ui"]["Language"] = "vi"
           mu["ProtocolVersion"] = "Season6"
