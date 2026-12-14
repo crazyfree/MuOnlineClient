@@ -284,10 +284,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
-          # The newest published release is the previous one: this one isn't published yet.
-          $previous = gh release list -R "$env:GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 1 `
-            --json tagName --jq '.[0].tagName'
-          if ($LASTEXITCODE -ne 0 -or -not $previous) { throw "No previous release to list the changes from." }
+          # The newest published player release (v<upstream>-cf.<n>) is the previous one: this one isn't published
+          # yet. The repository's other releases, such as the Android app's android-v*, don't count.
+          $tags = gh release list -R "$env:GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 100 `
+            --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE -ne 0) { throw "Listing the releases failed." }
+          $previous = @($tags | Where-Object { $_ -match '^v\d+\.\d+\.\d+-cf\.\d+$' })[0]
+          if (-not $previous) { throw "No previous release to list the changes from." }
           # The upstream tag this release is built on (1.52.0-cf.1 -> v1.52.0): its commits are one line, not listed.
           $upstream = "v" + ($env:VERSION -replace '-cf\.\d+$', '')
           git fetch --quiet --no-tags https://github.com/sven-n/MuMain.git "refs/tags/${upstream}:refs/tags/${upstream}"
