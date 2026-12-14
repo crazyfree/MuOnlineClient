@@ -3,12 +3,9 @@ name: CI
 on:
   push:
     branches: [main]
-    # The MU Cuto Android workflow builds another repository's code: a change to it alone needs no CI here.
-    paths-ignore: ['.github/workflows/mucuto-android.yml']
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-    paths-ignore: ['.github/workflows/mucuto-android.yml']
   schedule:
     - cron: '17 18 * * *' # 02:17 UTC+8
   workflow_dispatch:
