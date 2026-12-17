@@ -1,0 +1,205 @@
+# Builds the iOS app of MU Cuto from the private code repository crazyfree/muonline-mono. The code stays private;
+# only the built app is attached to the run (Artifacts, kept 30 days).
+#
+# Secrets of this repository (shared with the Android workflow):
+#   CODE_REPO_TOKEN                                  fine-grained token, Contents read-only on crazyfree/muonline-mono
+#   MU_CONNECT_SERVER_HOST, MU_CONNECT_SERVER_PORT    connect server of the 2.04d client
+# Optional repository variables: MU_CLIENT_VERSION, MU_CLIENT_SERIAL.
+#
+# It only runs by hand, never on pushes or pull requests, so nobody else can start it and see the secrets:
+#   gh workflow run mucuto-ios.yml -R crazyfree/MuOnlineClient -f ref=main
+#   ref   tag, branch or commit of crazyfree/muonline-mono to build
+#
+# Two jobs:
+#   content    on Windows: compiles the game content (MonoGame's shader compiler is a Windows tool)
+#   app        on macOS, with the Xcode that the .NET iOS workload was made for:
+#              mucuto-ios-simulator  Release app for the iOS Simulator (compiled ahead of time)
+#              a device (iPhone) build, to check it compiles; signing for ad hoc installs comes later
+# The server address is never printed.
+name: MU Cuto iOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag, branch or commit of crazyfree/muonline-mono
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mucuto-ios-${{ inputs.ref }}
+  cancel-in-progress: false
+
+env:
+  CODE_REPO: crazyfree/muonline-mono
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+  NUGET_XMLDOC_MODE: skip
+
+jobs:
+  content:
+    name: Content
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Compile the iOS content
+        run: |
+          dotnet tool restore --tool-manifest MuIos/.config/dotnet-tools.json
+          cd Client.Main/MGContent
+          dotnet mgcb /quiet /@:Content.iOS.mgcb /platform:iOS /config:Release \
+            /outputDir:"$GITHUB_WORKSPACE/content-ios" /intermediateDir:"$RUNNER_TEMP/content-obj" /workingDir:./
+          count=$(find "$GITHUB_WORKSPACE/content-ios" -name '*.xnb' | wc -l)
+          echo "Compiled $count content files" >> "$GITHUB_STEP_SUMMARY"
+          [ "$count" -gt 0 ]
+
+      - name: Keep the content for the app job
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-ios
+          path: content-ios
+          retention-days: 1
+
+  app:
+    name: App
+    needs: content
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+      PROJECT: MuIos/MuIos.csproj
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CODE_REPO }}
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.CODE_REPO_TOKEN }}
+
+      - name: Set the version
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          git fetch --quiet --tags --depth=1 origin
+          newest=$(git tag --list 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
+          IFS=. read -r major minor patch <<< "${newest#v}"
+          # iOS wants plain numbers in the app's version; the file name says it is a release candidate.
+          version="${major:-0}.${minor:-0}.$(( ${patch:-0} + 1 ))"
+          echo "VERSION_NAME=$version" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "Building $CODE_REPO $REF (${commit::9}) as $version-rc" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install the iOS workload and pick its Xcode
+        run: |
+          dotnet workload install ios
+          dotnet workload list
+          # The workload names the Xcode it was made for (ios 26.4.x needs Xcode 26.4).
+          want=$(dotnet workload list | awk '$1 == "ios" { split($2, v, "."); print v[1] "." v[2]; exit }')
+          xcode=$(find /Applications -maxdepth 1 -name "Xcode_${want}*.app" | sort -V | tail -1)
+          if [ -z "$xcode" ]; then
+            echo "::error::No Xcode $want on this runner. Installed: $(find /Applications -maxdepth 1 -name 'Xcode*.app' -exec basename {} \; | tr '\n' ' ')"
+            exit 1
+          fi
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+          echo "Xcode: $(basename "$xcode")" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: .nuget/packages
+          key: ios-nuget-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Build.props', 'MuIos/**/*.csproj', 'Client.Main/**/*.csproj', 'Client.Data/**/*.csproj', 'Client.Telemetry/**/*.csproj') }}
+          restore-keys: |
+            ios-nuget-${{ runner.os }}-
+
+      - name: Point the client at our server
+        env:
+          HOST: ${{ secrets.MU_CONNECT_SERVER_HOST }}
+          PORT: ${{ secrets.MU_CONNECT_SERVER_PORT }}
+          CLIENT_VERSION: ${{ vars.MU_CLIENT_VERSION || '2.04d' }}
+          CLIENT_SERIAL: ${{ vars.MU_CLIENT_SERIAL || 'k1Pk2jcET48mxL3b' }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$PORT" ]; then
+            echo "::error::The secrets MU_CONNECT_SERVER_HOST and MU_CONNECT_SERVER_PORT are required."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, os
+          path = "Client.Main/appsettings.json"
+          with open(path, encoding="utf-8-sig") as f:
+              settings = json.load(f)
+          mu = settings["MuOnlineSettings"]
+          mu["ConnectServerHost"] = os.environ["HOST"]
+          mu["ConnectServerPort"] = int(os.environ["PORT"])
+          # Same as the Android app: no connection screen, Touch interface, Vietnamese, our server names.
+          mu["AskForConnectServer"] = False
+          mu.setdefault("Ui", {})["Theme"] = "Touch"
+          mu["Ui"]["Language"] = "vi"
+          mu["ProtocolVersion"] = "Season6"
+          mu["ClientVersion"] = os.environ["CLIENT_VERSION"]
+          mu["ClientSerial"] = os.environ["CLIENT_SERIAL"]
+          mu["ServerList"] = {
+              "GroupName": "Cuto Như Phích",
+              "EventGroupName": "",
+              "Names": {
+                  "0": "Cuto Như Phích-1 (PvP)",
+                  "1": "Cuto Như Phích-2 (Non-PvP)",
+              },
+          }
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(settings, f, indent=2, ensure_ascii=False)
+          PY
+
+      - name: Get the content
+        uses: actions/download-artifact@v4
+        with:
+          name: content-ios
+          path: ${{ runner.temp }}/content-ios
+
+      - name: Build for the Simulator
+        run: |
+          dotnet build "$PROJECT" -c Release -r iossimulator-arm64 \
+            -p:PrebuiltContentDir="$RUNNER_TEMP/content-ios" \
+            -p:ApplicationDisplayVersion="$VERSION_NAME" -p:ApplicationVersion="$VERSION_CODE"
+          app=$(find MuIos/bin/Release -path '*iossimulator-arm64*' -name '*.app' -maxdepth 4 | head -1)
+          mkdir -p artifacts
+          ditto -c -k --keepParent "$app" "artifacts/mucuto-$VERSION_NAME-rc-simulator.zip"
+
+      - name: Keep the Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: mucuto-ios-simulator
+          path: artifacts/*-simulator.zip
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Build for iPhone (compile check, unsigned)
+        run: |
+          dotnet build "$PROJECT" -c Release -r ios-arm64 -p:EnableCodeSigning=false \
+            -p:PrebuiltContentDir="$RUNNER_TEMP/content-ios" \
+            -p:ApplicationDisplayVersion="$VERSION_NAME" -p:ApplicationVersion="$VERSION_CODE"
+          echo "iPhone build compiles (not signed yet, so it can't be installed)." >> "$GITHUB_STEP_SUMMARY"
