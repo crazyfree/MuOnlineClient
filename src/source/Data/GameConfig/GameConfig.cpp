@@ -113,6 +113,9 @@ void GameConfig::Load()
         ReadString(CfgSectionConnectionSettings, CfgKeyServerIP, CfgDefaultServerIP), CfgDefaultServerIP);
     m_serverPort = GameConfigValidation::ValidateServerPort(
         ReadInt(CfgSectionConnectionSettings, CfgKeyServerPort, CfgDefaultServerPort), CfgDefaultServerPort);
+    m_chatServerPort = GameConfigValidation::ValidateServerPort(
+        ReadInt(CfgSectionConnectionSettings, CfgKeyChatServerPort, CfgDefaultChatServerPort),
+        CfgDefaultChatServerPort);
     const std::wstring relay = ReadString(CfgSectionConnectionSettings, CfgKeyRelay, CfgDefaultRelay);
     m_relay = GameConfigValidation::ValidateRelay(relay);
     if (m_relay.empty() && !GameConfigValidation::ValidateServerIP(relay, L"").empty())
@@ -174,6 +177,7 @@ void GameConfig::Save()
 
     WriteString(CfgSectionConnectionSettings, CfgKeyServerIP, m_serverIP);
     WriteInt(CfgSectionConnectionSettings, CfgKeyServerPort, m_serverPort);
+    WriteInt(CfgSectionConnectionSettings, CfgKeyChatServerPort, m_chatServerPort);
     WriteString(CfgSectionConnectionSettings, CfgKeyRelay, m_relay);
 
     WriteStringList(L"ChatCommands", L"Favourite", m_chatCommandFavourites);
