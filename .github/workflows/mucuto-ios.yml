@@ -26,6 +26,16 @@ on:
         required: true
         default: main
         type: string
+      runner:
+        description: macOS runner image (needs the Xcode that the iOS workload of the .NET SDK below was made for)
+        required: false
+        default: macos-15
+        type: string
+      dotnet:
+        description: .NET SDK version (10.0.2xx brings iOS for Xcode 26.4, 10.0.4xx for Xcode 27.3)
+        required: false
+        default: '10.0.204'
+        type: string
 
 permissions:
   contents: read
@@ -86,7 +96,7 @@ jobs:
   app:
     name: App
     needs: content
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 120
     env:
       NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
@@ -116,10 +126,15 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: ${{ inputs.dotnet || '10.0.204' }}
 
       - name: Install the iOS workload and pick its Xcode
+        env:
+          SDK: ${{ inputs.dotnet || '10.0.204' }}
         run: |
+          # Use exactly this SDK: its feature band decides the iOS workload, and so the Xcode.
+          dotnet new globaljson --sdk-version "$SDK" --roll-forward latestPatch --force
+          dotnet --version
           dotnet workload install ios
           dotnet workload list
           # The workload names the Xcode it was made for (ios 26.4.x needs Xcode 26.4).
