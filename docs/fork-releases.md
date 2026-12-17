@@ -34,7 +34,8 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 2. Actions > Player Release > Run workflow: ref `main` (or the release branch), version `<upstream>-cf.<n>`, and the
    server, locale and data language of the last release.
 3. The workflow writes the notes: how to install, the commit it was built from, and every change since the previous
-   release (`.github/player-release/release_changes.py`): each commit under Features (`feat`), Fixes (`fix`) or Other,
+   player release, the newest `v<upstream>-cf.<n>` (the Android app's `android-v*` releases don't count)
+   (`.github/player-release/release_changes.py`): each commit under Features (`feat`), Fixes (`fix`) or Other,
    with its link, and the upstream tag's new commits as one counted line. The notes never name the server's address
    or port; the installer carries them.
 4. Add the release to the log below, in plain words for players.
