@@ -1,4 +1,4 @@
-# Builds the Windows client of a branch and publishes it as a public GitHub release with one asset: an installer
+# Builds the Windows client of main and publishes it as a public GitHub release with one asset: an installer
 # that carries the client, the game data, the fonts and the server's preset config.ini.template. Players download
 # that one file and install it. This fork's own workflow: started by hand ("Run workflow").
 #
@@ -13,10 +13,6 @@ name: Player Release
 on:
   workflow_dispatch:
     inputs:
-      ref:
-        description: Branch, tag or commit to build
-        default: main
-        required: true
       version:
         description: Release version, the upstream version it is built on and this fork's release number on it, e.g. 1.51.0-cf.1 (the tag is v<version>)
         required: true
@@ -65,6 +61,8 @@ jobs:
           LOCALE: ${{ inputs.locale }}
           DATA_LANGUAGE: ${{ inputs.data_language }}
         run: |
+          # Players get main only: the commit of main the run was started on.
+          if ($env:GITHUB_REF -ne 'refs/heads/main') { throw "Run Player Release from main, not $env:GITHUB_REF." }
           # Always with -cf.<n>: a bare 1.51.0 would be upstream's own tag.
           if ($env:VERSION -notmatch '^\d+\.\d+\.\d+-cf\.\d+$') { throw "Version must look like 1.51.0-cf.1." }
           if ($env:SERVER_HOST -notmatch '^[A-Za-z0-9.-]+$') {
@@ -78,10 +76,10 @@ jobs:
           }
           exit 0
 
-      - name: Checkout the branch to build
+      - name: Checkout main
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ github.sha }}
           # The whole history and the tags: the notes list every commit since the previous release.
           fetch-depth: 0
 
@@ -304,7 +302,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
-          REF: ${{ inputs.ref }}
         run: |
           $commit = git rev-parse HEAD
           # No server address in the notes: the installer carries it, a public page doesn't need it.
@@ -313,7 +310,7 @@ jobs:
 
           Download **$env:APP_NAME-Setup-$env:VERSION.exe** below and run it. It installs the game, its data and fonts, and adds a Start menu shortcut.
 
-          - Built from ``$env:REF`` ($commit)
+          - Built from ``main`` ($commit)
 
           **Sound and music** are not included. To hear them, copy the ``Data\Sound`` and ``Data\Music`` folders from your own MU Online client into the ``Data`` folder of the install (by default ``C:\Program Files\$env:APP_NAME\Data``).
 

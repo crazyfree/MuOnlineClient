@@ -17,8 +17,9 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 
 ## Branches
 
-- `cf/v<upstream version>`: the upstream tag plus every fork change, one commit each. Releases are built from it, and
-  it becomes `main` once it is green.
+- `main`: what players get. Every release is built from it.
+- `cf/v<upstream version>`: when the base moved to a new upstream tag, the tag plus every fork change, one commit each,
+  merged into `main` once it is green.
 - Fork changes go in through pull requests into `main`, so CI checks them (`ci.yml` runs on `main` only).
 - Fixes meant for upstream branch from `upstream/main` and are proposed there on their own.
 
@@ -31,8 +32,9 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 ## Releasing
 
 1. CI green on the commit to release.
-2. Actions > Player Release > Run workflow: ref `main` (or the release branch), version `<upstream>-cf.<n>`, and the
-   server, locale and data language of the last release.
+2. Actions > Player Release > Run workflow, from `main`: version `<upstream>-cf.<n>`, and the server, locale and data
+   language of the last release. It always builds `main`, the commit the run was started on, and refuses to run from
+   another branch.
 3. The workflow writes the notes: how to install, the commit it was built from, and every change since the previous
    release (`.github/player-release/release_changes.py`): each commit under Features (`feat`), Fixes (`fix`) or Other,
    with its link, and the upstream tag's new commits as one counted line. The notes never name the server's address
@@ -40,6 +42,21 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 4. Add the release to the log below, in plain words for players.
 
 ## Release log
+
+### v1.51.0-cf.2
+
+Previous release: `v1.51.0-cf.1`. Built from `main` at `fbd5b1f8a`. Base: upstream `v1.51.0`, unchanged.
+
+**Features**
+- Party members on the map are orange diamonds, 13 px, named when pointed at anywhere on them (`017006918`).
+
+**Fixes**
+- Closing Jerint the Assistant's or the Illusion Temple entry window closes the NPC dialog on the server. Before,
+  a click on Jerint left every item use, potions included, refused until relog (`f671541b0`).
+
+**Other**
+- The player release notes list the changes since the previous release and no longer show the server's address
+  (`7b8f48e6c`).
 
 ### v1.51.0-cf.1
 
