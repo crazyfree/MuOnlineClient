@@ -18,6 +18,7 @@ using GameLogic::Combat::AimAtGround;
 using GameLogic::Combat::CheckTarget;
 using GameLogic::Combat::SkillAim::AutoAttackState;
 using GameLogic::Combat::SkillAim::IsAimedByDirection;
+using GameLogic::Combat::SkillAim::IsCastOnCaster;
 using GameLogic::Combat::SkillAim::PullIntoRange;
 using GameLogic::Combat::SkillAim::RepeatsAutoAttack;
 
@@ -103,6 +104,30 @@ TEST_CASE("The skills held on the ground toward the cursor are direction skills 
     CHECK_FALSE(IsAimedByDirection(AT_SKILL_ICE_STORM));
     CHECK_FALSE(IsAimedByDirection(AT_SKILL_NOVA));
     CHECK_FALSE(IsAimedByDirection(AT_SKILL_HEALING));
+}
+
+TEST_CASE("The buffs that land on their caster take no aim, in every version [gamelogic][skills]")
+{
+    CHECK(IsCastOnCaster(AT_SKILL_SWELL_LIFE));
+    CHECK(IsCastOnCaster(AT_SKILL_SWELL_LIFE_STR));
+    CHECK(IsCastOnCaster(AT_SKILL_SWELL_LIFE_PROFICIENCY));
+    CHECK(IsCastOnCaster(AT_SKILL_INFINITY_ARROW));
+    CHECK(IsCastOnCaster(AT_SKILL_INFINITY_ARROW_STR));
+    CHECK(IsCastOnCaster(AT_SKILL_ADD_CRITICAL));
+    CHECK(IsCastOnCaster(AT_SKILL_ADD_CRITICAL_STR3));
+    CHECK(IsCastOnCaster(AT_SKILL_ALICE_BERSERKER));
+    CHECK(IsCastOnCaster(AT_SKILL_BerserkerProficiency));
+    CHECK(IsCastOnCaster(AT_SKILL_ATT_UP_OURFORCES));
+    CHECK(IsCastOnCaster(AT_SKILL_HP_UP_OURFORCES));
+    CHECK(IsCastOnCaster(AT_SKILL_HP_UP_OURFORCES_STR));
+    CHECK(IsCastOnCaster(AT_SKILL_DEF_UP_OURFORCES_MASTERY));
+
+    // Skills that go to a chosen character, spot or direction keep their aim.
+    CHECK_FALSE(IsCastOnCaster(AT_SKILL_ALICE_THORNS));
+    CHECK_FALSE(IsCastOnCaster(AT_SKILL_HEALING));
+    CHECK_FALSE(IsCastOnCaster(AT_SKILL_ATTACK));
+    CHECK_FALSE(IsCastOnCaster(AT_SKILL_INFERNO_STR_MG));
+    CHECK_FALSE(IsCastOnCaster(AT_SKILL_TWISTING_SLASH));
 }
 
 TEST_CASE("A ground point beyond the range is pulled back along its direction [gamelogic][skills]")

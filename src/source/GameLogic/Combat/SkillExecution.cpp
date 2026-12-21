@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "GameLogic/Combat/SkillExecution.h"
+#include "GameLogic/Combat/SkillAim.h"
 #include "GameLogic/Combat/ClassAttack.h"
 #include "GameLogic/Combat/CombatTarget.h"
 #include "GameLogic/Combat/SkillCast.h" // per-class executors this dispatches to
@@ -334,7 +335,9 @@ int ExecuteSkill(CHARACTER* c, ActionSkillType Skill, float Distance)
         return 0;
     }
 
-    if (ClassIndex != CLASS_WIZARD)
+    // A skill that lands on its caster takes no aim: aiming it at the selection or the cursor would walk the hero
+    // there whenever a wall stands in between.
+    if (ClassIndex != CLASS_WIZARD && !SkillAim::IsCastOnCaster(Skill))
     {
         CheckTarget(c, Skill, Distance);
 
