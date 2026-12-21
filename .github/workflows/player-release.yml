@@ -10,7 +10,7 @@
 # so a player's settings and remembered login stay across updates and install folders.
 #
 # After the release, the r2 job uploads the installer to the Cloudflare R2 bucket players download from, as
-# windows/<App>-Setup-<version>.exe and windows/<App>-Setup-latest.exe (.github/scripts/upload-to-r2.sh). Secrets:
+# download/<App>-Setup-<version>.exe and download/<App>-Setup-latest.exe (.github/scripts/upload-to-r2.sh). Secrets:
 # R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET; optional variable R2_PUBLIC_URL. Without the
 # secrets the upload is skipped with a warning and the release still goes out.
 name: Player Release
@@ -359,4 +359,4 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
-        run: .github/scripts/upload-to-r2.sh "release/$APP_NAME-Setup-$VERSION.exe" windows "$APP_NAME-Setup-latest.exe"
+        run: .github/scripts/upload-to-r2.sh "release/$APP_NAME-Setup-$VERSION.exe" download "$APP_NAME-Setup-latest.exe"

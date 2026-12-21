@@ -1,7 +1,7 @@
 # Copies the download of a release that is already published to Cloudflare R2, without building anything: for
 # releases made before the R2 upload existed, or to upload one again. Player Release and MU Cuto Android upload their
-# own releases by themselves. A Windows tag (v<version>) uploads MuCuto-Setup-<version>.exe to windows/, an Android
-# tag (android-v<version>) its APK to android/. "Also make it the latest" points the latest file at it too: leave it
+# own releases by themselves. A Windows tag (v<version>) uploads MuCuto-Setup-<version>.exe, an Android
+# tag (android-v<version>) its APK, both to download/. "Also make it the latest" points the latest file at it too: leave it
 # off for an old release, so it does not replace the newest one. Secrets: see docs/fork-releases.md.
 name: Upload a release to R2
 
@@ -39,8 +39,8 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           case "$TAG" in
-            android-v*) pattern='*.apk'; folder=android; latest=mucuto-latest.apk ;;
-            v*) pattern="MuCuto-Setup-${TAG#v}.exe"; folder=windows; latest=MuCuto-Setup-latest.exe ;;
+            android-v*) pattern='*.apk'; folder=download; latest=mucuto-latest.apk ;;
+            v*) pattern="MuCuto-Setup-${TAG#v}.exe"; folder=download; latest=MuCuto-Setup-latest.exe ;;
             *) echo "::error::$TAG is neither a Windows (v...) nor an Android (android-v...) release tag."; exit 1 ;;
           esac
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern "$pattern" --dir release

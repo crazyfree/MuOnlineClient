@@ -49,8 +49,8 @@ release is out (`.github/scripts/upload-to-r2.sh`):
 
 | Workflow | Versioned file | Always the newest |
 | --- | --- | --- |
-| Player Release | `windows/MuCuto-Setup-<version>.exe` | `windows/MuCuto-Setup-latest.exe` |
-| MU Cuto Android (releases only) | `android/mucuto-<version>.apk` | `android/mucuto-latest.apk` |
+| Player Release | `download/MuCuto-Setup-<version>.exe` | `download/MuCuto-Setup-latest.exe` |
+| MU Cuto Android (releases only) | `download/mucuto-<version>.apk` | `download/mucuto-latest.apk` |
 
 A website can link the "latest" files: they change with every release and are cached for 5 minutes. The versioned
 files never change. The run's summary lists the links.

@@ -3,7 +3,7 @@
 # under a fixed "latest" name, so a website can link one address that always serves the newest release.
 #
 #   upload-to-r2.sh <file> <folder> [<latest name>]
-#   e.g. upload-to-r2.sh MuCuto-Setup-1.51.0-cf.3.exe windows MuCuto-Setup-latest.exe
+#   e.g. upload-to-r2.sh MuCuto-Setup-1.51.0-cf.3.exe download MuCuto-Setup-latest.exe
 #
 # An empty or missing latest name uploads only the versioned file (for an older release).
 #
