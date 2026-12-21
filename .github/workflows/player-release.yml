@@ -9,6 +9,13 @@
 # first start and never overwrites it, so a changed server address reaches only new players. [Client] Name is fixed,
 # so a player's settings and remembered login stay across updates and install folders.
 #
+# The installer carries the MU Cuto launcher (MuCuto.exe, the newest launcher-v* release of Launcher Release), and its
+# shortcuts start the launcher, which keeps the game up to date. This workflow publishes the update for it: the game
+# folder's manifest (version.json, written by the launcher's PatchManifest tool) and the files that changed, to the
+# patch folder of the R2 bucket (.github/scripts/upload-patch-to-r2.py). The installer lets players' accounts write to
+# the game folder, so the launcher can update it without administrator rights. Without a launcher release yet, the
+# installer is the one of before: shortcuts start Main.exe.
+#
 # After the release, the r2 job uploads the installer to the Cloudflare R2 bucket players download from, as
 # downloads/<App>-Setup-<version>.exe (.github/scripts/upload-to-r2.sh). Secrets:
 # R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET; optional variable R2_PUBLIC_URL. Without the
@@ -221,8 +228,47 @@ jobs:
           Get-Content -LiteralPath $template | Select-String -Pattern '^(Name|ServerIP|ServerPort|Locale|Language)='
 
           "STAGE=$stage" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "PATCH_MANIFEST=$(Join-Path $env:RUNNER_TEMP 'version.json')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           $size = (Get-ChildItem -LiteralPath $stage -Recurse -File | Measure-Object Length -Sum).Sum
           Write-Host ("Game folder: {0:N0} MB" -f ($size / 1MB))
+
+      - name: Checkout the launcher's manifest tool
+        uses: actions/checkout@v7
+        with:
+          repository: crazyfree/mumain-launcher
+          path: _launcher
+          sparse-checkout: |
+            src/PatchManifest
+            src/Launcher.Core
+
+      - name: Write the patch manifest
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          # Every file of the game folder with its SHA-256; the launcher downloads the ones that differ on a player's PC.
+          dotnet run --project _launcher/src/PatchManifest -c Release -- --input "$env:STAGE" --output "$env:PATCH_MANIFEST" --version "$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { throw "Writing the patch manifest failed." }
+          $manifest = Get-Content -Raw -Encoding utf8 $env:PATCH_MANIFEST | ConvertFrom-Json
+          Write-Host ("Patch manifest: {0:N0} files" -f $manifest.files.Count)
+
+      - name: Get the launcher
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The newest launcher release of Launcher Release; the installer is the one of before without one.
+          $tag = @(gh release list -R "$env:GITHUB_REPOSITORY" --limit 100 --json tagName --jq '.[].tagName' |
+            Where-Object { $_ -match '^launcher-v\d+\.\d+\.\d+$' })[0]
+          if (-not $tag) {
+            Write-Host "::warning::No launcher release yet: the installer starts Main.exe and the game doesn't update itself."
+            exit 0
+          }
+          $dir = Join-Path $env:RUNNER_TEMP "launcher"
+          gh release download $tag -R "$env:GITHUB_REPOSITORY" --pattern "$env:APP_NAME.exe" --dir $dir
+          if ($LASTEXITCODE -ne 0) { throw "Downloading the launcher of $tag failed." }
+          Write-Host "Launcher: $tag"
+          "LAUNCHER_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Build the installer
         shell: pwsh
@@ -249,13 +295,28 @@ jobs:
           ArchitecturesInstallIn64BitMode=x64compatible
           PrivilegesRequired=admin
           WizardStyle=modern
+          #ifdef LauncherDir
+          UninstallDisplayIcon={app}\{#AppName}.exe
+          #else
           UninstallDisplayIcon={app}\Main.exe
+          #endif
 
           [Languages]
           Name: "en"; MessagesFile: "compiler:Default.isl"
 
           [Tasks]
           Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+
+          #ifdef LauncherDir
+          [Dirs]
+          ; The launcher updates the game without administrator rights, so the players' accounts may change its folder.
+          Name: "{app}"; Permissions: users-modify
+
+          [UninstallDelete]
+          ; What the launcher keeps next to itself: the files it checked, and the player's language.
+          Type: files; Name: "{app}\local-state.json"
+          Type: files; Name: "{app}\launcher.local.json"
+          #endif
 
           [InstallDelete]
           ; An update replaces the game data whole, so files a newer client no longer has don't stay behind.
@@ -264,17 +325,25 @@ jobs:
 
           [Files]
           Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+          #ifdef LauncherDir
+          Source: "{#LauncherDir}\{#AppName}.exe"; DestDir: "{app}"; Flags: ignoreversion
+          #define StartFile AppName + ".exe"
+          #else
+          #define StartFile "Main.exe"
+          #endif
 
           [Icons]
-          Name: "{autoprograms}\{#AppName}"; Filename: "{app}\Main.exe"; WorkingDir: "{app}"
-          Name: "{autodesktop}\{#AppName}"; Filename: "{app}\Main.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+          Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#StartFile}"; WorkingDir: "{app}"
+          Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#StartFile}"; WorkingDir: "{app}"; Tasks: desktopicon
 
           [Run]
-          Filename: "{app}\Main.exe"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+          Filename: "{app}\{#StartFile}"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
           '@ | Out-File -FilePath $script -Encoding utf8
 
           $output = Join-Path $env:RUNNER_TEMP "installer"
-          & $iscc "/DAppName=$env:APP_NAME" "/DAppVersion=$env:VERSION" "/DSourceDir=$env:STAGE" "/DOutputDir=$output" $script
+          $defines = @("/DAppName=$env:APP_NAME", "/DAppVersion=$env:VERSION", "/DSourceDir=$env:STAGE", "/DOutputDir=$output")
+          if ($env:LAUNCHER_DIR) { $defines += "/DLauncherDir=$env:LAUNCHER_DIR" }
+          & $iscc @defines $script
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed." }
           $setup = Join-Path $output "$env:APP_NAME-Setup-$env:VERSION.exe"
           if (-not (Test-Path -LiteralPath $setup)) { throw "No installer was written." }
@@ -332,6 +401,16 @@ jobs:
             --title "$env:APP_NAME $env:VERSION" `
             --notes-file $notesFile
           if ($LASTEXITCODE -ne 0) { throw "gh release create failed." }
+
+      - name: Publish the update for the launcher
+        shell: bash
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        # The changed game files, then the manifest: launchers update to this release on their next start.
+        run: python .github/scripts/upload-patch-to-r2.py client "$STAGE" "$PATCH_MANIFEST"
 
   r2:
     name: Upload to R2

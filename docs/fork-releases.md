@@ -69,6 +69,27 @@ To upload a release that is already published, without building it again, run th
 workflow with its tag (`v1.51.0-cf.3` or `android-v1.3.19`,
 uploaded as `downloads/android-v1.3.19.apk`).
 
+## Launcher and automatic updates
+
+Players start the game with the MU Cuto launcher (`MuCuto.exe`), which updates the game before it starts it, and
+itself. Its code is the fork [crazyfree/mumain-launcher](https://github.com/crazyfree/mumain-launcher) of
+nolt/mumain-launcher: MU Cuto branding, a Vietnamese UI with a switch to English, and the player folder
+`%APPDATA%\MuMain\MuCuto` the client already used. It is built and released from this repository:
+
+| Workflow | What it publishes |
+| --- | --- |
+| **Launcher Release** (version, e.g. `1.0.0`; launcher branch, default `main`) | GitHub release `launcher-v<version>` with `MuCuto.exe`; `patch/MuCuto.exe` and `patch/launcher.json` in the bucket. Running launchers update themselves on their next start. |
+| **Player Release** | Also the game update: `patch/version.json` (every game file with its SHA-256) and the files that changed since the bucket's last `version.json`. The installer carries the newest launcher release, its shortcuts start the launcher, and it lets the players' accounts write to the game folder. |
+
+The launcher reads `<R2_PUBLIC_URL>/patch/version.json` and `<R2_PUBLIC_URL>/patch/launcher.json`; Launcher Release
+builds that address into the launcher from `R2_PUBLIC_URL` (a secret or a variable), so a launcher built before a
+change of the bucket's address keeps the old one. The patch files keep their names and are served with
+`Cache-Control: no-cache`. Release a launcher before the first Player Release that should carry it: without a
+launcher release, the installer is the one of before and nothing updates itself.
+
+Players who installed before the launcher run the next installer once; from then on the launcher updates the game.
+Their settings stay: the launcher points the client at the same `%APPDATA%\MuMain\MuCuto` folder.
+
 ## Release log
 
 ### v1.51.0-cf.3
