@@ -251,12 +251,12 @@ bool CMuHelperSkillPicker::IsBuffSkill(int iSkillType)
 
 bool CMuHelperSkillPicker::IsHealingSkill(int iSkillType)
 {
+    // Not Drain Life: it damages a monster, so the Summoner can hunt with it from the attack slots.
+    // The Drain Life setting still casts it when life is low, as before.
     switch (iSkillType)
     {
     case AT_SKILL_HEALING:
     case AT_SKILL_HEALING_STR:
-    case AT_SKILL_ALICE_DRAINLIFE:
-    case AT_SKILL_ALICE_DRAINLIFE_STR:
         return true;
     }
     return false;
