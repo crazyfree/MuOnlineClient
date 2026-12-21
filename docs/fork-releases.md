@@ -63,7 +63,11 @@ It needs these repository secrets (Settings > Secrets and variables > Actions):
 
 Optional repository variable `R2_PUBLIC_URL`: the bucket's public address, e.g. `https://download.example.com`, only
 to show full links in the run's summary. Without the secrets the upload is skipped with a warning, and the GitHub
-release still goes out. To upload an older release by hand, run the script with the same variables set.
+release still goes out.
+
+To upload a release that is already published, without building it again, run the **Upload a release to R2**
+workflow with its tag (`v1.51.0-cf.3` or `android-v1.3.19`). Turn off "Also make it the latest download" for an older
+release, so the latest file keeps pointing at the newest one.
 
 ## Release log
 
