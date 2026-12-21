@@ -1,0 +1,155 @@
+# Builds the MU Cuto launcher from the launcher fork (crazyfree/mumain-launcher) and releases it from this
+# repository: a GitHub release launcher-v<version> with MuCuto.exe, and the self-update files in the patch folder of
+# the Cloudflare R2 bucket (patch/MuCuto.exe, then patch/launcher.json). Running launchers update themselves to it
+# on their next start; Player Release puts the newest launcher into the installer. Started by hand ("Run workflow").
+#
+# The launcher's patch host comes from R2_PUBLIC_URL (a secret or a repository variable): the public address of the
+# bucket, e.g. https://download.example.com. The launcher updates the client from <R2_PUBLIC_URL>/patch/. Uploads
+# need R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET. See docs/fork-releases.md.
+name: Launcher Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Launcher version, e.g. 1.0.0 (the tag is launcher-v<version>)
+        required: true
+      ref:
+        description: Branch, tag or commit of crazyfree/mumain-launcher to build
+        default: main
+        required: true
+
+concurrency:
+  group: launcher-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  LAUNCHER_REPO: crazyfree/mumain-launcher
+  LAUNCHER_NAME: MuCuto
+
+jobs:
+  release:
+    name: Windows launcher
+    # On Windows: the .NET SDK puts the icon into the .exe only when it builds on Windows.
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - name: Check the inputs
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL || vars.R2_PUBLIC_URL }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The version must look like 1.0.0."; exit 1; }
+          if gh release view "launcher-v$VERSION" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::launcher-v$VERSION is already released."; exit 1
+          fi
+          [[ "$PUBLIC_URL" == https://* ]] || { echo "::error::R2_PUBLIC_URL (the bucket's public https address) is not set."; exit 1; }
+
+      - name: Checkout this repository's scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Checkout the launcher
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.LAUNCHER_REPO }}
+          ref: ${{ inputs.ref }}
+          path: launcher
+          fetch-depth: 0
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Point the launcher at the patch folder
+        shell: bash
+        env:
+          PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL || vars.R2_PUBLIC_URL }}
+        run: |
+          config=launcher/src/Launcher.Core/LauncherConfig.cs
+          count=$(grep -c 'https://patch.example.com/' "$config")
+          [ "$count" -eq 3 ] || { echo "::error::Expected the 3 placeholder URLs in LauncherConfig.cs, found $count."; exit 1; }
+          sed -i "s#https://patch.example.com/#${PUBLIC_URL%/}/patch/#g" "$config"
+
+      - name: Test
+        shell: bash
+        run: dotnet test launcher/tests/Launcher.Core.Tests -c Release
+
+      - name: Publish the launcher
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          dotnet publish launcher/src/Launcher.App -c Release -r win-x64 --self-contained \
+            -p:PublishSingleFile=true -p:Version="$VERSION" -o out/win-x64
+          mkdir -p out/launcher
+          cp out/win-x64/Launcher.App.exe "out/launcher/$LAUNCHER_NAME.exe"
+          exe="out/launcher/$LAUNCHER_NAME.exe"
+          # The self-update manifest: running launchers whose version differs download this one.
+          printf '{\n  "version": "%s",\n  "files": {\n    "win-x64": { "path": "%s", "hash": "%s", "size": %s }\n  }\n}\n' \
+            "$VERSION" "$LAUNCHER_NAME.exe" "$(sha256sum "$exe" | cut -d' ' -f1)" "$(stat -c%s "$exe")" \
+            > out/launcher/launcher.json
+          cat out/launcher/launcher.json
+          # The version the launcher compares with launcher.json, as Windows reads it from the .exe.
+          stamped=$(pwsh -NoProfile -Command "(Get-Item '$exe').VersionInfo.ProductVersion")
+          [[ "$stamped" == "$VERSION"* ]] || { echo "::error::The launcher says version $stamped, not $VERSION."; exit 1; }
+
+      - name: List the changes since the previous launcher release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -C launcher fetch --quiet --no-tags https://github.com/nolt/mumain-launcher.git main:refs/remotes/upstream/main
+          previous_tag=$(gh release list -R "$GITHUB_REPOSITORY" --limit 100 --json tagName --jq '.[].tagName' \
+            | grep -E '^launcher-v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+          previous_commit=""
+          # shellcheck disable=SC2016 # the backticks are the notes' own, not a command
+          if [ -n "$previous_tag" ]; then
+            previous_commit=$(gh release view "$previous_tag" -R "$GITHUB_REPOSITORY" --json body --jq .body \
+              | sed -n 's/.*Launcher commit: `\([0-9a-f]\{40\}\)`.*/\1/p' | head -n 1)
+            [ -n "$previous_commit" ] || { echo "::error::$previous_tag names no launcher commit."; exit 1; }
+          fi
+          echo "PREVIOUS_TAG=$previous_tag" >> "$GITHUB_ENV"
+          python .github/scripts/launcher_release_notes.py --repo launcher --previous "$previous_commit" \
+            --upstream upstream/main --commit-url "https://github.com/$LAUNCHER_REPO/commit" --out "$RUNNER_TEMP/changes.md"
+          cat "$RUNNER_TEMP/changes.md"
+
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          commit=$(git -C launcher rev-parse HEAD)
+          # No patch host in the notes: the launcher carries it, a public page doesn't need it.
+          {
+            echo "## MU Cuto Launcher $VERSION (Windows)"
+            echo
+            echo "The launcher keeps the game up to date and starts it. The MU Cuto installer includes it; running launchers update themselves to this version."
+            echo
+            echo "- Launcher commit: \`$commit\` ([$LAUNCHER_REPO](https://github.com/$LAUNCHER_REPO/commit/$commit))"
+            echo "- Previous launcher release: ${PREVIOUS_TAG:-none}"
+            echo "- Released from this repository at \`$GITHUB_SHA\`"
+            echo
+            cat "$RUNNER_TEMP/changes.md"
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "launcher-v$VERSION" "out/launcher/$LAUNCHER_NAME.exe" \
+            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "MU Cuto Launcher $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: Upload the launcher to the patch folder
+        shell: bash
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        # The launcher first, its manifest last: a launcher that reads the new manifest finds the new file.
+        run: python .github/scripts/upload-patch-to-r2.py files "out/launcher/$LAUNCHER_NAME.exe" out/launcher/launcher.json
