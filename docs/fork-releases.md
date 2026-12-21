@@ -92,6 +92,25 @@ Their settings stay: the launcher points the client at the same `%APPDATA%\MuMai
 
 ## Release log
 
+### v1.51.0-cf.4
+
+Previous release: `v1.51.0-cf.3` (`a852f9a15`). Built from `main` at `89935627d`. Base: upstream `v1.51.0`, unchanged.
+8 commits (not counting merges), plus 5 merges: pull requests #11, #12, #13, #14 and #15. The game is the same as
+cf.3; the release is the first with the launcher.
+
+**Features**
+- The installer carries the MU Cuto launcher (`launcher-v1.0.0`), and its shortcuts start it: the launcher updates the
+  game from the patch folder of the download bucket, then starts it. The installer lets the players' accounts write
+  to the game folder, so the launcher needs no administrator rights (`77527e210`).
+
+**Other**
+- Launcher Release, and Player Release publishing the game update for the launcher (`77527e210`); the launcher's tests
+  run on Linux (`b8cb24f53`).
+- Release downloads uploaded to the R2 bucket's `downloads/` folder, the installer as
+  `MuCuto-Setup-<version>.exe` and the Android APK as `android-v<version>.apk` (`1c38cfa98`, `4920a2060`,
+  `f8173c478`, `b66bde095`); a workflow that uploads an already published release (`50a8cd30f`).
+- The cf.3 log entry (`f8ec7a6ad`).
+
 ### v1.51.0-cf.3
 
 Previous release: `v1.51.0-cf.2` (`fbd5b1f8a`). Built from `main` at `a852f9a15`. Base: upstream `v1.51.0`, unchanged.
