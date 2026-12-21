@@ -31,8 +31,29 @@ env:
   LAUNCHER_NAME: MuCuto
 
 jobs:
+  test:
+    name: Launcher tests
+    # On Linux: the launcher's tests expect Linux paths, as the original launcher runs them.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout the launcher
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.LAUNCHER_REPO }}
+          ref: ${{ inputs.ref }}
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test tests/Launcher.Core.Tests -c Release
+
   release:
     name: Windows launcher
+    needs: test
     # On Windows: the .NET SDK puts the icon into the .exe only when it builds on Windows.
     runs-on: windows-2025
     timeout-minutes: 40
@@ -77,10 +98,6 @@ jobs:
           count=$(grep -c 'https://patch.example.com/' "$config")
           [ "$count" -eq 3 ] || { echo "::error::Expected the 3 placeholder URLs in LauncherConfig.cs, found $count."; exit 1; }
           sed -i "s#https://patch.example.com/#${PUBLIC_URL%/}/patch/#g" "$config"
-
-      - name: Test
-        shell: bash
-        run: dotnet test launcher/tests/Launcher.Core.Tests -c Release
 
       - name: Publish the launcher
         shell: bash
