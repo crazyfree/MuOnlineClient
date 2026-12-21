@@ -7,6 +7,10 @@ With Combo disabled, an additional attack with neither Delay nor Condition enabl
 joins the primary in a round-robin rotation. No artificial delay is required.
 Clearing the additional slots keeps the primary-only behavior.
 
+The Summoner's Drain Life can be an attack skill too. The separate Drain Life
+setting is independent of it: it still casts Drain Life on the nearest monster
+whenever life falls to the healing threshold.
+
 The rotation skips skills that are not learned, are on cooldown, or do not
 meet their attribute or skill-use requirements. Selection does not start a
 cooldown. Mana and AG remain checked by the normal cast path, including automatic
