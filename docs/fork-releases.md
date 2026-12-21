@@ -44,6 +44,50 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 
 ## Release log
 
+### v1.51.0-cf.3
+
+Previous release: `v1.51.0-cf.2` (`fbd5b1f8a`). Built from `main` at `a852f9a15`. Base: upstream `v1.51.0`, unchanged.
+50 commits (not counting merges), plus 4 merges: pull requests #7, #8, #9 and #10. Pull request #8 carries 34 upstream
+fixes made after `v1.51.0`, picked one by one.
+
+**Features**
+- After logging out, signing back in works without restarting the game (`1dda73708`).
+
+**Fixes**
+- Chaos Weapon combination: the Chaos Machine asks for an excellent weapon or armour of level +4 or higher with a +4
+  option or higher, as the server requires (`bf812ca8c`).
+- MU Helper: the skill list shows over the party list, so skills can be picked in a party (`f67b1d8bf`); the
+  Summoner's Drain Life can be an attack skill (`15f085ec7`); the Helper starts again after a reconnect and stops in a
+  safe zone (`f6c47c401`); Attack Increase Mastery is cast as a buff (`ecd667f26`); Expansion of Wizardry is no
+  longer looked for on party members (`d295d5f94`); a refused combo step gives its turn to the next skill
+  (`a30af1c26`); the long range counterattack no longer leaves monsters in range (`8961739f1`).
+- Trade: the confirm button waits 1.5 seconds after a change instead of 6 (`b5f7d95c8`); the change warning only for
+  the Jewel of Guardian, the Cape of Lord and the Horn of Fenrir, not every item after them (`3987a3e60`,
+  `c7c4c4778`).
+- Friends: the chat server port comes from config.ini (`53a35e62e`); no friend request to your own character
+  (`20d3c4354`).
+- Skills: Beast Uppercut no longer crashes the game (`6c5097f19`, `0179b7f46`); Chain Drive and Killing Blow play
+  their blows and sounds without a target in view (`e1840f661`); Summoner casts keep the caster's own skill and colour
+  (`2afd7e0d4`, `dbad3e5b6`, `0199d96cb`); Berserker Proficiency counts as the Berserker buff (`0cabc403d`); the skill
+  list is replaced whole when a new one arrives (`10ee89fb0`); key 1 selects its skill right after entering the game
+  (`46e0ad18c`); the master skills read only the rows the server sent (`49c978412`).
+- Items: dropped items keep their sockets (`cd4868205`); the drop preview shows what the release really drops
+  (`a3aecb745`); the vault's list replaces what its grids showed (`770c8fa9a`).
+- A mounted character can't walk while teleporting (`93bea5df4`); the guild mark editor shows the colours the mark
+  draws (`19feb022c`); an event category of the cash shop starts on its first page (`5da2287bf`); the old message
+  box's middle is tiled, not stretched (`fc39083a2`); a frame whose vertices didn't reach the GPU draws nothing
+  (`93f6d3b5d`).
+
+**Other**
+- Faster rendering: the Enhanced look's lit shaders skip unused shadow and light work (`afcbf09c4`); unchanged
+  skinned uniforms are skipped again (`209d711e7`).
+- Trade warning rule moved to GameLogic with tests (`06123c0fa`, `cc82f98bb`); friend request moved out of the UI
+  (`90d52a054`); formatting (`c030688b8`, `e79a316a4`).
+- Player Release: always builds `main` (`e19d8ac6a`); the notes start from the previous player release, not the
+  Android app's (`8603a73b0`); the cf.2 log entry (`e81fe55fc`).
+- MU Cuto Android and iOS builds in CI (`8097cfec9`, `314722eee`, `59a867696` reverted by `b801a90f9`, `b64bedb04`,
+  `feb9dfad3`, `22fd2df18`, `294178eaf`). Not in the Windows client.
+
 ### v1.51.0-cf.2
 
 Previous release: `v1.51.0-cf.1`. Built from `main` at `fbd5b1f8a`. Base: upstream `v1.51.0`, unchanged.
