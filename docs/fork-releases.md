@@ -42,6 +42,29 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
    or port; the installer carries them.
 4. Add the release to the log below, in plain words for players.
 
+## Downloads on Cloudflare R2
+
+Both release workflows also put the download in the Cloudflare R2 bucket players download from, after the GitHub
+release is out (`.github/scripts/upload-to-r2.sh`):
+
+| Workflow | Versioned file | Always the newest |
+| --- | --- | --- |
+| Player Release | `windows/MuCuto-Setup-<version>.exe` | `windows/MuCuto-Setup-latest.exe` |
+| MU Cuto Android (releases only) | `android/mucuto-<version>.apk` | `android/mucuto-latest.apk` |
+
+A website can link the "latest" files: they change with every release and are cached for 5 minutes. The versioned
+files never change. The run's summary lists the links.
+
+It needs these repository secrets (Settings > Secrets and variables > Actions):
+
+- `R2_ACCOUNT_ID`: the Cloudflare account ID (R2 overview page).
+- `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`: an R2 API token with Object Read & Write on the bucket.
+- `R2_BUCKET`: the bucket's name.
+
+Optional repository variable `R2_PUBLIC_URL`: the bucket's public address, e.g. `https://download.example.com`, only
+to show full links in the run's summary. Without the secrets the upload is skipped with a warning, and the GitHub
+release still goes out. To upload an older release by hand, run the script with the same variables set.
+
 ## Release log
 
 ### v1.51.0-cf.3

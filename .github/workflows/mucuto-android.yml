@@ -9,6 +9,10 @@
 #                                                     or installed apps can't be updated)
 # Optional repository variables: ANDROID_APP_ID, ANDROID_APP_NAME, ANDROID_KEY_ALIAS, MU_CLIENT_VERSION,
 # MU_CLIENT_SERIAL.
+# A release also uploads its APK to the Cloudflare R2 bucket players download from, as android/mucuto-<version>.apk
+# and android/mucuto-latest.apk (.github/scripts/upload-to-r2.sh of this repository). Secrets: R2_ACCOUNT_ID,
+# R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET; optional variable R2_PUBLIC_URL. Without the secrets the upload
+# is skipped with a warning and the release still goes out. Release candidates are not uploaded.
 #
 # It only runs by hand (Actions > MU Cuto Android > Run workflow, or
 #   gh workflow run mucuto-android.yml -R crazyfree/MuOnlineClient -f ref=v1.0.3 -f release=true),
@@ -457,3 +461,26 @@ jobs:
           gh release create "android-v$VERSION" release/*.apk release/SHA256SUMS.txt \
             -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
             --title "MU Cuto Android $VERSION" --notes-file notes.md
+
+      - name: Checkout the upload script
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: _ci
+          sparse-checkout: .github/scripts
+
+      - name: Upload the APK to R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: |
+          # The one APK the release published, whatever its name (a promoted candidate keeps the build's).
+          apks=(release/*.apk)
+          if [ "${#apks[@]}" -ne 1 ] || [ ! -f "${apks[0]}" ]; then
+            echo "::error::Expected one APK in release/, found: ${apks[*]}"
+            exit 1
+          fi
+          _ci/.github/scripts/upload-to-r2.sh "${apks[0]}" android mucuto-latest.apk
