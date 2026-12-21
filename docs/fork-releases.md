@@ -47,13 +47,13 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 Both release workflows also put the download in the Cloudflare R2 bucket players download from, after the GitHub
 release is out (`.github/scripts/upload-to-r2.sh`):
 
-| Workflow | Versioned file | Always the newest |
-| --- | --- | --- |
-| Player Release | `downloads/MuCuto-Setup-<version>.exe` | `downloads/MuCuto-Setup-latest.exe` |
-| MU Cuto Android (releases only) | `downloads/android-v<version>.apk` | `downloads/android-latest.apk` |
+| Workflow | File in the bucket |
+| --- | --- |
+| Player Release | `downloads/MuCuto-Setup-<version>.exe` |
+| MU Cuto Android (releases only) | `downloads/android-v<version>.apk` |
 
-A website can link the "latest" files: they change with every release and are cached for 5 minutes. The versioned
-files never change. The run's summary lists the links.
+Only the release's own file is uploaded; there is no "latest" copy. A file never changes once uploaded. The run's
+summary lists the link.
 
 It needs these repository secrets (Settings > Secrets and variables > Actions):
 
@@ -66,8 +66,8 @@ to show full links in the run's summary. Without the secrets the upload is skipp
 release still goes out.
 
 To upload a release that is already published, without building it again, run the **Upload a release to R2**
-workflow with its tag (`v1.51.0-cf.3` or `android-v1.3.19`, uploaded as `downloads/android-v1.3.19.apk`). Turn off "Also make it the latest download" for an older
-release, so the latest file keeps pointing at the newest one.
+workflow with its tag (`v1.51.0-cf.3` or `android-v1.3.19`,
+uploaded as `downloads/android-v1.3.19.apk`).
 
 ## Release log
 
