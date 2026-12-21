@@ -9,8 +9,8 @@
 #                                                     or installed apps can't be updated)
 # Optional repository variables: ANDROID_APP_ID, ANDROID_APP_NAME, ANDROID_KEY_ALIAS, MU_CLIENT_VERSION,
 # MU_CLIENT_SERIAL.
-# A release also uploads its APK to the Cloudflare R2 bucket players download from, as download/mucuto-<version>.apk
-# and download/mucuto-latest.apk (.github/scripts/upload-to-r2.sh of this repository). Secrets: R2_ACCOUNT_ID,
+# A release also uploads its APK to the Cloudflare R2 bucket players download from, as downloads/android-v<version>.apk
+# and downloads/android-latest.apk (.github/scripts/upload-to-r2.sh of this repository). Secrets: R2_ACCOUNT_ID,
 # R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET; optional variable R2_PUBLIC_URL. Without the secrets the upload
 # is skipped with a warning and the release still goes out. Release candidates are not uploaded.
 #
@@ -471,6 +471,7 @@ jobs:
 
       - name: Upload the APK to R2
         env:
+          VERSION: ${{ needs.apk.outputs.version || needs.promote.outputs.version }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -483,4 +484,7 @@ jobs:
             echo "::error::Expected one APK in release/, found: ${apks[*]}"
             exit 1
           fi
-          _ci/.github/scripts/upload-to-r2.sh "${apks[0]}" download mucuto-latest.apk
+          # Named after the release tag in the bucket: android-v<version>.apk.
+          mkdir -p r2
+          cp "${apks[0]}" "r2/android-v$VERSION.apk"
+          _ci/.github/scripts/upload-to-r2.sh "r2/android-v$VERSION.apk" downloads android-latest.apk

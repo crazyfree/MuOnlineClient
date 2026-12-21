@@ -1,8 +1,8 @@
 # Copies the download of a release that is already published to Cloudflare R2, without building anything: for
 # releases made before the R2 upload existed, or to upload one again. Player Release and MU Cuto Android upload their
-# own releases by themselves. A Windows tag (v<version>) uploads MuCuto-Setup-<version>.exe, an Android
-# tag (android-v<version>) its APK, both to download/. "Also make it the latest" points the latest file at it too: leave it
-# off for an old release, so it does not replace the newest one. Secrets: see docs/fork-releases.md.
+# own releases by themselves. A Windows tag (v<version>) uploads MuCuto-Setup-<version>.exe, an Android tag
+# (android-v<version>) its APK as android-v<version>.apk, both to downloads/. "Also make it the latest" points the
+# latest file at it too: leave it off for an old release, so it does not replace the newest one. Secrets: see docs/fork-releases.md.
 name: Upload a release to R2
 
 on:
@@ -39,8 +39,8 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           case "$TAG" in
-            android-v*) pattern='*.apk'; folder=download; latest=mucuto-latest.apk ;;
-            v*) pattern="MuCuto-Setup-${TAG#v}.exe"; folder=download; latest=MuCuto-Setup-latest.exe ;;
+            android-v*) pattern='*.apk'; folder=downloads; latest=android-latest.apk ;;
+            v*) pattern="MuCuto-Setup-${TAG#v}.exe"; folder=downloads; latest=MuCuto-Setup-latest.exe ;;
             *) echo "::error::$TAG is neither a Windows (v...) nor an Android (android-v...) release tag."; exit 1 ;;
           esac
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern "$pattern" --dir release
@@ -49,7 +49,14 @@ jobs:
             echo "::error::Expected one file in release $TAG, found: ${files[*]}"
             exit 1
           fi
-          { echo "path=${files[0]}"; echo "folder=$folder"; echo "latest=$latest"; } >> "$GITHUB_OUTPUT"
+          file=${files[0]}
+          if [[ "$TAG" == android-v* ]]; then
+            # The bucket names an APK after its release tag: android-v<version>.apk.
+            mkdir -p r2
+            cp "$file" "r2/$TAG.apk"
+            file=r2/$TAG.apk
+          fi
+          { echo "path=$file"; echo "folder=$folder"; echo "latest=$latest"; } >> "$GITHUB_OUTPUT"
 
       - name: Upload it to R2
         env:
