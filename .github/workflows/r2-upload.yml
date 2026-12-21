@@ -1,0 +1,71 @@
+# Copies the download of a release that is already published to Cloudflare R2, without building anything: for
+# releases made before the R2 upload existed, or to upload one again. Player Release and MU Cuto Android upload their
+# own releases by themselves. A Windows tag (v<version>) uploads MuCuto-Setup-<version>.exe, an Android tag
+# (android-v<version>) its APK as android-v<version>.apk, both to downloads/. "Also make it the latest" points the
+# latest file at it too: leave it off for an old release, so it does not replace the newest one. Secrets: see docs/fork-releases.md.
+name: Upload a release to R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v1.51.0-cf.3 or android-v1.3.19
+        required: true
+        type: string
+      latest:
+        description: Also make it the latest download
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    name: Upload ${{ inputs.tag }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout the upload script
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Download the release file
+        id: file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          case "$TAG" in
+            android-v*) pattern='*.apk'; folder=downloads; latest=android-latest.apk ;;
+            v*) pattern="MuCuto-Setup-${TAG#v}.exe"; folder=downloads; latest=MuCuto-Setup-latest.exe ;;
+            *) echo "::error::$TAG is neither a Windows (v...) nor an Android (android-v...) release tag."; exit 1 ;;
+          esac
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern "$pattern" --dir release
+          files=(release/*)
+          if [ "${#files[@]}" -ne 1 ]; then
+            echo "::error::Expected one file in release $TAG, found: ${files[*]}"
+            exit 1
+          fi
+          file=${files[0]}
+          if [[ "$TAG" == android-v* ]]; then
+            # The bucket names an APK after its release tag: android-v<version>.apk.
+            mkdir -p r2
+            cp "$file" "r2/$TAG.apk"
+            file=r2/$TAG.apk
+          fi
+          { echo "path=$file"; echo "folder=$folder"; echo "latest=$latest"; } >> "$GITHUB_OUTPUT"
+
+      - name: Upload it to R2
+        env:
+          FILE: ${{ steps.file.outputs.path }}
+          FOLDER: ${{ steps.file.outputs.folder }}
+          LATEST: ${{ inputs.latest && steps.file.outputs.latest || '' }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: .github/scripts/upload-to-r2.sh "$FILE" "$FOLDER" "$LATEST"
