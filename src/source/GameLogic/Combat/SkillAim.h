@@ -61,6 +61,36 @@ namespace GameLogic::Combat::SkillAim
     }
 }
 
+// Skills that always land on their caster, whatever is selected or under the cursor. They take no aim, so no wall
+// between the hero and the cursor may make the hero walk before casting them.
+[[nodiscard]] constexpr bool IsCastOnCaster(int skill)
+{
+    switch (skill)
+    {
+    case AT_SKILL_SWELL_LIFE:
+    case AT_SKILL_SWELL_LIFE_STR:
+    case AT_SKILL_SWELL_LIFE_PROFICIENCY:
+    case AT_SKILL_INFINITY_ARROW:
+    case AT_SKILL_INFINITY_ARROW_STR:
+    case AT_SKILL_ADD_CRITICAL:
+    case AT_SKILL_ADD_CRITICAL_STR1:
+    case AT_SKILL_ADD_CRITICAL_STR2:
+    case AT_SKILL_ADD_CRITICAL_STR3:
+    case AT_SKILL_ALICE_BERSERKER:
+    case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
+    case AT_SKILL_ATT_UP_OURFORCES:
+    case AT_SKILL_HP_UP_OURFORCES:
+    case AT_SKILL_HP_UP_OURFORCES_STR:
+    case AT_SKILL_DEF_UP_OURFORCES:
+    case AT_SKILL_DEF_UP_OURFORCES_STR:
+    case AT_SKILL_DEF_UP_OURFORCES_MASTERY:
+        return true;
+    default:
+        return false;
+    }
+}
+
 // Moves `point` (x, y in world units) toward `origin` until it lies within
 // `rangeTiles` - 1 tiles, keeping its direction, so the centre of the tile it falls
 // on stays inside the range CheckTile tests. Returns whether it moved.

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "GameLogic/Combat/SkillExecution.h"
+#include "GameLogic/Combat/SkillAim.h"
 #include "GameLogic/Combat/ClassAttack.h"
 #include "GameLogic/Combat/CombatTarget.h"
 #include "GameLogic/Combat/SkillCast.h" // per-class executors this dispatches to
@@ -64,6 +65,39 @@ extern int g_iFollowCharacter;
 
 namespace GameLogic::Combat
 {
+namespace
+{
+// The Knight-family skills SkillWarrior may start while the caster rides a mount.
+bool IsWarriorSkillUsableWhileRiding(ActionSkillType skill)
+{
+    switch (skill)
+    {
+    case AT_SKILL_CHAOTIC_DISEIER:
+    case AT_SKILL_IMPALE:
+    case AT_SKILL_RIDER:
+    case AT_SKILL_DEATHSTAB:
+    case AT_SKILL_DEATHSTAB_STR:
+    case AT_SKILL_FORCE:
+    case AT_SKILL_FORCE_WAVE:
+    case AT_SKILL_FORCE_WAVE_STR:
+    case AT_SKILL_FIREBURST:
+    case AT_SKILL_FIREBURST_STR:
+    case AT_SKILL_FIREBURST_MASTERY:
+    case AT_SKILL_EARTHSHAKE:
+    case AT_SKILL_EARTHSHAKE_STR:
+    case AT_SKILL_EARTHSHAKE_MASTERY:
+    case AT_SKILL_THUNDER_STRIKE:
+    case AT_SKILL_SPACE_SPLIT:
+    case AT_SKILL_PLASMA_STORM_FENRIR:
+    case AT_SKILL_FIRE_SCREAM:
+    case AT_SKILL_FIRE_SCREAM_STR:
+        return true;
+    default:
+        return false;
+    }
+}
+} // namespace
+
 bool CanExecuteSkill(CHARACTER* c, ActionSkillType Skill, float Distance)
 {
     OBJECT* o = &c->Object;
@@ -301,7 +335,9 @@ int ExecuteSkill(CHARACTER* c, ActionSkillType Skill, float Distance)
         return 0;
     }
 
-    if (ClassIndex != CLASS_WIZARD)
+    // A skill that lands on its caster takes no aim: aiming it at the selection or the cursor would walk the hero
+    // there whenever a wall stands in between.
+    if (ClassIndex != CLASS_WIZARD && !SkillAim::IsCastOnCaster(Skill))
     {
         CheckTarget(c, Skill, Distance);
 
@@ -314,41 +350,8 @@ int ExecuteSkill(CHARACTER* c, ActionSkillType Skill, float Distance)
                     || ClassIndex == CLASS_DARK_LORD
                     || ClassIndex == CLASS_RAGEFIGHTER)
                 {
-                    bool bOk = false;
-                    if (!GameLogic::Items::IsRideableMountModel(c->Helper.Type))
-                    {
-                        bOk = true;
-                    }
-                    else
-                    {
-                        switch (Skill)
-                        {
-                        case AT_SKILL_CHAOTIC_DISEIER:
-                        case AT_SKILL_IMPALE:
-                        case AT_SKILL_RIDER:
-                        case AT_SKILL_DEATHSTAB:
-                        case AT_SKILL_DEATHSTAB_STR:
-                        case AT_SKILL_FORCE:
-                        case AT_SKILL_FORCE_WAVE:
-                        case AT_SKILL_FORCE_WAVE_STR:
-                        case AT_SKILL_FIREBURST:
-                        case AT_SKILL_FIREBURST_STR:
-                        case AT_SKILL_FIREBURST_MASTERY:
-                        case AT_SKILL_EARTHSHAKE:
-                        case AT_SKILL_EARTHSHAKE_STR:
-                        case AT_SKILL_EARTHSHAKE_MASTERY:
-                        case AT_SKILL_THUNDER_STRIKE:
-                        case AT_SKILL_SPACE_SPLIT:
-                        case AT_SKILL_PLASMA_STORM_FENRIR:
-                        case AT_SKILL_FIRE_SCREAM:
-                        case AT_SKILL_FIRE_SCREAM_STR:
-                            bOk = true;
-                            break;
-                        default:
-                            break;
-                        }
-                    }
-
+                    const bool bOk = !GameLogic::Items::IsRideableMountModel(c->Helper.Type) ||
+                                     IsWarriorSkillUsableWhileRiding(Skill);
                     if (bOk)
                     {
                         g_MovementSkill.m_bMagic = TRUE;

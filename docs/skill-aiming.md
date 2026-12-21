@@ -21,6 +21,19 @@ Some skills only take a *direction* from the cursor: they fire toward it or arou
   - Summoner: Lightning Shock.
   - Including their strengthened and mastery versions.
 
-Skills cast on a chosen creature or spot (Decay, Ice Storm, Nova, buffs and heals) keep their range: beyond it the hero walks closer first.
+Skills cast on a chosen creature or spot (Decay, Ice Storm, Nova, heals and buffs given to another character) keep their range: beyond it the hero walks closer first.
 
 **Original S6 client:** holding a direction skill on the ground beyond its range did nothing, or walked the hero to the cursor and left them standing there with the button held. Party members and NPCs under the cursor stopped the skill the same way. Other MU clients keep firing, which is what this matches.
+
+## Buffs that land on their caster
+
+Some buffs always land on the caster, whatever is selected or under the cursor. They take no aim, so the hero casts them where they stand:
+
+- Dark Knight: Swell Life.
+- Fairy Elf: Infinity Arrow.
+- Dark Lord: Critical Damage Increase.
+- Summoner: Berserker.
+- Rage Fighter: Increase Attack, Increase Health, Increase Defense.
+- Including their strengthened and mastery versions.
+
+Before, these buffs were aimed at the selected character, or at the ground under the cursor, like an attack. When a wall, tree or other obstacle stood between the hero and that point, the hero walked to it before casting. With the MU Helper this happened with the last monster it attacked, so the hero could wander away from the training spot buff after buff.
