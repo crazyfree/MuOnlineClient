@@ -257,6 +257,28 @@ TEST_CASE("A buff that cannot be cast does not starve later helper actions [help
     CHECK(submittedCasts[1].first == Primary);
 }
 
+TEST_CASE("The helper casts Berserker Proficiency as a buff [helper_actions]")
+{
+    HelperActionFixture fixture;
+    auto config = MUHelper::g_MuHelper.GetConfig();
+    config.aiBuff = {AT_SKILL_BerserkerProficiency, 0, 0};
+    MUHelper::g_MuHelper.Load(config);
+    fixture.Tick();
+    REQUIRE_FALSE(submittedCasts.empty());
+    CHECK(submittedCasts[0].first == AT_SKILL_BerserkerProficiency);
+}
+
+TEST_CASE("The helper casts Attack Increase Mastery as a buff [helper_actions]")
+{
+    HelperActionFixture fixture;
+    auto config = MUHelper::g_MuHelper.GetConfig();
+    config.aiBuff = {AT_SKILL_ATTACK_MASTERY, 0, 0};
+    MUHelper::g_MuHelper.Load(config);
+    fixture.Tick();
+    REQUIRE_FALSE(submittedCasts.empty());
+    CHECK(submittedCasts[0].first == AT_SKILL_ATTACK_MASTERY);
+}
+
 TEST_CASE("Starting the helper finds monsters that were already in view [helper_actions]")
 {
     HelperActionFixture fixture;
@@ -323,6 +345,38 @@ TEST_CASE("A monster standing out of hunting range is attacked again once back i
     fixture.Tick();
     REQUIRE_FALSE(submittedCasts.empty());
     CHECK(submittedCasts.back().second == 123);
+}
+
+TEST_CASE("The long range counterattack does not leave monsters in range for a far attacker [helper_actions]")
+{
+    HelperActionFixture fixture;
+    MUHelper::ConfigData config = MUHelper::g_MuHelper.GetConfig();
+    config.bLongRangeCounterAttack = true;
+    MUHelper::g_MuHelper.Load(config);
+    const auto place = [&](int index, int key, int tileX, bool attacking)
+    {
+        auto& monster = fixture.characters[index];
+        monster.Key = key;
+        monster.Object.Live = true;
+        monster.Object.Kind = KIND_MONSTER;
+        monster.PositionX = monster.TargetX = tileX;
+        monster.PositionY = monster.TargetY = HeroRow;
+        MUHelper::g_MuHelper.AddTarget(key, attacking);
+    };
+    place(1, 124, HeroTile + 1, true);
+    place(2, 125, HeroTile + 20, true);
+    place(3, 126, HeroTile + 15, true);
+
+    fixture.Tick();
+    REQUIRE(submittedCasts.size() == 1);
+    CHECK(submittedCasts[0].second == 123);
+
+    // With nothing left in range, the counterattack goes for the nearest attacker.
+    MUHelper::g_MuHelper.DeleteTarget(123);
+    MUHelper::g_MuHelper.DeleteTarget(124);
+    fixture.Tick();
+    REQUIRE(submittedCasts.size() == 2);
+    CHECK(submittedCasts[1].second == 126);
 }
 
 TEST_CASE("An unreachable monster waits out a cooldown while a reachable one is attacked [helper_actions]")

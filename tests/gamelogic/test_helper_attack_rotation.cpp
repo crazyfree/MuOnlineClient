@@ -1027,3 +1027,39 @@ TEST_CASE("A refused conditional skill yields to the rotation for a helper secon
     }
     CHECK(fixture.Select(4, 5) != ExtraOne);
 }
+
+TEST_CASE("A refused combo step gives its turn to the next one [helper_rotation]")
+{
+    using GameLogic::Automation::ComboSequence;
+    using GameLogic::Automation::SkillResult;
+
+    ComboSequence combo;
+    combo.Complete(SkillResult::Cast);
+    REQUIRE(combo.Step() == 1);
+    // Refused for good (range, weapon, cooldown): retried alone, it stood the hero among the monsters.
+    combo.Complete(SkillResult::Refused);
+    CHECK(combo.Step() == 2);
+    combo.Complete(SkillResult::Cast);
+    CHECK(combo.Step() == 0);
+}
+
+TEST_CASE("A combo step waits for a swing or a walk, and gives up on one that never casts [helper_rotation]")
+{
+    using GameLogic::Automation::ComboSequence;
+    using GameLogic::Automation::SkillResult;
+
+    ComboSequence combo;
+    for (int i = 0; i < 10; ++i)
+    {
+        combo.Complete(SkillResult::Busy);
+        combo.Complete(SkillResult::Approaching);
+    }
+    CHECK(combo.Step() == 0);
+    for (int i = 0; i < 3; ++i)
+        combo.Complete(SkillResult::NotReady);
+    CHECK(combo.Step() == 0);
+    combo.Complete(SkillResult::NotReady);
+    CHECK(combo.Step() == 1);
+    combo.Reset();
+    CHECK(combo.Step() == 0);
+}

@@ -82,7 +82,9 @@ bool CMuHelperSkillPicker::Render()
 
 float CMuHelperSkillPicker::GetLayerDepth()
 {
-    return 5.2f;
+    // Over the party list (5.4), so its icons take the click: mu_helper_skill_picker.rml in
+    // UI/RmlBridge/RmlStackingOrder.cpp.
+    return 5.5f;
 }
 
 void CMuHelperSkillPicker::FilterByAttackSkills()
@@ -233,6 +235,7 @@ bool CMuHelperSkillPicker::IsBuffSkill(int iSkillType)
     // Summoner
     case AT_SKILL_ALICE_BERSERKER:
     case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
     case AT_SKILL_ALICE_THORNS:
     // RF
     case AT_SKILL_ATT_UP_OURFORCES:
