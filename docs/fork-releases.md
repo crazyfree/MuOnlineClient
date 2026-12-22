@@ -92,6 +92,32 @@ Their settings stay: the launcher points the client at the same `%APPDATA%\MuMai
 
 ## Release log
 
+### v1.51.0-cf.6
+
+Previous release: `v1.51.0-cf.5` (`981fdba2a`). Built from `main` at `849f1b42a`. Base: upstream `v1.51.0`, unchanged.
+1 commit (not counting merges), plus 1 merge: pull request #19. The macOS CI build of #19 did not run (no GitHub macOS
+runner was free); Windows and Linux built and passed their tests.
+
+**Fixes**
+- Skills ask for the level and energy the server asks for, so the client no longer blocks casts the server allows
+  (Fire Scream below level 102, Inferno below 724 energy) or lets through casts it refuses (most Elf summons). The
+  Portuguese and Spanish skill files get the same numbers (`5cad8e36d`).
+
+### v1.51.0-cf.5
+
+Previous release: `v1.51.0-cf.4` (`89935627d`). Built from `main` at `981fdba2a`. Base: upstream `v1.51.0`, unchanged.
+3 commits (not counting merges), plus 2 merges: pull requests #16 and #17. The macOS CI build of #17 did not run (no
+GitHub macOS runner was free); Windows and Linux built and passed their tests.
+
+**Fixes**
+- Self buffs are cast where the hero stands: Swell Life, Infinity Arrow, Critical Damage Increase, Berserker and the
+  Rage Fighter's Increase Attack, Health and Defense no longer walk the hero toward the selected monster or the cursor
+  when a wall is in between, which could take the MU Helper far from its training spot (`76383c22c`).
+
+**Other**
+- The riding-skill check in skill casting moves into its own function, unchanged (`6a1686ade`).
+- The cf.4 log entry (`2d3b46539`).
+
 ### v1.51.0-cf.4
 
 Previous release: `v1.51.0-cf.3` (`a852f9a15`). Built from `main` at `89935627d`. Base: upstream `v1.51.0`, unchanged.
