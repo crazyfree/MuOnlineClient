@@ -92,6 +92,17 @@ Their settings stay: the launcher points the client at the same `%APPDATA%\MuMai
 
 ## Release log
 
+### v1.51.0-cf.6
+
+Previous release: `v1.51.0-cf.5` (`981fdba2a`). Built from `main` at `849f1b42a`. Base: upstream `v1.51.0`, unchanged.
+1 commit (not counting merges), plus 1 merge: pull request #19. The macOS CI build of #19 did not run (no GitHub macOS
+runner was free); Windows and Linux built and passed their tests.
+
+**Fixes**
+- Skills ask for the level and energy the server asks for, so the client no longer blocks casts the server allows
+  (Fire Scream below level 102, Inferno below 724 energy) or lets through casts it refuses (most Elf summons). The
+  Portuguese and Spanish skill files get the same numbers (`5cad8e36d`).
+
 ### v1.51.0-cf.5
 
 Previous release: `v1.51.0-cf.4` (`89935627d`). Built from `main` at `981fdba2a`. Base: upstream `v1.51.0`, unchanged.
