@@ -28,6 +28,10 @@ namespace GameConfigValidation
 {
 int ValidateServerPort(int value, int defaultPort);
 std::wstring ValidateServerIP(const std::wstring& value, const std::wstring& defaultIP);
+// The address to connect to instead of the player's `saved` one: `shipped` when `saved` is the `retired` address
+// of an earlier release (in any case), otherwise `saved`. Without a shipped or a retired address `saved` stays.
+std::wstring ReplaceRetiredServerIP(const std::wstring& saved, const std::wstring& shipped,
+                                    const std::wstring& retired);
 // A ws:// or wss:// address with a host (and a 1-65535 port if it names one), trimmed;
 // anything else is empty (no relay: connect over TCP).
 std::wstring ValidateRelay(const std::wstring& value);

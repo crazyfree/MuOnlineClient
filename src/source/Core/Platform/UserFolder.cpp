@@ -120,9 +120,9 @@ bool CommitUserFiles()
     return true;
 }
 
-std::optional<std::string> ClientNameFromDefaults(std::string_view defaultsIni)
+std::string ValueFromDefaults(std::string_view defaultsIni, std::string_view section, std::string_view key)
 {
-    bool inClientSection = false;
+    bool inSection = false;
     while (!defaultsIni.empty())
     {
         const std::size_t end = defaultsIni.find('\n');
@@ -131,25 +131,30 @@ std::optional<std::string> ClientNameFromDefaults(std::string_view defaultsIni)
 
         if (line.size() >= 2 && line.front() == '[' && line.back() == ']')
         {
-            inClientSection = EqualsIgnoringAsciiCase(TrimAsciiWhitespace(line.substr(1, line.size() - 2)), "Client");
+            inSection = EqualsIgnoringAsciiCase(TrimAsciiWhitespace(line.substr(1, line.size() - 2)), section);
             continue;
         }
         const std::size_t equals = line.find('=');
-        if (inClientSection && equals != std::string_view::npos &&
-            EqualsIgnoringAsciiCase(TrimAsciiWhitespace(line.substr(0, equals)), "Name"))
+        if (inSection && equals != std::string_view::npos &&
+            EqualsIgnoringAsciiCase(TrimAsciiWhitespace(line.substr(0, equals)), key))
         {
-            const std::string_view name = TrimAsciiWhitespace(line.substr(equals + 1));
-            if (IsPlainFolderName(name))
-            {
-                return std::string(name);
-            }
-            if (!name.empty())
-            {
-                mu::log::Get("core")->warn("{}: [Client] Name is not a plain folder name; using the install's own",
-                                           ShippedDefaultsFile);
-            }
-            return std::nullopt;
+            return std::string(TrimAsciiWhitespace(line.substr(equals + 1)));
         }
+    }
+    return {};
+}
+
+std::optional<std::string> ClientNameFromDefaults(std::string_view defaultsIni)
+{
+    std::string name = ValueFromDefaults(defaultsIni, "Client", "Name");
+    if (IsPlainFolderName(name))
+    {
+        return name;
+    }
+    if (!name.empty())
+    {
+        mu::log::Get("core")->warn("{}: [Client] Name is not a plain folder name; using the install's own",
+                                   ShippedDefaultsFile);
     }
     return std::nullopt;
 }

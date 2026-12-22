@@ -6,7 +6,8 @@
 # own MU Online client.
 #
 # The client creates each player's config.ini in %APPDATA%\MuMain\<Client Name>\ from config.ini.template on its
-# first start and never overwrites it, so a changed server address reaches only new players. [Client] Name is fixed,
+# first start and never overwrites it, so a changed server address reaches only new players, and those whose saved
+# address is the template's RetiredServerIP (RETIRED_SERVER_HOST below). [Client] Name is fixed,
 # so a player's settings and remembered login stay across updates and install folders.
 #
 # The installer carries the MU Cuto launcher (MuCuto.exe, the newest launcher-v* release of Launcher Release), and its
@@ -30,8 +31,7 @@ on:
         description: Release version, the upstream version it is built on and this fork's release number on it, e.g. 1.51.0-cf.1 (the tag is v<version>)
         required: true
       server_host:
-        description: Connect server host name or IP
-        default: mucuto.com
+        description: Address the game connects to, the one of the last release. Not the website's name, its proxy passes no game traffic
         required: true
       server_port:
         description: Connect server port
@@ -55,6 +55,9 @@ permissions:
 
 env:
   APP_NAME: MuCuto
+  # Shipped by 1.51.0-cf.6 by mistake: the website's name, where no connect server answers. The game replaces it in the
+  # config.ini of the players who have it.
+  RETIRED_SERVER_HOST: mucuto.com
   BUILD_DIR: out/build/player-x64-release
 
 jobs:
@@ -79,8 +82,9 @@ jobs:
           # Always with -cf.<n>: a bare 1.51.0 would be upstream's own tag.
           if ($env:VERSION -notmatch '^\d+\.\d+\.\d+-cf\.\d+$') { throw "Version must look like 1.51.0-cf.1." }
           if ($env:SERVER_HOST -notmatch '^[A-Za-z0-9.-]+$') {
-            throw "Server host must be a host name or IP without a scheme (mucuto.com, not https://mucuto.com)."
+            throw "Server host must be a host name or IP without a scheme (play.example.com, not https://play.example.com)."
           }
+          if ($env:SERVER_HOST -eq $env:RETIRED_SERVER_HOST) { throw "No connect server answers at the website's name." }
           if ($env:SERVER_PORT -notmatch '^\d{1,5}$' -or [int]$env:SERVER_PORT -gt 65535) { throw "Bad port." }
           if ($env:LOCALE -notmatch '^[A-Za-z]{2}(-[A-Za-z]{2})?$') { throw "Bad locale." }
           if ($env:DATA_LANGUAGE -notmatch '^[A-Z][a-z]{2}$') { throw "Data language must look like Eng or Vie." }
@@ -88,6 +92,34 @@ jobs:
             throw "Release v$env:VERSION exists already."
           }
           exit 0
+
+      # An installer with a wrong address shows an empty server list, and the game keeps that address in config.ini.
+      - name: Check that the connect server answers
+        shell: pwsh
+        env:
+          SERVER_HOST: ${{ inputs.server_host }}
+          SERVER_PORT: ${{ inputs.server_port }}
+        run: |
+          $client = [Net.Sockets.TcpClient]::new()
+          try {
+            if (-not $client.ConnectAsync($env:SERVER_HOST, [int]$env:SERVER_PORT).Wait(15000)) { throw "Timed out." }
+            $stream = $client.GetStream()
+            $stream.ReadTimeout = 15000
+            # The request for the server list; the answer is a C2 packet with the same code, F4 06, after the greeting.
+            $stream.Write([byte[]](0xC1, 0x04, 0xF4, 0x06), 0, 4)
+            $buffer = [byte[]]::new(1024)
+            $received = ""
+            while ($received -notmatch 'C2-..-..-F4-06') {
+              $count = $stream.Read($buffer, 0, $buffer.Length)
+              if ($count -eq 0) { throw "It closed the connection." }
+              $received += [BitConverter]::ToString($buffer, 0, $count) + "-"
+            }
+            Write-Host "The connect server sent its server list."
+          } catch {
+            throw "No server list from the connect server at the given address: $($_.Exception.Message)"
+          } finally {
+            $client.Dispose()
+          }
 
       - name: Checkout main
         uses: actions/checkout@v7
@@ -215,6 +247,7 @@ jobs:
           $set = @{
             "Name"       = $env:APP_NAME
             "ServerIP"   = $env:SERVER_HOST
+            "RetiredServerIP" = $env:RETIRED_SERVER_HOST
             "ServerPort" = $env:SERVER_PORT
             "Locale"     = $env:LOCALE
             "Language"   = $env:DATA_LANGUAGE

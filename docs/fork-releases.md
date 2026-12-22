@@ -34,7 +34,8 @@ The installers before this scheme were `client-v1.0.0` to `client-v1.0.3`, built
 1. CI green on the commit to release.
 2. Actions > Player Release > Run workflow, from `main`: version `<upstream>-cf.<n>`, and the server, locale and data
    language of the last release. It always builds `main`, the commit the run was started on, and refuses to run from
-   another branch.
+   another branch. The server is the address the game connects to, not the website's name: the website's proxy passes no
+   game traffic. The run stops when no connect server answers there.
 3. The workflow writes the notes: how to install, the commit it was built from, and every change since the previous
    player release, the newest `v<upstream>-cf.<n>` (the Android app's `android-v*` releases don't count)
    (`.github/player-release/release_changes.py`): each commit under Features (`feat`), Fixes (`fix`) or Other,
