@@ -260,6 +260,9 @@ private:
     // A missing config.ini: a copy of the one an older client kept next to the executable, else of the shipped
     // defaults.
     void SeedFromExecutableFolder(const std::filesystem::path& legacyConfig) const;
+    // Gives a player who saved an address this client no longer uses the shipped one (RetiredServerIP of the shipped
+    // defaults).
+    void ReplaceRetiredServer();
 
     void LoadRenderSettings();
     void SaveRenderSettings();

@@ -22,6 +22,9 @@ const std::filesystem::path& UserFolder();
 // The target's folder for `clientName`, from the adapter its CMake picks (MU_TARGET_ADAPTERS); empty when it has none.
 std::filesystem::path TargetUserFolder(std::string_view clientName);
 
+// The value of `key` in `section` of the shipped defaults, without surrounding blanks; empty when it has none.
+std::string ValueFromDefaults(std::string_view defaultsIni, std::string_view section, std::string_view key);
+
 // The shipped defaults' [Client] Name, a distributor's fixed name for its client; nullopt when it is missing, empty or
 // not a plain folder name.
 std::optional<std::string> ClientNameFromDefaults(std::string_view defaultsIni);

@@ -50,6 +50,11 @@ std::wstring ValidateServerIP(const std::wstring& value, const std::wstring& def
     return value.substr(first, last - first + 1);
 }
 
+std::wstring ReplaceRetiredServerIP(const std::wstring& saved, const std::wstring& shipped, const std::wstring& retired)
+{
+    return !shipped.empty() && !retired.empty() && EqualsSettingName(saved, retired) ? shipped : saved;
+}
+
 std::wstring ValidateRelay(const std::wstring& value)
 {
     std::wstring relay = ValidateServerIP(value, L"");

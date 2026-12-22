@@ -74,6 +74,18 @@ TEST_CASE("No name, or one that isn't a plain folder name, leaves it to the inst
     CHECK_FALSE(ClientNameFromDefaults("[Client]\nName=.hidden\n"));
 }
 
+TEST_CASE("A value of the shipped defaults is read from its own section [core][user_folder]")
+{
+    using Core::Platform::ValueFromDefaults;
+    constexpr const char* Defaults = "[Client]\r\nServerIP=wrong\r\n[CONNECTION SETTINGS]\r\n; ServerIP=comment\r\n"
+                                     "ServerIP= 192.0.2.1 \r\nRetiredServerIP=old.example.com\r\nRelay=\r\n";
+    CHECK(ValueFromDefaults(Defaults, "CONNECTION SETTINGS", "ServerIP") == "192.0.2.1");
+    CHECK(ValueFromDefaults(Defaults, "Connection Settings", "retiredserverip") == "old.example.com");
+    CHECK(ValueFromDefaults(Defaults, "CONNECTION SETTINGS", "Relay").empty());
+    CHECK(ValueFromDefaults(Defaults, "UI", "ServerIP").empty());
+    CHECK(ValueFromDefaults("", "UI", "ServerIP").empty());
+}
+
 TEST_CASE("An install without a name gets its folder's name and a hash of its path [core][user_folder]")
 {
     using Core::Platform::InstallFolderName;

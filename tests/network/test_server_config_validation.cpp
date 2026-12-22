@@ -216,3 +216,13 @@ TEST_CASE("the config file is the one beside the executable unless MU_CONFIG_PAT
     CHECK(GameConfigValidation::ResolveConfigPath(directory, "runs/viewer-config.ini") ==
           std::filesystem::path("runs/viewer-config.ini"));
 }
+
+TEST_CASE("a saved address that was retired becomes the shipped one, any other stays [network][server-config]")
+{
+    using GameConfigValidation::ReplaceRetiredServerIP;
+    CHECK(ReplaceRetiredServerIP(L"old.example.com", L"192.0.2.1", L"old.example.com") == L"192.0.2.1");
+    CHECK(ReplaceRetiredServerIP(L"OLD.example.com", L"192.0.2.1", L"old.example.com") == L"192.0.2.1");
+    CHECK(ReplaceRetiredServerIP(L"play.example.com", L"192.0.2.1", L"old.example.com") == L"play.example.com");
+    CHECK(ReplaceRetiredServerIP(L"localhost", L"192.0.2.1", L"") == L"localhost");
+    CHECK(ReplaceRetiredServerIP(L"old.example.com", L"", L"old.example.com") == L"old.example.com");
+}

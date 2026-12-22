@@ -111,6 +111,7 @@ void GameConfig::Load()
 
     m_serverIP = GameConfigValidation::ValidateServerIP(
         ReadString(CfgSectionConnectionSettings, CfgKeyServerIP, CfgDefaultServerIP), CfgDefaultServerIP);
+    ReplaceRetiredServer();
     m_serverPort = GameConfigValidation::ValidateServerPort(
         ReadInt(CfgSectionConnectionSettings, CfgKeyServerPort, CfgDefaultServerPort), CfgDefaultServerPort);
     m_chatServerPort = GameConfigValidation::ValidateServerPort(
@@ -153,6 +154,28 @@ void GameConfig::Load()
     RemoveObsoleteKey(CfgSectionRender,   L"CoreProfile");    // OpenGL context flag, unused since SDL GPU
     RemoveObsoleteSection(CfgSectionGraphics);                // empty after RenderTextType + ColorDepth removal
     RemoveObsoleteSection(L"PARTITION");                      // launcher metadata, never read by client
+}
+
+void GameConfig::ReplaceRetiredServer()
+{
+    using Core::Platform::ValueFromDefaults;
+    const std::string defaults = Content::ReadFile(Core::Platform::ShippedDefaultsFile).value_or("");
+    // Host names and IP addresses are ASCII.
+    const auto shipped = [&defaults](const char* key)
+    {
+        const std::string value = ValueFromDefaults(defaults, "CONNECTION SETTINGS", key);
+        return std::wstring(value.begin(), value.end());
+    };
+    const std::wstring server =
+        GameConfigValidation::ReplaceRetiredServerIP(m_serverIP, shipped("ServerIP"), shipped("RetiredServerIP"));
+    if (server == m_serverIP)
+    {
+        return;
+    }
+    m_serverIP = server;
+    WriteString(CfgSections::CfgSectionConnectionSettings, CfgKeys::CfgKeyServerIP, m_serverIP);
+    mu::log::Get("core")->info("config.ini: the saved server address is retired; using the one in {}",
+                               Core::Platform::ShippedDefaultsFile);
 }
 
 void GameConfig::Save()
