@@ -96,6 +96,21 @@ Their settings stay: the launcher points the client at the same `%APPDATA%\MuMai
 
 ## Release log
 
+### v1.51.0-cf.7
+
+Previous release: `v1.51.0-cf.6` (`849f1b42a`). Built from `main` at `329e8275d`. Base: upstream `v1.51.0`, unchanged.
+4 commits (not counting merges), plus 3 merges: pull requests #20 (with #18), #21 and #22. The macOS CI build of #22 did
+not run (no GitHub macOS runner was free); Windows and Linux built and passed their tests.
+
+**Fixes**
+- New players see the server list again: cf.6 shipped a server address where no game server answers. Players who
+  started on cf.6 have it corrected at the next start (`8c5b97838`).
+
+**Other**
+- Player Release stops when no connect server answers at the given address, and has no default address (`8c5b97838`).
+- The installer has one fixed name in the download bucket, replaced by each release (`e481e89fa`).
+- The cf.5 and cf.6 entries of this log (`bd3914777`, `2e47ef0db`).
+
 ### v1.51.0-cf.6
 
 Previous release: `v1.51.0-cf.5` (`981fdba2a`). Built from `main` at `849f1b42a`. Base: upstream `v1.51.0`, unchanged.
