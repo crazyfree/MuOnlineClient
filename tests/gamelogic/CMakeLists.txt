@@ -252,6 +252,19 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME test_skill_requirements
+    SOURCES
+        test_skill_requirements.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS
+        MuClient
+)
+target_compile_definitions(test_skill_requirements PRIVATE
+    MU_TEST_DATA_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data"
+    MU_TEST_SERVER_SKILL_REQUIREMENTS="${CMAKE_SOURCE_DIR}/tests/data/server_skill_requirements.csv"
+)
+
+mu_add_test(
     NAME test_teleport_state
     SOURCES
         test_teleport_state.cpp
