@@ -1,0 +1,289 @@
+number,level,energy,leadership,name
+1,0,140,0,Poison
+2,0,104,0,Meteorite
+3,0,72,0,Lightning
+4,0,40,0,Fire Ball
+5,0,160,0,Flame
+6,0,88,0,Teleport
+7,0,120,0,Ice
+8,0,180,0,Twister
+9,0,220,0,Evil Spirit
+10,0,260,0,Hellfire
+11,0,56,0,Power Wave
+12,0,345,0,Aqua Beam
+13,0,436,0,Cometfall
+14,0,578,0,Inferno
+15,0,644,0,Teleport Ally
+16,0,408,0,Soul Barrier
+17,0,0,0,Energy Ball
+18,0,0,0,Defense
+19,0,0,0,Falling Slash
+20,0,0,0,Lunge
+21,0,0,0,Uppercut
+22,0,0,0,Cyclone
+23,0,0,0,Slash
+24,0,0,0,Triple Shot
+26,0,52,0,Heal
+27,0,72,0,Greater Defense
+28,0,92,0,Greater Damage
+30,0,30,0,Summon Goblin
+31,0,170,0,Summon Stone Golem
+32,0,190,0,Summon Assassin
+33,0,230,0,Summon Elite Yeti
+34,0,250,0,Summon Dark Knight
+35,0,260,0,Summon Bali
+36,0,280,0,Summon Soldier
+38,0,953,0,Decay
+39,0,849,0,Ice Storm
+40,100,1052,0,Nova
+41,0,0,0,Twisting Slash
+42,170,0,0,Rageful Blow
+43,160,0,0,Death Stab
+44,0,0,0,Crescent Moon Slash
+45,0,0,0,Lance
+46,0,0,0,Starfall
+47,28,0,0,Impale
+48,120,0,0,Swell Life
+49,110,0,0,Fire Breath
+50,60,100,0,Flame of Evil (Monster)
+51,0,0,0,Ice Arrow
+52,130,0,0,Penetration
+55,0,0,0,Fire Slash
+56,0,0,0,Power Slash
+57,0,0,0,Spiral Slash
+58,100,1052,0,Nova (Start)
+60,0,0,0,Force
+61,0,79,0,Fire Burst
+62,0,0,0,Earthshake
+63,0,153,400,Summon
+64,0,102,300,Increase Critical Damage
+65,0,126,340,Electric Spike
+66,0,0,0,Force Wave
+67,0,0,0,Stun
+68,0,0,0,Cancel Stun
+69,0,0,0,Swell Mana
+70,0,0,0,Invisibility
+71,0,0,0,Cancel Invisibility
+72,0,0,0,Abolish Magic
+73,0,0,0,Mana Rays
+74,0,0,0,Fire Blast
+76,110,0,0,Plasma Storm
+77,220,0,0,Infinity Arrow
+78,0,150,70,Fire Scream
+79,0,0,0,Explosion
+150,0,0,0,Generic Monster Skill
+200,0,90,0,Summon Monster
+201,0,90,0,Magic Attack Immunity
+202,0,90,0,Physical Attack Immunity
+203,0,90,0,Potion of Bless
+204,0,90,0,Potion of Soul
+210,0,0,0,Spell of Protection
+211,0,0,0,Spell of Restriction
+212,0,0,0,Spell of Pursuit
+213,0,0,0,Shield-Burn
+214,0,150,0,Drain Life
+215,0,245,0,Chain Lightning
+217,0,375,0,Damage Reflection
+218,0,620,0,Berserker
+219,0,180,0,Sleep
+221,0,663,0,Weakness
+222,0,912,0,Innovation
+223,0,100,0,Explosion
+224,0,99,0,Requiem
+225,0,115,0,Pollution
+230,0,823,0,Lightning Shock
+232,100,0,0,Strike of Destruction
+233,220,118,0,Expansion of Wizardry
+234,100,37,0,Recovery
+235,100,0,0,Multi-Shot
+236,100,0,0,Flame Strike
+237,220,118,0,Gigantic Storm
+238,100,16,0,Chaotic Diseier
+239,100,0,0,Doppelganger Self Explosion
+250,0,0,0,Selupan Poison
+251,0,0,0,Selupan Ice Storm
+252,0,0,0,Selupan Ice Strike
+253,0,0,0,Selupan Fall
+260,0,0,0,Killing Blow
+261,0,0,0,Beast Uppercut
+262,150,0,0,Chain Drive
+263,180,0,0,Dark Side
+264,150,0,0,Dragon Roar
+265,200,0,0,Dragon Slasher
+266,120,404,0,Ignore Defense
+267,80,132,0,Increase Health
+268,50,80,0,Increase Block
+269,0,0,0,Charge
+270,0,0,0,Phoenix Shot
+300,0,0,0,Durability Reduction (1)
+301,0,0,0,PvP Defence Rate Inc
+302,0,0,0,Maximum SD increase
+303,0,0,0,Automatic Mana Rec Inc
+304,0,0,0,Poison Resistance Inc
+305,0,0,0,Durability Reduction (2)
+306,0,0,0,SD Recovery Speed Inc
+307,0,0,0,Automatic HP Rec Inc
+308,0,0,0,Lightning Resistance Inc
+309,0,0,0,Defense Increase
+310,0,0,0,Automatic AG Rec Inc
+311,0,0,0,Ice Resistance Increase
+312,0,0,0,Durability Reduction (3)
+313,0,0,0,Defense Success Rate Inc
+325,0,0,0,Attack Succ Rate Inc
+326,0,0,0,Cyclone Strengthener
+327,0,0,0,Slash Strengthener
+328,0,0,0,Falling Slash Streng
+329,0,0,0,Lunge Strengthener
+330,0,0,0,Twisting Slash Streng
+331,170,0,0,Rageful Blow Streng
+332,0,0,0,Twisting Slash Mastery
+333,170,0,0,Rageful Blow Mastery
+334,0,0,0,Maximum Life Increase
+335,0,0,0,Weapon Mastery
+336,160,0,0,Death Stab Strengthener
+337,100,0,0,Strike of Destr Str
+338,0,0,0,Maximum Mana Increase
+347,0,0,0,PvP Attack Rate
+348,0,0,0,Two-handed Sword Stren
+349,0,0,0,One-handed Sword Stren
+350,0,0,0,Mace Strengthener
+351,0,0,0,Spear Strengthener
+352,0,0,0,Two-handed Sword Mast
+353,0,0,0,One-handed Sword Mast
+354,0,0,0,Mace Mastery
+355,0,0,0,Spear Mastery
+356,120,0,0,Swell Life Strengt
+357,0,0,0,Mana Reduction
+358,0,0,0,Monster Attack SD Inc
+359,0,0,0,Monster Attack Life Inc
+360,120,0,0,Swell Life Proficiency
+361,0,0,0,Minimum Attack Power Inc
+362,0,0,0,Monster Attack Mana Inc
+378,35,100,0,Flame Strengthener
+379,13,100,0,Lightning Strengthener
+380,220,118,0,Expansion of Wiz Streng
+381,88,200,0,Inferno Strengthener
+382,80,150,0,Blast Strengthener
+383,220,118,0,Expansion of Wiz Mas
+384,30,100,0,Poison Strengthener
+385,50,100,0,Evil Spirit Streng
+386,50,0,0,Magic Mastery
+387,96,243,0,Decay Strengthener
+388,60,100,0,Hellfire Strengthener
+389,25,100,0,Ice Strengthener
+397,0,0,0,One-handed Staff Stren
+398,0,0,0,Two-handed Staff Stren
+399,0,0,0,Shield Strengthener
+400,0,0,0,One-handed Staff Mast
+401,0,0,0,Two-handed Staff Mast
+402,0,0,0,Shield Mastery
+403,77,126,0,Soul Barrier Strength
+404,77,126,0,Soul Barrier Proficie
+405,0,0,0,Minimum Wizardry Inc
+413,8,100,0,Heal Strengthener
+414,0,0,0,Triple Shot Strengthener
+415,0,0,0,Summoned Monster Str (1)
+416,130,0,0,Penetration Strengthener
+417,13,100,0,Defense Increase Str
+418,0,0,0,Triple Shot Mastery
+419,0,0,0,Summoned Monster Str (2)
+420,18,100,0,Attack Increase Str
+421,0,0,0,Weapon Mastery
+422,18,100,0,Attack Increase Mastery
+423,13,100,0,Defense Increase Mastery
+424,0,0,0,Ice Arrow Strengthener
+435,0,0,0,Bow Strengthener
+436,0,0,0,Crossbow Strengthener
+437,0,0,0,Shield Strengthener
+438,0,0,0,Bow Mastery
+439,0,0,0,Crossbow Mastery
+440,0,0,0,Shield Mastery
+441,220,0,0,Infinity Arrow Str
+442,0,0,0,Minimum Att Power Inc
+448,0,0,0,Fire Tome Strengthener
+449,0,0,0,Wind Tome Strengthener
+450,0,0,0,Lightning Tome Stren
+451,0,0,0,Fire Tome Mastery
+452,0,0,0,Wind Tome Mastery
+453,0,0,0,Lightning Tome Mastery
+454,40,100,0,Sleep Strengthener
+455,75,75,0,Chain Lightning Str
+456,93,216,0,Lightning Shock Str
+457,0,0,0,Magic Mastery
+458,35,93,0,Drain Life Strengthener
+465,0,0,0,Stick Strengthener
+466,0,0,0,Other World Tome Streng
+467,0,0,0,Stick Mastery
+468,0,0,0,Other World Tome Mastery
+469,83,181,0,Berserker Strengthener
+470,83,181,0,Berserker Proficiency
+471,0,0,0,Minimum Wiz/Curse Inc
+479,0,0,0,Cyclone Strengthener
+480,13,100,0,Lightning Strengthener
+481,0,0,0,Twisting Slash Stren
+482,0,0,0,Power Slash Streng
+483,35,100,0,Flame Strengthener
+484,80,150,0,Blast Strengthener
+485,0,0,0,Weapon Mastery
+486,88,200,0,Inferno Strengthener
+487,50,100,0,Evil Spirit Strengthen
+488,0,0,0,Magic Mastery
+489,25,100,0,Ice Strengthener
+490,0,0,0,Blood Attack Strengthen
+508,74,20,0,Fire Burst Streng
+509,0,0,0,Force Wave Streng
+510,0,0,0,Dark Horse Streng (1)
+511,82,25,300,Critical DMG Inc PowUp
+512,0,0,0,Earthshake Streng
+513,0,0,0,Weapon Mastery
+514,74,20,0,Fire Burst Mastery
+515,82,25,300,Crit DMG Inc PowUp (2)
+516,0,0,0,Earthshake Mastery
+517,82,25,300,Crit DMG Inc PowUp (3)
+518,102,32,70,Fire Scream Stren
+526,0,0,0,Dark Spirit Str
+527,0,0,0,Scepter Strengthener
+528,0,0,0,Shield Strengthener
+529,0,0,0,Use Scepter : Pet Str
+530,0,0,0,Dark Spirit Str (2)
+531,0,0,0,Scepter Mastery
+532,0,0,0,Shield Mastery
+533,0,0,0,Command Attack Inc
+534,0,0,0,Dark Spirit Str (3)
+535,0,0,0,Pet Durability Str
+551,0,0,0,Killing Blow Strengthener
+552,0,0,0,Beast Uppercut Strengthener
+554,0,0,0,Killing Blow Mastery
+555,0,0,0,Beast Uppercut Mastery
+557,0,0,0,Weapon Mastery
+558,150,0,0,Chain Drive Strengthener
+559,180,0,0,Dark Side Strengthener
+560,150,0,0,Dragon Roar Strengthener
+568,0,0,0,Equipped Weapon Strengthener
+569,50,30,0,Def SuccessRate IncPowUp
+571,0,0,0,Equipped Weapon Mastery
+572,50,30,0,DefSuccessRate IncMastery
+573,80,35,0,Stamina Increase Strengthener
+578,0,0,0,Durability Reduction (1)
+579,0,0,0,Increase PvP Defense Rate
+580,0,0,0,Increase Maximum SD
+581,0,0,0,Increase Mana Recovery Rate
+582,0,0,0,Increase Poison Resistance
+583,0,0,0,Durability Reduction (2)
+584,0,0,0,Increase SD Recovery Rate
+585,0,0,0,Increase HP Recovery Rate
+586,0,0,0,Increase Lightning Resistance
+587,0,0,0,Increases Defense
+588,0,0,0,Increases AG Recovery Rate
+589,0,0,0,Increase Ice Resistance
+590,0,0,0,Durability Reduction(3)
+591,0,0,0,Increase Defense Success Rate
+599,0,0,0,Increase Attack Success Rate
+600,0,0,0,Increase Maximum HP
+601,0,0,0,Increase Maximum Mana
+603,0,0,0,Increase PvP Attack Rate
+604,0,0,0,Decrease Mana
+605,0,0,0,Recover SD from Monster Kills
+606,0,0,0,Recover HP from Monster Kills
+607,0,0,0,Increase Minimum Attack Power
+608,0,0,0,Recover Mana Monster Kills

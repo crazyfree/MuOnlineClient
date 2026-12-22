@@ -84,17 +84,6 @@ const std::map<ActionSkillType, ActionSkillType> SKILL_REPLACEMENTS = {
 
 extern bool CheckAttack();
 
-namespace
-{
-// Energy requirement formula constants. The scaling formula for a skill is
-// `<base> + (BMD.Energy * BMD.Level * <scale>) / 100`, where <base> and
-// <scale> vary by class and skill family.
-constexpr int ENERGY_REQ_BASE_DEFAULT = 20;
-constexpr int ENERGY_REQ_BASE_KNIGHT = 10;
-constexpr int ENERGY_REQ_SCALE_DEFAULT_PERCENT = 4;
-constexpr int ENERGY_REQ_SCALE_SUMMON_PERCENT = 3;
-}
-
 CSkillManager::CSkillManager() // OK
 {
     m_bSkillAttributeRequirementsCacheDirty = true;
@@ -154,41 +143,13 @@ void CSkillManager::GetSkillInformation(int iType, int iLevel, wchar_t* lpszName
 
 void CSkillManager::GetSkillInformation_Energy(int iType, int* piEnergy)
 {
-    if (!piEnergy) return;
-
-    SKILL_ATTRIBUTE* p = &SkillAttribute[iType];
-
-    // Skills with no energy cost in the BMD are free regardless of their
-    // character-level requirement. Without this short-circuit the formula
-    // below would charge a fixed ENERGY_REQ_BASE_DEFAULT (20) for any
-    // Level>0 skill that the BMD author left at Energy=0, which gates many
-    // low-tier or special skills incorrectly.
-    if (p->Energy == 0)
+    if (!piEnergy)
     {
-        *piEnergy = 0;
         return;
     }
 
-    // BMD Energy is dual-purpose. For Level=0 skills it's the direct cost
-    // (Summon Goblin=30, Summon Soldier=300, etc.). For Level>0 skills it's
-    // a per-level scaling factor that the formula multiplies up.
-    if (p->Level == 0)
-    {
-        *piEnergy = p->Energy;
-        return;
-    }
-
-    *piEnergy = ENERGY_REQ_BASE_DEFAULT + (p->Energy * p->Level * ENERGY_REQ_SCALE_DEFAULT_PERCENT / 100);
-
-    if (iType == AT_SKILL_SUMMON_EXPLOSION || iType == AT_SKILL_SUMMON_REQUIEM)
-    {
-        *piEnergy = ENERGY_REQ_BASE_DEFAULT + (p->Energy * p->Level * ENERGY_REQ_SCALE_SUMMON_PERCENT / 100);
-    }
-
-    if (gCharacterManager.GetBaseClass(Hero->Class) == CLASS_KNIGHT)
-    {
-        *piEnergy = ENERGY_REQ_BASE_KNIGHT + (p->Energy * p->Level * ENERGY_REQ_SCALE_DEFAULT_PERCENT / 100);
-    }
+    // The energy the server asks for, as it is (docs/skill-requirements.md).
+    *piEnergy = SkillAttribute[iType].Energy;
 }
 
 void CSkillManager::GetSkillInformation_Charisma(int iType, int* piCharisma)
@@ -368,15 +329,16 @@ void CSkillManager::RebuildSkillAttributeRequirementsCache()
             continue;
         }
 
+        // The server checks the row of the skill that is cast, also for a master skill, not its base skill's.
         DemendConditionInfo skillRequirements;
-        skillRequirements.SkillLevel = SkillAttribute[baseSkill].Level;
-        skillRequirements.SkillStrength = SkillAttribute[baseSkill].Strength;
-        skillRequirements.SkillDexterity = SkillAttribute[baseSkill].Dexterity;
+        skillRequirements.SkillLevel = SkillAttribute[skillType].Level;
+        skillRequirements.SkillStrength = SkillAttribute[skillType].Strength;
+        skillRequirements.SkillDexterity = SkillAttribute[skillType].Dexterity;
         skillRequirements.SkillVitality = 0;
         int reqEnergy = 0;
-        GetSkillInformation_Energy(baseSkill, &reqEnergy);
+        GetSkillInformation_Energy(skillType, &reqEnergy);
         skillRequirements.SkillEnergy = static_cast<WORD>(reqEnergy);
-        skillRequirements.SkillCharisma = SkillAttribute[baseSkill].Charisma;
+        skillRequirements.SkillCharisma = SkillAttribute[skillType].Charisma;
 
         m_aSkillAttributeRequirementsMet[skillType] = (skillRequirements <= heroCharacterInfo);
     }
