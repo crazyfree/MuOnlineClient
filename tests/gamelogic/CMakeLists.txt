@@ -271,6 +271,24 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME test_player_action_state
+    SOURCES
+        test_player_action_state.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS
+        MuClient
+)
+
+mu_add_test(
+    NAME test_hit_stops_walk
+    SOURCES
+        test_hit_stops_walk.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS
+        MuClient
+)
+
+mu_add_test(
     NAME friend_request_tests
     SOURCES test_friend_request.cpp
 )

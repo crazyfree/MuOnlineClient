@@ -1084,6 +1084,9 @@ void SetAttackSpeed()
     Models[MODEL_PLAYER].Actions[PLAYER_SKILL_PHOENIX_SHOT].PlaySpeed = 0.4f + RageAttackSpeed;
     Models[MODEL_PLAYER].Actions[PLAYER_SKILL_ATT_UP_OURFORCES].PlaySpeed = 0.35f;
     Models[MODEL_PLAYER].Actions[PLAYER_SKILL_HP_UP_OURFORCES].PlaySpeed = 0.35f;
+    // As fast as the riding swings of the other classes.
+    Models[MODEL_PLAYER].Actions[PLAYER_RAGE_UNI_ATTACK].PlaySpeed = 0.25f + AttackSpeed1;
+    Models[MODEL_PLAYER].Actions[PLAYER_RAGE_UNI_ATTACK_ONE_RIGHT].PlaySpeed = 0.25f + AttackSpeed1;
     Models[MODEL_PLAYER].Actions[PLAYER_RAGE_FENRIR_ATTACK_RIGHT].PlaySpeed = 0.25f + RageAttackSpeed;
 }
 
@@ -1388,6 +1391,18 @@ void SetPlayerTeleport(CHARACTER* c)
     }
 }
 
+// Ends the walk of a player whom a hit made flinch. The server keeps walking the hero to the end of the path until it
+// is told otherwise, so the hero's stop is reported, as an attack or a skill in mid-walk does.
+static void StopWalkOnHit(CHARACTER* c)
+{
+    if (c == Hero && c->Movement)
+    {
+        LetHeroStop();
+    }
+
+    c->Movement = false;
+}
+
 void SetPlayerShock(CHARACTER* c, int Hit)
 {
     if (c->Dead > 0) return;
@@ -1418,7 +1433,7 @@ void SetPlayerShock(CHARACTER* c, int Hit)
                 SetAction(&c->Object, PLAYER_SHOCK);
             }
 
-            c->Movement = false;
+            StopWalkOnHit(c);
         }
         else
         {

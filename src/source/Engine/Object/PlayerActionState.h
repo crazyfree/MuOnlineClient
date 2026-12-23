@@ -4,16 +4,33 @@
 
 namespace Engine::Object
 {
-    // True while a player's action is one of the attack/skill swing animations
-    // (PLAYER_ATTACK_FIST .. PLAYER_RIDE_SKILL). The swing animation's playback
-    // speed scales with AttackSpeed (see SetAttackSpeed in ZzzCharacter.cpp), so
-    // this predicate doubles as the natural attack-cadence gate: hold off the
-    // next action until the current swing finishes, and the rate follows attack
-    // speed instead of any fixed timer.
-    inline bool IsAttackAction(int currentAction)
+// True while a mounted Rage Fighter swings: on a Uniria or Dinorant, and on a
+// Fenrir with only the right glove. These animations were added with the class,
+// behind the other swings in the enum, among its walk and stand animations.
+inline bool IsMountedRageFighterAttackAction(int currentAction)
+{
+    switch (currentAction)
     {
-        return currentAction >= PLAYER_ATTACK_FIST && currentAction <= PLAYER_RIDE_SKILL;
+    case PLAYER_RAGE_UNI_ATTACK:
+    case PLAYER_RAGE_UNI_ATTACK_ONE_RIGHT:
+    case PLAYER_RAGE_FENRIR_ATTACK_RIGHT:
+        return true;
+    default:
+        return false;
     }
+}
+
+// True while a player's action is one of the attack/skill swing animations
+// (PLAYER_ATTACK_FIST .. PLAYER_RIDE_SKILL, and the mounted Rage Fighter's).
+// The swing animation's playback speed scales with AttackSpeed (see
+// SetAttackSpeed in ZzzCharacter.cpp), so this predicate doubles as the
+// natural attack-cadence gate: hold off the next action until the current
+// swing finishes, and the rate follows attack speed instead of any fixed timer.
+inline bool IsAttackAction(int currentAction)
+{
+    return (currentAction >= PLAYER_ATTACK_FIST && currentAction <= PLAYER_RIDE_SKILL) ||
+           IsMountedRageFighterAttackAction(currentAction);
+}
 
     // True while a player is firing an equipped bow or crossbow. Elves shoot from
     // four different poses - on foot, on wings, on a Uniria/Dinorant mount and on a
