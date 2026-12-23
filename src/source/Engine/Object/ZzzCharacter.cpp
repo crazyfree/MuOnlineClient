@@ -1391,6 +1391,18 @@ void SetPlayerTeleport(CHARACTER* c)
     }
 }
 
+// Ends the walk of a player whom a hit made flinch. The server keeps walking the hero to the end of the path until it
+// is told otherwise, so the hero's stop is reported, as an attack or a skill in mid-walk does.
+static void StopWalkOnHit(CHARACTER* c)
+{
+    if (c == Hero && c->Movement)
+    {
+        LetHeroStop();
+    }
+
+    c->Movement = false;
+}
+
 void SetPlayerShock(CHARACTER* c, int Hit)
 {
     if (c->Dead > 0) return;
@@ -1421,7 +1433,7 @@ void SetPlayerShock(CHARACTER* c, int Hit)
                 SetAction(&c->Object, PLAYER_SHOCK);
             }
 
-            c->Movement = false;
+            StopWalkOnHit(c);
         }
         else
         {
