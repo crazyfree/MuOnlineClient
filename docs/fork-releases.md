@@ -96,6 +96,16 @@ Their settings stay: the launcher points the client at the same `%APPDATA%\MuMai
 
 ## Release log
 
+### v1.51.0-cf.10
+
+Previous release: `v1.51.0-cf.9` (`7c49bdf94`). Built from `main` at `a7b4443dc`. Base: upstream `v1.51.0`, unchanged.
+1 commit (not counting merges), plus 1 merge: pull request #26. The macOS CI build of #26 did not run (no
+GitHub macOS runner was free); Windows and Linux built and passed their tests.
+
+**Features**
+- Show Player Names (F7, or Options > Gameplay) shows your own name and guild over your head too, not only the other
+  players' (`6444e52b2`).
+
 ### v1.51.0-cf.7
 
 Previous release: `v1.51.0-cf.6` (`849f1b42a`). Built from `main` at `329e8275d`. Base: upstream `v1.51.0`, unchanged.
