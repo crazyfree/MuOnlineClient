@@ -4,6 +4,7 @@
 #include "Engine/AI/ZzzAI.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzObject.h"
+#include "Engine/Object/ZzzInventory.h"
 #include "GameLogic/Automation/Pickup.h"
 #include "GameLogic/Automation/Skill.h"
 #include "GameLogic/Skills/SkillManager.h"
@@ -29,6 +30,8 @@ constexpr int DropSlot = MAX_ITEMS - 1;
 constexpr int OtherDropSlot = MAX_ITEMS - 2;
 constexpr auto HelperTick = std::chrono::milliseconds(250);
 std::vector<std::pair<ActionSkillType, int>> submittedCasts;
+// Whether each of submittedCasts was aimed at its target.
+std::vector<bool> submittedCastsAimed;
 std::map<ActionSkillType, GameLogic::Automation::SkillResult> castResults;
 std::map<int, GameLogic::Automation::SkillResult> targetCastResults;
 std::vector<int> pickupAttempts;
@@ -54,6 +57,7 @@ struct HelperActionFixture
     HelperActionFixture()
     {
         submittedCasts.clear();
+        submittedCastsAimed.clear();
         castResults.clear();
         targetCastResults.clear();
         pickupAttempts.clear();
@@ -160,14 +164,78 @@ struct HelperActionFixture
         MUHelper::g_MuHelper.Tick(now);
     }
 };
+
+// The hero in a party with one member in view, supporting the party with one buff.
+struct PartySupportFixture : HelperActionFixture
+{
+    static constexpr int HeroIndex = 1;
+    static constexpr int MemberIndex = 2;
+    static constexpr int HeroKeyInParty = 501;
+    static constexpr int MemberKey = 502;
+    // Enough for the party's turns through all three buff slots, twice.
+    static constexpr int TicksForEveryBuffTwice = 12;
+
+    std::array<PARTY_t, 2> previousParty = {Party[0], Party[1]};
+    int previousPartyNumber = PartyNumber;
+    CHARACTER& partyHero = characters[HeroIndex];
+    CHARACTER& member = characters[MemberIndex];
+
+    explicit PartySupportFixture(ActionSkillType buff)
+    {
+        PlacePlayer(partyHero, HeroKeyInParty, L"Caster", 0);
+        PlacePlayer(member, MemberKey, L"Friend", 1);
+        PartyNumber = 2;
+        Hero = &partyHero;
+
+        auto config = MUHelper::g_MuHelper.GetConfig();
+        config.aiBuff = {static_cast<uint32_t>(buff), 0, 0};
+        config.bSupportParty = true;
+        MUHelper::g_MuHelper.Load(config);
+    }
+
+    ~PartySupportFixture()
+    {
+        std::copy(previousParty.begin(), previousParty.end(), Party);
+        PartyNumber = previousPartyNumber;
+    }
+
+    void PlacePlayer(CHARACTER& player, int key, const wchar_t* name, int partySlot)
+    {
+        player.Key = key;
+        player.Class = hero.Class;
+        player.Object.Live = true;
+        player.Object.Kind = KIND_PLAYER;
+        player.Object.Type = MODEL_PLAYER;
+        player.Object.CurrentAction = PLAYER_STOP_MALE;
+        player.PositionX = HeroTile;
+        player.PositionY = HeroRow;
+        std::copy_n(hero.Object.Position, 3, player.Object.Position);
+        wcscpy_s(player.ID, name);
+        Party[partySlot] = {};
+        wcscpy_s(Party[partySlot].Name, name);
+    }
+
+    void RunEveryBuffTwice()
+    {
+        for (int tick = 0; tick < TicksForEveryBuffTwice; ++tick)
+            Tick();
+    }
+
+    static int CastsOf(ActionSkillType skill)
+    {
+        return static_cast<int>(std::count_if(submittedCasts.begin(), submittedCasts.end(),
+                                              [skill](const auto& cast) { return cast.first == skill; }));
+    }
+};
 } // namespace
 
 // Link-time action spies verify helper submissions without a game server; the real primitives have separate tests.
 namespace GameLogic::Automation
 {
-SkillResult CastSkill(ActionSkillType skill, bool, int targetKey, bool, int)
+SkillResult CastSkill(ActionSkillType skill, bool targetRequired, int targetKey, bool, int)
 {
     submittedCasts.emplace_back(skill, targetKey);
+    submittedCastsAimed.push_back(targetRequired);
     if (const auto target = targetCastResults.find(targetKey); target != targetCastResults.end())
         return target->second;
     const auto result = castResults.find(skill);
@@ -266,6 +334,59 @@ TEST_CASE("The helper casts Berserker Proficiency as a buff [helper_actions]")
     fixture.Tick();
     REQUIRE_FALSE(submittedCasts.empty());
     CHECK(submittedCasts[0].first == AT_SKILL_BerserkerProficiency);
+}
+
+TEST_CASE("A buff that only lands on its caster is not cast for a party member without it [helper_actions]")
+{
+    struct CasterOnlyBuff
+    {
+        ActionSkillType skill;
+        eBuffState effect;
+    };
+    for (const CasterOnlyBuff buff : {CasterOnlyBuff{AT_SKILL_ALICE_BERSERKER, eBuff_Berserker},
+                                      CasterOnlyBuff{AT_SKILL_ALICE_BERSERKER_STR, eBuff_Berserker},
+                                      CasterOnlyBuff{AT_SKILL_BerserkerProficiency, eBuff_Berserker},
+                                      CasterOnlyBuff{AT_SKILL_INFINITY_ARROW, eBuff_InfinityArrow},
+                                      CasterOnlyBuff{AT_SKILL_INFINITY_ARROW_STR, eBuff_InfinityArrow}})
+    {
+        CAPTURE(buff.skill);
+        PartySupportFixture fixture(buff.skill);
+        g_CharacterRegisterBuff((&fixture.partyHero.Object), buff.effect);
+        fixture.RunEveryBuffTwice();
+        CHECK(fixture.CastsOf(buff.skill) == 0);
+        CHECK(fixture.CastsOf(Primary) + fixture.CastsOf(Extra) == fixture.TicksForEveryBuffTwice);
+    }
+}
+
+TEST_CASE("In a party the caster still gets a buff that only lands on its caster [helper_actions]")
+{
+    PartySupportFixture fixture(AT_SKILL_ALICE_BERSERKER);
+    fixture.RunEveryBuffTwice();
+    CHECK(fixture.CastsOf(AT_SKILL_ALICE_BERSERKER) == 2);
+    CHECK(std::count(submittedCasts.begin(), submittedCasts.end(),
+                     std::pair{AT_SKILL_ALICE_BERSERKER, fixture.HeroKeyInParty}) == 2);
+}
+
+TEST_CASE("Damage Reflection is aimed at the party member who lacks it [helper_actions]")
+{
+    PartySupportFixture fixture(AT_SKILL_ALICE_THORNS);
+    g_CharacterRegisterBuff((&fixture.partyHero.Object), eBuff_Thorns);
+    fixture.RunEveryBuffTwice();
+    REQUIRE(fixture.CastsOf(AT_SKILL_ALICE_THORNS) == 2);
+    for (std::size_t cast = 0; cast < submittedCasts.size(); ++cast)
+    {
+        if (submittedCasts[cast].first != AT_SKILL_ALICE_THORNS)
+            continue;
+        CHECK(submittedCasts[cast].second == fixture.MemberKey);
+        CHECK(submittedCastsAimed[cast]);
+    }
+
+    // Once the member has it too, nobody is cast on.
+    g_CharacterRegisterBuff((&fixture.member.Object), eBuff_Thorns);
+    submittedCasts.clear();
+    submittedCastsAimed.clear();
+    fixture.RunEveryBuffTwice();
+    CHECK(fixture.CastsOf(AT_SKILL_ALICE_THORNS) == 0);
 }
 
 TEST_CASE("The helper casts Attack Increase Mastery as a buff [helper_actions]")

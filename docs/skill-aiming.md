@@ -36,4 +36,6 @@ Some buffs always land on the caster, whatever is selected or under the cursor. 
 - Rage Fighter: Increase Attack, Increase Health, Increase Defense.
 - Including their strengthened and mastery versions.
 
+With party support on, the MU Helper casts Berserker, Infinity Arrow and Expansion of Wizardry for the hero only, since a party member can never get them. The Summoner's Damage Reflection can be given to others: the MU Helper, or a cast on a selected player, sends it to that player.
+
 Before, these buffs were aimed at the selected character, or at the ground under the cursor, like an attack. When a wall, tree or other obstacle stood between the hero and that point, the hero walked to it before casting. With the MU Helper this happened with the last monster it attacked, so the hero could wander away from the training spot buff after buff.

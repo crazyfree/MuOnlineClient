@@ -1118,6 +1118,45 @@ void AttackKnight(CHARACTER* c, ActionSkillType Skill, float Distance)
     }
 }
 
+// Damage Reflection goes to the selected player, party members included, and to the caster without one.
+static void CastDamageReflection(CHARACTER* c, float Distance)
+{
+    OBJECT* o = &c->Object;
+    const CHARACTER* target = SelectedCharacter == -1 ? c : &CharactersClient[SelectedCharacter];
+    if (target == c || target->Object.Kind != KIND_PLAYER)
+    {
+        LetHeroStop();
+        PlaySummonerCastAction(c, AT_SKILL_ALICE_THORNS);
+        SendRequestMagic(AT_SKILL_ALICE_THORNS, HeroKey);
+        return;
+    }
+
+    if (target->Dead != 0)
+    {
+        return;
+    }
+
+    // Not only a player who can be attacked, as for the attack skills: this is a buff.
+    g_MovementSkill.m_iTarget = SelectedCharacter;
+    TargetX = (int)(target->Object.Position[0] / TERRAIN_SCALE);
+    TargetY = (int)(target->Object.Position[1] / TERRAIN_SCALE);
+
+    if (!CheckTile(c, o, Distance) || c->SafeZone)
+    {
+        if (PathFinding2(c->PositionX, c->PositionY, TargetX, TargetY, &c->Path, Distance))
+        {
+            c->Movement = true;
+        }
+        return;
+    }
+
+    if (CheckWall(c->PositionX, c->PositionY, TargetX, TargetY))
+    {
+        UseSkillSummon(c, o);
+        PlaySummonerCastAction(c, AT_SKILL_ALICE_THORNS);
+    }
+}
+
 void AttackWizard(CHARACTER* c, int Skill, float Distance)
 {
     OBJECT* o = &c->Object;
@@ -1627,37 +1666,8 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
         switch (Skill)
         {
         case AT_SKILL_ALICE_THORNS:
-        {
-            if (SelectedCharacter == -1 || CharactersClient[SelectedCharacter].Object.Kind != KIND_PLAYER)
-            {
-                LetHeroStop();
-                GameLogic::Combat::PlaySummonerCastAction(c, Skill);
-                SendRequestMagic(Skill, HeroKey);
-            }
-
-            else if (0 == CharactersClient[SelectedCharacter].Dead && CharactersClient[SelectedCharacter].Object.Kind == KIND_PLAYER)
-            {
-                TargetX = (int)(CharactersClient[g_MovementSkill.m_iTarget].Object.Position[0] / TERRAIN_SCALE);
-                TargetY = (int)(CharactersClient[g_MovementSkill.m_iTarget].Object.Position[1] / TERRAIN_SCALE);
-
-                if (CheckTile(c, o, Distance) && c->SafeZone == false)
-                {
-                    bool bNoneWall = CheckWall((c->PositionX), (c->PositionY), TargetX, TargetY);
-                    if (bNoneWall)
-                    {
-                        UseSkillSummon(c, o);
-                    }
-                }
-                else
-                {
-                    if (PathFinding2(c->PositionX, c->PositionY, TargetX, TargetY, &c->Path, Distance))
-                    {
-                        c->Movement = true;
-                    }
-                }
-            }
-        }
-        break;
+            CastDamageReflection(c, Distance);
+            break;
         case AT_SKILL_ALICE_BERSERKER:
         case AT_SKILL_ALICE_BERSERKER_STR:
         case AT_SKILL_BerserkerProficiency:

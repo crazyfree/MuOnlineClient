@@ -28,6 +28,26 @@
 #include "MuHelper.h"
 
 constexpr int MAX_ACTIONABLE_DISTANCE = 10;
+
+// Buffs that only ever land on their caster: a party member never gets them, and looking for them on one would cast
+// them again on every pass.
+static bool IsCasterOnlyBuff(ActionSkillType skill)
+{
+    switch (skill)
+    {
+    case AT_SKILL_EXPANSION_OF_WIZARDRY:
+    case AT_SKILL_EXPANSION_OF_WIZARDRY_STR:
+    case AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY:
+    case AT_SKILL_INFINITY_ARROW:
+    case AT_SKILL_INFINITY_ARROW_STR:
+    case AT_SKILL_ALICE_BERSERKER:
+    case AT_SKILL_ALICE_BERSERKER_STR:
+    case AT_SKILL_BerserkerProficiency:
+        return true;
+    default:
+        return false;
+    }
+}
 constexpr int DEFAULT_DURABILITY_THRESHOLD = 50;
 constexpr auto PICKUP_RETRY_DELAY = std::chrono::seconds(1);
 constexpr auto PICKUP_REQUEST_RETRY_DELAY = std::chrono::seconds(3);
@@ -577,12 +597,7 @@ namespace MUHelper
             return 1;
         };
 
-        // Expansion of Wizardry only ever lands on its caster: a party member never has it, and looking for it on one
-        // cast it again on every pass.
-        const bool bCasterOnly = iBuffSkill == AT_SKILL_EXPANSION_OF_WIZARDRY ||
-                                 iBuffSkill == AT_SKILL_EXPANSION_OF_WIZARDRY_STR ||
-                                 iBuffSkill == AT_SKILL_EXPANSION_OF_WIZARDRY_MASTERY;
-        if (bCasterOnly && pTargetChar != Hero)
+        if (IsCasterOnlyBuff(iBuffSkill) && pTargetChar != Hero)
         {
             return 1;
         }
@@ -641,7 +656,7 @@ namespace MUHelper
             return CastIfMissing(g_isCharacterBuff(obj, eBuff_Berserker), false, false);
 
         case AT_SKILL_ALICE_THORNS:
-            return CastIfMissing(g_isCharacterBuff(obj, eBuff_Thorns), false, false);
+            return CastIfMissing(g_isCharacterBuff(obj, eBuff_Thorns), false, true);
 
         // Rage Fighter party buffs — self/party AoE, no explicit target needed.
         case AT_SKILL_ATT_UP_OURFORCES:
