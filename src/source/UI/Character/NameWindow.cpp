@@ -76,15 +76,13 @@ void DrawHealthBar(int centerX, int topY, float health, int steps, float scale)
     DisableAlphaBlend();
 }
 
-// Keeps a name tag over every player in sight; the hero's own only when includeHero.
-void TagPlayersInSight(bool includeHero)
+// Keeps a name tag over every player in sight, the hero included.
+void TagPlayersInSight()
 {
     for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
     {
         CHARACTER* c = &CharactersClient[i];
         if (!c->Object.Live || c->Object.Kind != KIND_PLAYER || IsShopTitleVisible(c))
-            continue;
-        if (c == Hero && !includeHero)
             continue;
 
         UI::Chat::CreateChat(c->ID, L"", c);
@@ -186,13 +184,9 @@ bool mu::ui::window::CNameWindow::Update()
 // player names option on) while this keeps its tag.
 void mu::ui::window::CNameWindow::RefreshNameTags()
 {
-    if (g_bGMObservation == true)
+    if (g_bGMObservation || ShowsPlayerNames())
     {
-        TagPlayersInSight(true);
-    }
-    else if (ShowsPlayerNames())
-    {
-        TagPlayersInSight(false);
+        TagPlayersInSight();
     }
 
 #ifndef GUILD_WAR_EVENT
