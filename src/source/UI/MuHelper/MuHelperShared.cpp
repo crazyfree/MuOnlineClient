@@ -57,6 +57,8 @@ namespace UI::MuHelper
             break;
         case CLASS_SUMMONER:
             f.skill3 = true;
+            f.party = true;
+            f.partyPage = SUB_PAGE_PARTY_CONFIG;
             f.drainLife = true;
             f.potionSummoner = true;
             f.potionPage = SUB_PAGE_POTION_CONFIG_SUMMY;

@@ -38,6 +38,14 @@ is unchanged, and inactive monster-condition subfields do not enable a condition
 These are the online client's rules; server-side offline leveling has its own
 skill-selection implementation.
 
+## Party support
+
+Dark Wizards, Elves and Summoners (and their evolutions) have a Party checkbox on the Hunting tab, off by default.
+Ticked, the Helper also casts the assigned buffs on party members in reach: Soul Barrier, the Elf's buffs and the
+Summoner's Damage Reflection. Buffs that only work on their caster, such as Berserker, Infinity Arrow and Expansion of
+Wizardry, stay on the character. Its Setting button chooses whether members get a buff again only when it runs out, or
+at a fixed interval.
+
 ## Timing and order
 
 Helper seconds follow the clock, so delays, buff intervals, and the return delay

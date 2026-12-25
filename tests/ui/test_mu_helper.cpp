@@ -9,7 +9,8 @@ using UI::MuHelper::ClassFeatures;
 using UI::MuHelper::ResolveClassFeatures;
 
 // Each expectation below is one of native's RegisterBtnCharacter/RegisterBoxCharacter/
-// RegisterIconCharacter/RegisterTextCharacter calls, restated per class.
+// RegisterIconCharacter/RegisterTextCharacter calls, restated per class. The summoner's party support is this
+// client's own addition.
 
 TEST_CASE("every class but the dark lord has a third attack skill [ui][muhelper]")
 {
@@ -39,13 +40,15 @@ TEST_CASE("class-only controls belong to exactly their class [ui][muhelper]")
     }
 }
 
-TEST_CASE("party support is the wizard's and the elf's, each on its own page [ui][muhelper]")
+TEST_CASE("party support is the wizard's, the summoner's and the elf's, the elf's on its own page [ui][muhelper]")
 {
     CHECK(ResolveClassFeatures(CLASS_WIZARD).party);
     CHECK(ResolveClassFeatures(CLASS_WIZARD).partyPage == SUB_PAGE_PARTY_CONFIG);
+    CHECK(ResolveClassFeatures(CLASS_SUMMONER).party);
+    CHECK(ResolveClassFeatures(CLASS_SUMMONER).partyPage == SUB_PAGE_PARTY_CONFIG);
     CHECK(ResolveClassFeatures(CLASS_ELF).party);
     CHECK(ResolveClassFeatures(CLASS_ELF).partyPage == SUB_PAGE_PARTY_CONFIG_ELF);
-    for (int c : { CLASS_KNIGHT, CLASS_DARK, CLASS_DARK_LORD, CLASS_SUMMONER, CLASS_RAGEFIGHTER })
+    for (int c : { CLASS_KNIGHT, CLASS_DARK, CLASS_DARK_LORD, CLASS_RAGEFIGHTER })
         CHECK_FALSE(ResolveClassFeatures(c).party);
 }
 
