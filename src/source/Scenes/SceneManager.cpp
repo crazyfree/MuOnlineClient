@@ -340,7 +340,7 @@ static int g_screenshotQuality = BestScreenshotQuality;
 // (Print Screen comes from the scene update, a scripted capture from the
 // control socket's poll). A frame that renders delivers its readback when it
 // ends, so the attempts cover a request that arrives after this frame's
-// consume pass. A window that renders no frames (minimized, on Vulkan) skips
+// consume pass. A window that renders no frames (minimized) skips
 // every frame, so its capture fails once the attempts run out.
 constexpr int MaxScreenshotConsumeAttempts = 60;
 static int g_screenshotConsumeAttempts = 0;

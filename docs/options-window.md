@@ -44,7 +44,8 @@ What was added on top of that:
 
 The Display tab's **Display mode** row has three choices:
 
-- **Windowed** - a framed window at the chosen resolution.
+- **Windowed** - a framed window at the chosen resolution. Minimized, in any mode, the game draws nothing but keeps
+  running, the MU Helper included.
 - **Borderless fullscreen** - a frameless window that covers the whole display
   at the desktop's own resolution. The monitor never changes mode, so switching
   to another window (Alt+Tab) is instant, and the mouse can leave the game for

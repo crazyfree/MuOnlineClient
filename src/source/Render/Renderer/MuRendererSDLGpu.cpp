@@ -352,6 +352,8 @@ static SDL_GPUTextureFormat s_frameReadbackFormat = SDL_GPU_TEXTUREFORMAT_INVALI
 static SDL_GPUTexture* s_reconnectCaptureTexture = nullptr;
 
 constexpr Uint32 FrameReadbackBytesPerPixel = 4u;
+// A minimized window's frames have no swapchain to pace them: the game loop's step instead, about 60 a second.
+constexpr Uint32 MinimizedLoopDelayMs = 16u;
 constexpr Uint32 FrameReadbackRowAlignment = 256u;
 
 struct FramePixelDownload
@@ -1735,6 +1737,15 @@ static void InvalidateTextureLookupCache()
     return s_whiteTexture;
 }
 
+// Drops the queued updates a new one of this size overwrites. The queue is only emptied by a drawn frame, so without
+// this a minimized window's would grow with every update.
+static void DiscardOverwrittenTextureUpdates(const SDL_GPUTexture* texture, Uint32 width, Uint32 height)
+{
+    std::erase_if(s_textureUpdates,
+                  [=](const TextureUpdateCmd& update)
+                  { return update.gpuTexture == texture && update.width == width && update.height == height; });
+}
+
 static void DiscardQueuedTextureUpdates(void* texture)
 {
     if (!texture)
@@ -2441,11 +2452,31 @@ public:
         mu::log::Get("render")->info("SDL_gpu -- Shutdown complete");
     }
 
+    // SDL updates the flag while it hands over the window's events, on this thread, so it holds for a whole frame.
+    [[nodiscard]] static bool IsWindowMinimized()
+    {
+        return (SDL_GetWindowFlags(s_window) & SDL_WINDOW_MINIMIZED) != 0;
+    }
+
+    // Ends BeginFrame without a frame to draw into. A requested readback stays pending for the next frame that
+    // renders; its consumer decides how long to wait.
+    static void SkipFrame()
+    {
+        Render::FrameStatsOfRenderer().Skipped();
+        SDL_CancelGPUCommandBuffer(s_cmdBuf);
+        s_cmdBuf = nullptr;
+    }
+
     // Waits on the same frame-in-flight fence as BeginFrame's acquire, so the acquire after it returns at once.
     void WaitForSwapchain() override
     {
         if (!s_device || !s_window || !Render::TargetFramesMayWait())
         {
+            return;
+        }
+        if (IsWindowMinimized())
+        {
+            SDL_Delay(MinimizedLoopDelayMs);
             return;
         }
         if (!SDL_WaitForGPUSwapchain(s_device, s_window))
@@ -2565,6 +2596,16 @@ public:
         s_swapH = 0u;
         s_swapchainTexture = nullptr;
 
+        // A minimized window is never asked for a texture. Where the Vulkan driver reports its surface as 0x0, SDL
+        // (3.4.8, and still in 3.4.22) can free the swapchain's images and semaphores without marking it for
+        // recreation, and the next acquire then waits without a timeout on what is left. That is the likely cause of
+        // the freezes some players had after restoring the window.
+        if (IsWindowMinimized())
+        {
+            SkipFrame();
+            return;
+        }
+
         // Waits until a swapchain texture is free: with VSync on and no lower FPS cap, that wait is what holds the
         // game loop to the display's refresh rate. SDL_AcquireGPUSwapchainTexture returns no texture instead while
         // the frames in flight are full, and the loop ran on without drawing, several times per displayed frame on
@@ -2584,16 +2625,11 @@ public:
             return;
         }
 
-        // If swapchain texture is null, skip the frame: a hidden window, or on Vulkan a minimized one whose
-        // surface the driver reports as 0x0 (Direct3D 12 keeps rendering a minimized window), or no texture free yet
-        // where frames may not wait.
+        // If swapchain texture is null, skip the frame: a hidden window, or no texture free yet where frames may not
+        // wait.
         if (!s_swapchainTexture)
         {
-            Render::FrameStatsOfRenderer().Skipped();
-            // A requested readback stays pending for the next frame that renders;
-            // its consumer decides how long to wait.
-            SDL_CancelGPUCommandBuffer(s_cmdBuf);
-            s_cmdBuf = nullptr;
+            SkipFrame();
             return;
         }
 
@@ -4883,6 +4919,7 @@ public:
         const Uint32 dataSize = width * height * 4u; // RGBA8
         TextureUpdateCmd cmd{};
         cmd.gpuTexture = static_cast<SDL_GPUTexture*>(pTex);
+        DiscardOverwrittenTextureUpdates(cmd.gpuTexture, width, height);
         cmd.pixelsCopy.resize(dataSize);
         std::memcpy(cmd.pixelsCopy.data(), pixels, dataSize);
         cmd.width = width;
