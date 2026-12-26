@@ -96,6 +96,20 @@ Their settings stay: the launcher points the client at the same `%APPDATA%\MuMai
 
 ## Release log
 
+### v1.51.0-cf.11
+
+Previous release: `v1.51.0-cf.10` (`a7b4443dc`). Built from `main` at `2613186db`. Base: upstream `v1.51.0`, unchanged.
+3 commits (not counting merges), plus 2 merges: pull requests #28 and #29. The macOS CI build of #29 did not run (it was
+cancelled); that of #28 passed, and Windows and Linux built and passed their tests for both.
+
+**Fixes**
+- MU Helper has the Party option for the Summoner, so Damage Reflection can be cast on party members (`404f99797`).
+- The game no longer draws while its window is minimized, a possible cause of freezes on restore on some graphics
+  drivers, and uses less CPU meanwhile (`8c1d4105d`).
+
+**Other**
+- Formatting of the texture update filter (`10d46cfdc`).
+
 ### v1.51.0-cf.7
 
 Previous release: `v1.51.0-cf.6` (`849f1b42a`). Built from `main` at `329e8275d`. Base: upstream `v1.51.0`, unchanged.
