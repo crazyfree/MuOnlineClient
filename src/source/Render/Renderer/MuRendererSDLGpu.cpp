@@ -1741,8 +1741,7 @@ static void InvalidateTextureLookupCache()
 // this a minimized window's would grow with every update.
 static void DiscardOverwrittenTextureUpdates(const SDL_GPUTexture* texture, Uint32 width, Uint32 height)
 {
-    std::erase_if(s_textureUpdates,
-                  [=](const TextureUpdateCmd& update)
+    std::erase_if(s_textureUpdates, [=](const TextureUpdateCmd& update)
                   { return update.gpuTexture == texture && update.width == width && update.height == height; });
 }
 
