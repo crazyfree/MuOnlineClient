@@ -802,6 +802,15 @@ void ReceiveChangePassword(const BYTE* ReceiveBuffer)
     }
 }
 
+CHARACTER_ENABLE g_CharCardEnable;
+
+static void SetUnlockedClasses(BYTE unlockFlags)
+{
+    g_CharCardEnable.bCharacterEnable[0] = (unlockFlags & CLASS_DARK_CARD) != 0;
+    g_CharCardEnable.bCharacterEnable[1] = (unlockFlags & CLASS_DARK_LORD_CARD) != 0;
+    g_CharCardEnable.bCharacterEnable[2] = (unlockFlags & CLASS_SUMMONER_CARD) != 0;
+}
+
 void ReceiveCharacterListExtended(const BYTE* ReceiveBuffer)
 {
     InitGuildWar();
@@ -822,6 +831,10 @@ void ReceiveCharacterListExtended(const BYTE* ReceiveBuffer)
 #else
     g_ErrorReport.Write(L"[ReceiveList Count %d Max class %d]", Data->CharacterCount, Data->MaxClass);
 #endif
+
+    // The server sends no separate unlock message for an account without unlocked classes, so without this the
+    // classes of the account which was logged in before would stay available.
+    SetUnlockedClasses(Data->MaxClass);
 
     CharacterAttribute->IsVaultExtended = Data->IsVaultExtended;
     for (int i = 0; i < Data->CharacterCount; i++)
@@ -880,23 +893,10 @@ void ReceiveCharacterListExtended(const BYTE* ReceiveBuffer)
     CurrentProtocolState = RECEIVE_CHARACTERS_LIST;
 }
 
-CHARACTER_ENABLE g_CharCardEnable;
-
 void ReceiveCharacterCard_New(const BYTE* ReceiveBuffer)
 {
     auto Data = (LPPHEADER_CHARACTERCARD)ReceiveBuffer;
-    g_CharCardEnable.bCharacterEnable[0] = false;
-    g_CharCardEnable.bCharacterEnable[1] = false;
-    g_CharCardEnable.bCharacterEnable[2] = false;
-
-    if ((Data->CharacterCard & CLASS_DARK_CARD) == CLASS_DARK_CARD)
-        g_CharCardEnable.bCharacterEnable[0] = true;
-
-    if ((Data->CharacterCard & CLASS_DARK_LORD_CARD) == CLASS_DARK_LORD_CARD)
-        g_CharCardEnable.bCharacterEnable[1] = true;
-
-    if ((Data->CharacterCard & CLASS_SUMMONER_CARD) == CLASS_SUMMONER_CARD)
-        g_CharCardEnable.bCharacterEnable[2] = true;
+    SetUnlockedClasses(Data->CharacterCard);
 
     g_ConsoleDebug->Write(MCD_NORMAL, L"[BOTH MESSAGE] CharacterCard Recv %d = %d %d %d", Data->CharacterCard,
                           g_CharCardEnable.bCharacterEnable[0], g_CharCardEnable.bCharacterEnable[1],
