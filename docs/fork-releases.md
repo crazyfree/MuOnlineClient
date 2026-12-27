@@ -96,6 +96,16 @@ Their settings stay: the launcher points the client at the same `%APPDATA%\MuMai
 
 ## Release log
 
+### v1.51.0-cf.12
+
+Previous release: `v1.51.0-cf.11` (`2613186db`). Built from `main` at `e01cd12c2`. Base: upstream `v1.51.0`, unchanged.
+1 commit (not counting merges), plus 1 merge: pull request #31. The macOS CI build of #31 did not run (it was
+cancelled); Windows and Linux built and passed their tests.
+
+**Fixes**
+- Character creation locks the classes the account has not unlocked, also after switching from an account which has
+  them (`d371bd9b1`).
+
 ### v1.51.0-cf.7
 
 Previous release: `v1.51.0-cf.6` (`849f1b42a`). Built from `main` at `329e8275d`. Base: upstream `v1.51.0`, unchanged.
