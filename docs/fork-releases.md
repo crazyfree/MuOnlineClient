@@ -96,6 +96,22 @@ Their settings stay: the launcher points the client at the same `%APPDATA%\MuMai
 
 ## Release log
 
+### v1.51.0-cf.8
+
+Previous release: `v1.51.0-cf.7` (`329e8275d`). Built from `main` at `5aac4d8d3`. Base: upstream `v1.51.0`, unchanged.
+3 commits (not counting merges), plus 2 merges: pull requests #23 and #24. The macOS CI build of #24 did not run (no
+GitHub macOS runner was free); Windows and Linux built and passed their tests.
+
+**Fixes**
+- A Rage Fighter on a Uniria or Dinorant, or on a Fenrir with only the right glove, waits for each swing to end before
+  the next attack, and the Uniria's swing follows the attack speed. The server took the attacks before for a speed hack
+  (`9f95561f3`).
+- A hit that stops a walking character is reported to the server, which walked on before. The character is no longer
+  pulled back at the next walk, nor taken for a speed hack (`0e7fcb7e8`).
+
+**Other**
+- The cf.7 entry of this log (`07a7dec5b`).
+
 ### v1.51.0-cf.7
 
 Previous release: `v1.51.0-cf.6` (`849f1b42a`). Built from `main` at `329e8275d`. Base: upstream `v1.51.0`, unchanged.
