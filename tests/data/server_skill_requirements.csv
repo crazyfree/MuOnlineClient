@@ -68,7 +68,7 @@ number,level,energy,leadership,name
 73,0,0,0,Mana Rays
 74,0,0,0,Fire Blast
 76,110,0,0,Plasma Storm
-77,220,0,0,Infinity Arrow
+77,0,0,0,Infinity Arrow
 78,0,150,70,Fire Scream
 79,0,0,0,Explosion
 150,0,0,0,Generic Monster Skill
